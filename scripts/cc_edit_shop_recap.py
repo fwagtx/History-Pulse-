@@ -130,13 +130,14 @@ def _plan(beat: ED.Beat, n_max: int, bundle: bool) -> dict | None:
 def _outro_grid(n: int, top: float = 736, bottom: float = 1306) -> list:
     """(x, y, w, h) of the outro's n tiles, in reading order, inside the column
     beside the button rail (x 60-900): on_this_day's two rows up to eight;
-    more go in rows of four. (Two rows of six made tiles 127 px wide, and the
-    camera's push carried the outer ones further over the safe box's edge
-    than the check allows; at 198 px they sit as the eight always have.)"""
+    more go in three rows (nine as 3-3-3, twelve as 4-4-4). (Two rows of six
+    made tiles 127 px wide, and the camera's push carried the outer ones
+    further over the safe box's edge than the check allows; at 198 px and
+    more they sit as the eight always have.)"""
     if n <= 8:
         return _grid(n, top, bottom)
-    cols, gap = 4, 16
-    rows = -(-n // cols)
+    rows, gap = 3, 16
+    cols = -(-n // rows)
     w = (840 - (cols - 1) * gap) / cols
     h = min(w * 1.3, (bottom - top - (rows - 1) * gap) / rows)
     y0 = top + (bottom - top - (rows * h + (rows - 1) * gap)) / 2
