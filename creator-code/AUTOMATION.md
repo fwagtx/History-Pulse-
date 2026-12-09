@@ -42,11 +42,32 @@ turns the narrator off). It says a line on each screen: the opening, every item 
 number, "and number one?", the question, "follow for the Item Shop every day", and, as the
 end card types the code in, the code line: "Buying something? Use code bad in the Item
 Shop! I'm an Epic partner." (four wordings, taken in turn through the day). The code is
-always said as the word "bad", never spelled out. The music dips under the voice. Each
-format writes its own lines from the same data as its captions (`Video.narration`), a line
-that can't fit its screen is said faster or in a shorter wording, and nothing is ever
-talked over. The voice is free and runs on the build machine (Kokoro, open source): no
-account, no paid service. No AI labels, as on every post (see RULES.md).
+always said as the word "bad", never spelled out. Each format writes its own lines from the
+same data as its captions (`Video.narration`), a line that can't fit its screen is said
+faster or in a shorter wording, and nothing is ever talked over. The voice is free and runs
+on the build machine (Kokoro, open source): no account, no paid service. No AI labels, as
+on every post (see RULES.md).
+
+**Quicker, with the voice in front (since the December 9 posts).** The owner watched the
+first narrated video and asked for three things:
+
+- **A quicker voice.** She talks about a quarter faster, about 260 words a minute, at the
+  same pitch (`"tempo"` and `"speed"` in `scripts/cc_voice.py`). She is played faster, not
+  made to talk faster: the voice model starts dropping words above its own pace, and played
+  faster every word is still heard (checked with speech recognition).
+- **No music in the voice's way.** While she talks the music is a faint bed about 24 dB
+  under her (it used to be 12) and stays there through the short gaps between her lines.
+  It only comes part of the way back where she says nothing for over a second
+  (`MUSIC_UNDER_DB` in `scripts/cc_voiceover.py`). The check below hears every line as
+  well over the music as without it.
+- **Quicker videos.** Every screen is timed to her line: a countdown item gets about 6.5
+  seconds (it was 10), a shop item about 4 (it was 5 to 6). The videos are still 62 seconds
+  or more, because the posting job only schedules a video of at least a minute (TikTok's
+  one-minute bar), so a quicker video shows more: countdowns count down **7 or 8** items
+  (5 before), Back After shows up to 8 comebacks of 90 days or more, and the shop recap
+  shows **9 to 12** offers (7 or 8 before). A day without enough items gets longer screens,
+  as before. To make them shorter than a minute instead, the posting job's rule has to
+  change too (`creator-code/ROUTINE_PROMPT.md`, step 3b).
 
 To check a day by ear, `python3 scripts/cc_voice_qa.py shop-YYYY-MM-DD` listens to that
 day's finished videos (free speech recognition on the machine) and says, video by video,
@@ -99,9 +120,9 @@ so Friday is the one that stays. The days are `long_days` in `creator-code/lineu
 (remove it to go back to every weekday); on the other days nothing is built, so the
 posting job has nothing to schedule.
 
-About 5–8 minutes (8–10 before December 9, 2026: the new narrator talks faster), 16:9,
-narrated by the channel's voice (the same one as the shorts; free and open source, made
-with Kokoro), with subtitles,
+About 4–7 minutes (8–10 before December 9, 2026: the new narrator talks faster), 16:9,
+narrated by the channel's voice (the same one as the shorts, at the same quick pace, with
+the music as far under it; free and open source, made with Kokoro), with subtitles,
 YouTube chapters, a custom thumbnail, a new public-domain music track about every minute,
 a "use code BAD" moment before the top ten and the code-entry card at the end.
 

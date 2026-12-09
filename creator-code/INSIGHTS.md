@@ -5,6 +5,48 @@ Numbers come from Metricool (brand 7066444 only). Each weekly review adds a sect
 
 ---
 
+## 2026-12-09, later: a quicker voice, the voice in front, quicker screens
+
+**Why:** the owner watched the first narrated video (the 11 AM shop recap) and asked:
+"Make sure to remove any background music that interferes with the voice" and "I need you
+to make the voice quicker please along with the videos if possible".
+
+### What the first narrated videos looked like
+
+- The narrator talked for about 40% of each video. A countdown item stayed up 10 seconds
+  and her line took 4 to 5; the rest was music coming back up, then dipping again.
+- The music sat only 12 dB under her. Speech recognition lost words to it (83–97% of
+  words heard, against 91% on the voice alone for the same lines).
+
+### Changed (from the December 9 posts on; that day's queue was rebuilt again)
+
+- **Voice:** about a quarter quicker, about 260 words a minute (it was about 215), same
+  pitch. She is played faster instead of made to talk faster: the voice model drops words
+  above its own pace (49 of 384 words missed at 1.5x, 92 at 1.6x, against 33 at its own
+  pace), and played faster she is heard as well as before.
+- **Music:** about 24 dB under her while she talks, and it stays down between her lines.
+  Every line is now heard as well over the music as without it.
+- **Pace:** screens are timed to her lines. Countdown items get about 6.5 seconds (10
+  before), shop items about 4 (5 to 6 before). She now talks for 60–70% of each video.
+- **Length:** unchanged, 62–67 seconds, because the posting job only schedules videos of a
+  minute or more. So the videos show more instead: countdowns 7 or 8 items (5 before),
+  Back After up to 8 comebacks (it now includes the ones of 90 to 180 days), the shop recap
+  9 to 12 offers (7 or 8 before).
+- The Friday long video has the same voice and mix; it runs about 4.5 minutes (5.2 at the
+  first voice's pace).
+
+### What to watch in the next review
+
+- **Average watch time and full-watch rate on TikTok**, December 9 onwards against the two
+  weeks before. The first cut now comes at about 3 seconds and an item changes every 4 to
+  7 seconds.
+- **The 4 PM Back After video:** it now counts 7 or 8 comebacks, the lower ranks with
+  shorter waits (90 to 180 days). If its views fall against the old top-5, go back to
+  the longest waits only.
+- **Shorter videos are still untested.** If watch time doesn't move, the next test is the
+  30–45 second cut on one slot. That needs the posting job's one-minute rule changed too
+  (`creator-code/ROUTINE_PROMPT.md`, step 3b).
+
 ## 2026-12-09: every video gets a narrator (the owner's pick)
 
 **Why:** the owner asked for a voice like their other channel's, chose one from the voice

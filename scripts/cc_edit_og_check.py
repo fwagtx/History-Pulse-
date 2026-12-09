@@ -6,7 +6,7 @@ classic cc_fmt_og_check.
 
     build(ctx)          (ctx.shop is today's shop)
 
-  hook    frame 0: "how old is today's item shop? 👴" over the five on their
+  hook    frame 0: "how old is today's item shop? 👴" over them on their
           tiles, "by the season each one came out in 🗓️"; a bar later "wait
           for #1 👀"
   items   #5 to #2, cut on bar lines: the rank, the name, "introduced in" over
@@ -14,18 +14,19 @@ classic cc_fmt_og_check.
           ("chapter 1, season 3") slamming in on the hit; then its rarity and
           type, today's price, and one line ("the oldest glider in today's
           shop 👀", "same season as Googly 🤝", else "an og in today's shop 👀"),
-          "tied" by the rank when another of the five shares its season
+          "tied" by the rank when another of them shares its season
   #1      "and #1 is… 🥁" over its silhouette, "the oldest in today's shop 👀"
           ("one of the oldest…" on a tie), the drop, 👴 -- "the oldest in
           today's shop 👴", or "tied for the oldest in today's shop 🤝" when
           another single in the shop shares its season
-  outro   the five with their seasons ("#1 · ch1 s1"), "how og is your
+  outro   all of them with their seasons ("#1 · ch1 s1"), "how og is your
           locker? 👇", use code BAD
 
 Data and truth -- cc_fmt_og_check's own pick (_pick, _season, _order): today's
 single offers at least MIN_AGE seasons older than the newest one, oldest
 first, one per name, six or more of them or no video (the classic's rule; the
-edit shows the oldest five):
+edit shows the oldest five to eight, as many as the day's track takes at the
+narrator's pace -- cc_edit_countdown.timing_for):
   - "introduced in chapter 1, season 3" <- Epic's own `introduction` text
   - the order is the season's number in release order; items that share a
     season carry "tied" and are never called older than each other
@@ -46,7 +47,8 @@ import cc_voiceover as VO
 from cc_fmt_og_check import _order, _pick, _season
 from cc_formats import Ctx, Video, _caption, _hashtags, num, singles
 
-COUNT = 5
+COUNT = CD.MAX_N                # as many as a countdown takes (CD.timing_for picks how many of them it shows)
+LEAST = 5
 
 
 def _said(it: dict) -> str:
@@ -89,7 +91,10 @@ def build(ctx: Ctx, **_):
     picks = _pick(ctx)                          # the classic's rule: six or more, or nothing
     if not picks:
         return None
-    shown = picks[:COUNT]
+    timing = CD.timing_for(ctx, "og_check", min(COUNT, len(picks)), LEAST)   # the track, and how many it shows
+    if timing is None:
+        return None
+    shown = picks[:timing.n]
     # every single in today's shop with a known season (art or not), for the ties and "same season as"
     pool = [i for i in singles(ctx, need_art=False) if _order(i) and _season(i)]
     tied_top = sum(1 for p in pool if _order(p) == _order(shown[0]) and p["name"] != shown[0]["name"]) > 0
@@ -104,7 +109,7 @@ def build(ctx: Ctx, **_):
             [what, f"{int(it['price']):,} v-bucks in today's shop"],
             lines[rank - 1], tag="tied" if tied and rank > 1 else "",
             label=_short(it)))
-    comp = CD.cut(ctx, entries, salt="og_check", title="how old is today's item shop? 👴",
+    comp = CD.cut(ctx, entries, timing=timing, salt="og_check", title="how old is today's item shop? 👴",
                   sub="by the season each one came out in 🗓️",
                   tease="one of the oldest in today's shop 👀" if tied_top else "the oldest in today's shop 👀",
                   ask="how og is your locker? 👇", crown="👴")

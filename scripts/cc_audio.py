@@ -653,10 +653,12 @@ def track_audio(track: dict, duration: float, seed: int) -> np.ndarray:
     return bed
 
 
-def mix_track(duration: float, cues: list, track: dict, seed: int, music_lufs: float = -15.0) -> np.ndarray:
-    """An edit's soundtrack: the track at a steady loudness, the effects on top
-    (EDIT_GAINS), the music dipping under the big hits (DUCK), then the whole
-    mix brought to LUFS and peak-limited to -1.5 dBFS."""
+def stems(duration: float, cues: list, track: dict, seed: int, music_lufs: float = -15.0) -> tuple:
+    """An edit's soundtrack in two parts, (music, effects), each stereo and as
+    loud as it sits in the finished mix: the track at a steady loudness,
+    dipping under the big hits (DUCK); the effects (EDIT_GAINS); the two
+    together at LUFS. mix_track() adds them; a narrated edit sets each under
+    the voice on its own (cc_voiceover.voiced_mix)."""
     n = int(duration * SR)
     bed = track_audio(track, duration, seed)[:n]
     bed *= 10 ** ((music_lufs - loudness(bed)) / 20)
@@ -679,10 +681,18 @@ def mix_track(duration: float, cues: list, track: dict, seed: int, music_lufs: f
             tt = np.arange(m) / SR
             env = 1 - depth * np.minimum(1, tt / .008) * np.exp(-np.maximum(tt - .08, 0) / .18)
             duck[s:s + m] = np.minimum(duck[s:s + m], env)
-    out = bed * duck[:, None] + fx
-    out *= 10 ** ((LUFS - loudness(out)) / 20)
+    music = bed * duck[:, None]
+    gain = 10 ** ((LUFS - loudness(music + fx)) / 20)
+    return music * gain, fx * gain
+
+
+def mix_track(duration: float, cues: list, track: dict, seed: int, music_lufs: float = -15.0) -> np.ndarray:
+    """An edit's soundtrack: the track at a steady loudness, the effects on top
+    (EDIT_GAINS), the music dipping under the big hits (DUCK), then the whole
+    mix brought to LUFS and peak-limited to -1.5 dBFS."""
+    music, fx = stems(duration, cues, track, seed, music_lufs)
     # -1.5 dBFS: AAC encoding adds up to about half a dB to the peaks.
-    return limit(out, .84)
+    return limit(music + fx, .84)
 
 
 def write_wav(samples: np.ndarray, path: Path) -> Path:

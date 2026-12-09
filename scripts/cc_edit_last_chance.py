@@ -23,7 +23,8 @@ truth rules as the classic cc_fmt_last_chance.
 
 Data and truth -- cc_fmt_last_chance's own pick (_leaving, _pick): offers
 whose out_day is today's shop day, priciest first, the classic's variety caps;
-the edit shows the top five (four when that's all, the classic's minimum;
+the edit shows the top four to eight, as many as the day's track takes at the
+narrator's pace (cc_edit_countdown.timing_for; four is the classic's minimum,
 fewer: None):
   - "leaving at reset", "leaving at 8 PM ET" -- the reset time is computed
     (ctx.reset_et); nothing says or implies it won't come back
@@ -45,7 +46,7 @@ import cc_voiceover as VO
 from cc_fmt_last_chance import MIN_OFFERS, _leaving, _members, _meta, _pick, _regular, _shown_name, _since
 from cc_formats import BRAND_TAGS, Ctx, Video, _caption, _hashtags
 
-COUNT = 5
+COUNT = CD.MAX_N                # as many as a countdown takes (CD.timing_for picks how many of them it shows)
 
 
 def _includes(it: dict, room: int = 40) -> str:
@@ -84,7 +85,10 @@ def build(ctx: Ctx, **_):
     picked = _pick(ctx, leaving)                 # priciest first
     if len(picked) < MIN_OFFERS:
         return None
-    shown = picked[:COUNT]
+    timing = CD.timing_for(ctx, "last_chance", min(COUNT, len(picked)), MIN_OFFERS)   # the track, and how many
+    if timing is None:
+        return None
+    shown = picked[:timing.n]
     top_all = max(int(i["price"]) for i in leaving)
     n_top = sum(1 for i in leaving if int(i["price"]) == top_all)
     rnd = random.Random(ctx.seed * 7 + 17)
@@ -109,7 +113,7 @@ def build(ctx: Ctx, **_):
     first = shown[0]
     tease = ("the priciest one here 👀" if int(first["price"]) < top_all else
              "one of the priciest leaving 👀" if n_top > 1 else "the priciest one leaving 👀")
-    comp = CD.cut(ctx, entries, salt="last_chance", title="last chance before these leave the shop ⏰",
+    comp = CD.cut(ctx, entries, timing=timing, salt="last_chance", title="last chance before these leave the shop ⏰",
                   sub=f"leaving at the next reset: {ctx.reset_et} 🛒", tease=tease,
                   ask="which one are you grabbing? 👇", crown="⏰")
     if comp is None:

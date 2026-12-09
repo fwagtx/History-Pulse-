@@ -7,7 +7,7 @@ rows and truth rules; the fewest-times list is cc_edit_rarest.
 
     build(ctx, kind="outfit")       kind: outfit | pickaxe | emote | backpack | glider
 
-  hook    frame 0: "the skins gone the longest 😭" over the five on their
+  hook    frame 0: "the skins gone the longest 😭" over them on their
           tiles, "days since each was last in the item shop 🛒"; a bar later
           "wait for #1 👀"
   items   #5 to #2, cut on bar lines: the rank, the name, "gone for" and the
@@ -17,7 +17,7 @@ rows and truth rules; the fewest-times list is cc_edit_rarest.
           ("that's over 8 years 😭")
   #1      "and #1 is… 🥁" over its silhouette, "gone from the item shop the
           longest 👀", the drop, 👑 -- "no skin has been gone longer 👑"
-  outro   the five with their days, "which one do you want back? 👇", use
+  outro   all of them with their days, "which one do you want back? 👇", use
           code BAD
 
 Data and truth -- cc_rarity.History.longest_gone through cc_fmt_rarity.history,
@@ -34,8 +34,9 @@ that left the shop together counted once:
                                      are still gone
   - "that's over N years"         <- whole years from that day to ctx.day
   - "no skin has been gone longer" only when nothing ties it; else "tied".
-Every one of the five must have art, or no video (None): skipping one would
-put the wrong rank on the next. Never why it's gone, never that it won't
+Five to eight of them, as many as the day's track takes at the narrator's
+pace (cc_edit_countdown.timing_for). The list stops before one without art
+(skipping it would put the wrong rank on the next); fewer than five: None. Never why it's gone, never that it won't
 come back.
 """
 
@@ -49,16 +50,19 @@ from cc_fmt_most_common import KINDS
 from cc_fmt_rarity import _item, history
 from cc_formats import Ctx, Video, _caption, _hashtags, num
 
-COUNT = 5
+COUNT = CD.MAX_N                # as many as a countdown takes (CD.timing_for picks how many of them it shows)
+LEAST = 5                       # fewer than this: not a countdown
 
 
 def _set(raw: dict) -> str:
     return (raw.get("set") or {}).get("value") or ""
 
 
-def rows(ctx: Ctx, kind: str, count: int = COUNT) -> list | None:
+def rows(ctx: Ctx, kind: str, count: int = COUNT, least: int = LEAST) -> list | None:
     """The `count` gone the longest as of ctx.day (and the next one, for the
-    tie check), longest first, or None."""
+    tie check), longest first -- fewer when one of them has no art (the list
+    stops before it: a rank is never skipped) -- or None when that leaves
+    fewer than `least`."""
     hist = history()
     listed = CD.listed_today(ctx)
     gone = [g for g in hist.longest_gone(ctx.day, kind, len(hist.days)) if g[0]["id"].lower() not in listed]
@@ -76,14 +80,12 @@ def rows(ctx: Ctx, kind: str, count: int = COUNT) -> list | None:
                     "vouched": hist.first_seen(raw["id"]) is not None, "with": left[key] - 1 if key[0] else 0})
         if len(out) == count + 1:
             break
-    if len(out) < count:
-        return None
     for k, r in enumerate(out[:count]):
         r["tied"] = any(o is not r and o["days"] == r["days"] for o in out[max(0, k - 1):k + 2])
     out = out[:count]
-    if any(not ctx.art(r["item"]) for r in out):
-        return None
-    return out
+    no_art = next((k for k, r in enumerate(out) if not ctx.art(r["item"])), len(out))
+    out = out[:no_art]
+    return out if len(out) >= least else None
 
 
 def _options(r: dict, rank: int, day, one: str) -> list:
@@ -99,6 +101,10 @@ def build(ctx: Ctx, kind: str = "outfit", **_):
     picked = rows(ctx, kind)
     if not picked:
         return None
+    timing = CD.timing_for(ctx, "longest_gone", len(picked), LEAST)   # the track, and how many of them it shows
+    if timing is None:
+        return None
+    picked = picked[:timing.n]
     word, cap, one = KINDS[kind]
     rnd = random.Random(ctx.seed * 7 + 5)
     lines = CD.choose([_options(r, rank, ctx.day, one) for rank, r in enumerate(picked, 1)], rnd)
@@ -117,7 +123,7 @@ def build(ctx: Ctx, kind: str = "outfit", **_):
             it, CD.Stat("gone for", r["days"], "day" if r["days"] == 1 else "days"), facts,
             lines[rank - 1], tag="tied" if r["tied"] and rank > 1 else "",
             label=f"{r['days']:,} days"))
-    comp = CD.cut(ctx, entries, salt="longest_gone", title=f"the {cap} gone the longest 😭",
+    comp = CD.cut(ctx, entries, timing=timing, salt="longest_gone", title=f"the {cap} gone the longest 😭",
                   sub="days since each was last in the item shop 🛒", tease="gone from the item shop the longest 👀",
                   ask="which one do you want back? 👇", crown="👑")
     if comp is None:

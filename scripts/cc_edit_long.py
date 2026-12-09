@@ -37,7 +37,9 @@ from cc_motion import esc
 W, H, FPS = 1920, 1080, 30
 END_CARD = 6.2
 SUB_BOTTOM = 960                  # the subtitles' last line ends here (one line: from 903, two: 846)
-DUCK = .2                         # the music under the voice (1 = full level)
+# The music under the voice is cc_voiceover's, as on the shorts: 22 dB down while the narrator talks, held through
+# the short gaps between lines, 8 dB down in the longer ones (the owner, 2026-12-09: "remove any background music
+# that interferes with the voice"; it used to dip 14 dB and swell back between every two lines).
 MUSIC_EVERY = 58.0                # a new track about every minute (a library cut is 75 s)
 STICKER = (100, 100, .66)         # the code sticker: x, y, scale
 FONT_FILE = Path(__file__).resolve().parent.parent / "creator-code" / "assets" / "fonts" / "TikTokSans-Variable.ttf"
@@ -231,9 +233,9 @@ def _to_sr(x: np.ndarray, sr: int) -> np.ndarray:
 
 
 def mix(comp, segs: list, path: Path, seed: int, day=None) -> Path:
-    """The narrator on top; real music under it (a new track about every
-    minute, at a segment boundary, crossfaded), dipping while he speaks; the
-    scene effects; -14 LUFS, peak-limited."""
+    """The narrator on top; real music far under it (a new track about every
+    minute, at a segment boundary, crossfaded); the scene effects; -14 LUFS,
+    peak-limited."""
     import cc_music
     n = int(comp.duration * A.SR)
     voice = np.zeros(n)
@@ -268,12 +270,10 @@ def mix(comp, segs: list, path: Path, seed: int, day=None) -> Path:
             ramp[-xf:] = np.minimum(ramp[-xf:], np.linspace(1, 0, xf))
         music[a:b] += bed * ramp[:, None]
     comp.music_used = used
-    env = np.convolve(np.abs(voice), np.ones(int(.05 * A.SR)) / int(.05 * A.SR), mode="same")
-    active = (env > .01).astype(float)
-    k = int(.4 * A.SR)
-    active = np.convolve(active, np.ones(k) / k, mode="same")
-    gain = 1 - (1 - DUCK) * np.clip(active * 3, 0, 1)
+    import cc_voiceover as VO
     voice *= 10 ** ((-16 - A.loudness(voice)) / 20) if np.any(voice) else 1
+    down = VO._duck(voice, A.SR)                          # 0 in a gap .. 1 while the narrator talks
+    gain = 10 ** (-(VO.MUSIC_GAP_DB + (VO.MUSIC_UNDER_DB - VO.MUSIC_GAP_DB) * down) / 20)
     fx = np.zeros((n, 2))
     rs = np.random.RandomState(seed % (2 ** 32))
     cache = {}

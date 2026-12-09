@@ -26,8 +26,14 @@ cc_voice.spoken() sees to it whatever a line wrote, and narrate() checks.
 
 The sound: high-passed at 80 Hz, a little presence (+3 dB from 2.5 kHz) and
 air, a gentle compressor so every word sits at the same level, at -14 LUFS.
-The music and effects dip about 10 dB while it speaks, stay down through
-the pauses between its sentences, and swell back smoothly between lines.
+The voice is in front: the owner, 2026-12-09, on the first narrated video
+(the music dipped 10 dB under her then): "Make sure to remove any background
+music that interferes with the voice". While she talks the music sits 22 dB
+down, a faint bed about 24 dB under her, and the edits' hits and swooshes
+14 dB down; both stay there through the short gaps between her lines, so
+nothing pumps, and only come part of the way back (8 and 4 dB down) where she
+says nothing for over a second. cc_voice_qa hears every line as well over
+the music as without it.
 
 Posting a voiced video changes nothing about its labels: every platform's AI
 flag stays off, as on every post (creator-code/RULES.md, "No made with AI
@@ -54,11 +60,14 @@ MAX_SPEED = 1.32
 LEAD = .22                  # after a screen's cut
 GAP = .15                   # clear of the next screen
 HURRY = 1.04                # how much faster a line may be said before its shorter wording is tried
-DUCK_DB = 10.0
-DUCK_PRE = .12              # the music is already down when a line starts,
-DUCK_HOLD = .6              # stays down through the pauses between sentences,
+MUSIC_UNDER_DB = 22.0       # how far down the music sits while the narrator talks ("remove any background music
+MUSIC_GAP_DB = 8.0          # that interferes with the voice"), and where she says nothing for a while
+FX_UNDER_DB = 14.0          # the same for the edits' effects: short, and part of the cut, so not as far
+FX_GAP_DB = 4.0
+DUCK_PRE = .15              # the music is already down when a line starts,
+DUCK_HOLD = 1.2             # stays down through the gaps between lines (it used to swell back in every one),
 DUCK_ATTACK = .06
-DUCK_RELEASE = .4           # and swells back smoothly between lines
+DUCK_RELEASE = .5           # and comes back smoothly where there's a real gap
 VOICE_LUFS = -14.0
 OPTIONAL = {"build"}        # a line on the short "and #1 is..." screen is left out when it can't fit
 
@@ -344,49 +353,69 @@ def _resample(x: np.ndarray, sr_in: int, sr_out: int) -> np.ndarray:
     return np.fft.irfft(out, m) * (m / len(x))
 
 
-def voiced_mix(comp, seed: int) -> np.ndarray:
-    """The edit's track and effects (cc_audio.mix_track), dipping under the
-    voice, and the voice on top; the whole at the edits' loudness."""
+def _voice_track(comp, sr: int) -> np.ndarray:
+    """comp.voiceover as one mono track at `sr`, with the narrator's sound (eq,
+    compressor) at VOICE_LUFS."""
     import cc_audio as A
-    n = int(comp.duration * A.SR)
-    bed = A.mix_track(comp.duration, comp.cues, comp.music, seed)[:n]
-    if len(bed) < n:
-        bed = np.pad(bed, ((0, n - len(bed)), (0, 0)))
+    n = int(comp.duration * sr)
     v24 = np.zeros(int(comp.duration * VSR) + VSR)
     for start, audio in comp.voiceover:
         a = int(start * VSR)
         seg = audio[:max(0, len(v24) - a)]
         v24[a:a + len(seg)] += seg
     v24 = _compress(_eq(v24, VSR), VSR)
-    voice = _resample(v24, VSR, A.SR)[:n]
+    voice = _resample(v24, VSR, sr)[:n]
     if len(voice) < n:
         voice = np.pad(voice, (0, n - len(voice)))
-    voice *= 10 ** ((VOICE_LUFS - A.loudness(voice)) / 20)
-    out = bed * _duck(voice, A.SR)[:, None] * 10 ** (-2 / 20) + voice[:, None]
+    return voice * 10 ** ((VOICE_LUFS - A.loudness(voice)) / 20)
+
+
+def voiced_parts(comp, seed: int) -> tuple:
+    """(music, effects, voice) as they go into a narrated edit's mix, before
+    the mix is brought to the edits' loudness: the music and the effects
+    already set down under the voice (_duck). For voiced_mix, and for checking
+    how far under the voice the music sits."""
+    import cc_audio as A
+    n = int(comp.duration * A.SR)
+    fit = lambda x: x[:n] if len(x) >= n else np.pad(x, ((0, n - len(x)), (0, 0)))      # noqa: E731
+    music, fx = (fit(x) for x in A.stems(comp.duration, comp.cues, comp.music, seed))
+    voice = _voice_track(comp, A.SR)
+    down = _duck(voice, A.SR)
+    level = lambda under, gap: 10 ** (-(gap + (under - gap) * down) / 20)                # noqa: E731
+    return (music * level(MUSIC_UNDER_DB, MUSIC_GAP_DB)[:, None], fx * level(FX_UNDER_DB, FX_GAP_DB)[:, None],
+            voice)
+
+
+def voiced_mix(comp, seed: int) -> np.ndarray:
+    """The edit's track and effects (cc_audio.stems), set down under the voice,
+    and the voice on top; the whole at the edits' loudness."""
+    import cc_audio as A
+    music, fx, voice = voiced_parts(comp, seed)
+    out = music + fx + voice[:, None]
     out *= 10 ** ((A.LUFS - A.loudness(out)) / 20)
     return A.limit(out, .84)
 
 
 def _duck(voice: np.ndarray, sr: int, fr: int = 100) -> np.ndarray:
-    """The music's gain under `voice`: down DUCK_DB from DUCK_PRE before each
-    line, held through pauses shorter than DUCK_HOLD (the ones between
-    sentences), back up over DUCK_RELEASE once a line is done -- a ducker,
-    worked out on a 10 ms grid."""
+    """How far down the music is under `voice`, 0 (a gap) to 1 (she's
+    talking), per sample: down from DUCK_PRE before each line, held through
+    gaps shorter than DUCK_HOLD, back up over DUCK_RELEASE once there's a
+    longer one -- a ducker, worked out on a 10 ms grid."""
     hop = sr // fr
     nf = -(-len(voice) // hop)
     pad = np.zeros(nf * hop)
     pad[:len(voice)] = voice
     on = np.sqrt((pad.reshape(nf, hop) ** 2).mean(axis=1)) > 10 ** (-45 / 20)
     pre, hold = int(DUCK_PRE * fr), int(DUCK_HOLD * fr)
-    # ducked at frame i when the voice speaks anywhere in [i - hold, i + pre]
+    # down at frame i when the voice speaks anywhere in [i - hold, i + pre]
     near = np.convolve(on.astype(float), np.ones(hold + pre + 1))[pre:pre + nf] > 0
     first = np.argmax(on) if on.any() else nf
     if first < .5 * fr:                       # a line right at the start: down from frame 0
         near[:first] = True
-    target = np.where(near, -DUCK_DB, 0.0)
+    target = near.astype(float)
     att, rel = 1 - np.exp(-1 / (DUCK_ATTACK * fr)), 1 - np.exp(-1 / (DUCK_RELEASE * fr))
-    db, cur = np.empty(nf), target[0]
+    down, cur = np.empty(nf), target[0]
     for i in range(nf):
-        cur += (target[i] - cur) * (att if target[i] < cur else rel)
-        db[i] = cur
-    return np.interp(np.arange(len(voice)) / sr, (np.arange(nf) + .5) / fr, 10 ** (db / 20))
+        cur += (target[i] - cur) * (att if target[i] > cur else rel)
+        down[i] = cur
+    return np.interp(np.arange(len(voice)) / sr, (np.arange(nf) + .5) / fr, down)

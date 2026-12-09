@@ -109,6 +109,23 @@ person's voice (the channel's voice is never tuned to copy a real person or anot
 creator's narrator), or AI-generated footage or people: those would need the label, and
 the owner wants none.
 
+## The voice comes first
+
+The owner, 2026-12-09, after the first narrated video: "Make sure to remove any background
+music that interferes with the voice", and "I need you to make the voice quicker please
+along with the videos if possible".
+
+- **Music never competes with the narrator.** While she talks it sits about 24 dB under her
+  and doesn't swell back between her lines (`scripts/cc_voiceover.py`). Don't raise it, and
+  don't add a track or an effect that talks over her. `python3 scripts/cc_voice_qa.py`
+  hears each line in the finished video; a line that is harder to hear over the music than
+  without it is a bug.
+- **The voice is quick**, about 260 words a minute (`scripts/cc_voice.py`). Don't slow it
+  down, or speed it up by making the model talk faster: above its own pace it drops words.
+- **No dead air.** A screen lasts about as long as its line. The shorts still run a minute
+  or more (the posting job schedules nothing shorter; TikTok's one-minute bar), so a
+  quicker video shows more items, never the same five for longer.
+
 ---
 
 ## If something goes wrong

@@ -27,8 +27,12 @@ same picks, facts and truth rules as the classic cc_fmt_shop_recap.
   outro   everything shown lined up with its price, "what are you buying?
           👇", "use code BAD in the item shop 💚"
 
-Every screen is a whole number of bars (_plan picks them per track so the
-content runs 57-84.8 s; the caller's end card adds 5.1 s). Everything on screen
+Every screen is a whole number of half-bars (_plan picks them per track so the
+content runs 57-84.8 s; the caller's end card adds 5.1 s). The pace is the
+narrator's: about 4.3 s an item (about 6 until 2026-12-09, when the owner asked
+for a quicker voice "along with the videos"), so a recap shows more of the
+shop -- up to twelve offers -- in the same minute, which the posting job needs
+a video to last. Everything on screen
 comes from the classic's own data functions: _headline_bundle (the bundle and
 its kicker), _pick_items (the items and their order), _facts (leaves at the
 next reset / added / OG), ctx.reset_et (the reset time, computed). Singles are
@@ -49,7 +53,10 @@ from cc_motion import FPS, H, esc, trim_for
 
 MIN_CONTENT = 57.0              # + the 5.1 s end card = 62.1 s
 MAX_CONTENT = 84.8              # + 5.1 s = 89.9 s (Facebook Reels stop at 90)
-MAX_ITEMS = 8                   # the classic shows 7; a quick track can take one more
+MAX_ITEMS = 12                  # offers in one recap, the bundle included (the outro's grid: three rows of four)
+PER_ITEM = 4.3                  # seconds an item, about: the narrator's line and a beat to read the screen
+HOOK_S, BUNDLE_S, OUTRO_S = 3.4, 6.5, 5.5          # seconds of cover, of the bundle and of outro, about
+LABEL_EVERY = .25               # seconds between the outro's prices ticking in, at most
 FRAME = 1 / FPS                 # a caption handing its place to the next goes a frame early
 
 # on_this_day's year screen: the tile in the column beside the button rail,
@@ -73,43 +80,82 @@ STRIKE = "#FF3B3B"              # the classic's red
 
 # ------------------------------------------------------------------ timing
 
+def _label_step(per: float) -> float:
+    """The units between the outro's prices: eighth notes, or closer on a slow track."""
+    return min(.5, LABEL_EVERY / per)
+
+
+def _code_unit(shown: int, per: float, outro: int) -> int:
+    """The unit of the outro "use code BAD" comes in on: after the last price."""
+    return max(min(4, outro // 2), math.ceil((shown - 1) * _label_step(per)) + 1)
+
+
 def _plan(beat: ED.Beat, n_max: int, bundle: bool) -> dict | None:
-    """Units per part: every item the same whole number of bars, about 6 s an
-    item, as many items as the classic shows (up to MAX_ITEMS), the content
-    between MIN_CONTENT and MAX_CONTENT. None when the day's items can't fill
-    it without dragging (a thin shop: the slot falls back)."""
+    """Units per part: every item the same number of half-bars, about PER_ITEM
+    seconds each, as many items as that takes to fill the minute (up to
+    MAX_ITEMS offers with the bundle), the content between MIN_CONTENT and
+    MAX_CONTENT. None when the day's items can't fill it without dragging (a
+    thin shop: the slot falls back)."""
     u, per = beat.unit, beat.period
     n_min = 4 if bundle else 5
+    n_max = min(n_max, MAX_ITEMS - (1 if bundle else 0))
     best = None
     for n in range(n_max, n_min - 1, -1):
-        for k in (8, 12, 16):
-            if not 4.4 <= k * per <= 8.4:
+        shown = n + (1 if bundle else 0)
+        for k in MARKS:
+            if not 3.5 <= k * per <= 8.4:
                 continue
-            for hook in (8, 4):
-                if not 2.8 <= hook * per <= 5.8:
+            for hook in (4, 6, 8):
+                if not 2.6 <= hook * per <= 5.0:
                     continue
                 for kb in ((8, 12, 16) if bundle else (0,)):
-                    if bundle and not 5.6 <= kb * per <= 10.0:
+                    if bundle and not 4.4 <= kb * per <= 9.0:
                         continue
-                    for outro in (8, 12, 16):
-                        if not 5.0 <= outro * per <= 9.0:
+                    for outro in (6, 8, 10, 12, 16):
+                        # the prices tick in, then the code line stays up 1.4 s at least
+                        if not 4.4 <= outro * per <= 9.0 or (outro - _code_unit(shown, per, outro)) * per < 1.4:
                             continue
                         total = hook + kb + n * k + outro
                         secs = u(total)
                         if not MIN_CONTENT <= secs <= MAX_CONTENT:
                             continue
-                        score = (abs(k * per - 6.0) + .45 * (min(n_max, 7) - n) + .12 * max(0.0, secs - 66)
-                                 + .15 * abs(outro * per - 6.5) + .1 * abs(kb * per - 8.0)
-                                 + .15 * abs(hook * per - 4.0) + (.6 if n > 7 else 0))
+                        score = (abs(k * per - PER_ITEM) + .03 * (secs - MIN_CONTENT)
+                                 + .15 * abs(outro * per - OUTRO_S) + .1 * abs(kb * per - BUNDLE_S)
+                                 + .15 * abs(hook * per - HOOK_S) + (.2 if k % 4 else 0))
                         if best is None or score < best[0]:
                             best = (score, dict(n=n, k=k, hook=hook, bundle=kb, outro=outro, total=total))
     return best[1] if best else None
 
 
+def _outro_grid(n: int, top: float = 736, bottom: float = 1306) -> list:
+    """(x, y, w, h) of the outro's n tiles, in reading order, inside the column
+    beside the button rail (x 60-900): on_this_day's two rows up to eight;
+    more go in rows of four. (Two rows of six made tiles 127 px wide, and the
+    camera's push carried the outer ones further over the safe box's edge
+    than the check allows; at 198 px they sit as the eight always have.)"""
+    if n <= 8:
+        return _grid(n, top, bottom)
+    cols, gap = 4, 16
+    rows = -(-n // cols)
+    w = (840 - (cols - 1) * gap) / cols
+    h = min(w * 1.3, (bottom - top - (rows - 1) * gap) / rows)
+    y0 = top + (bottom - top - (rows * h + (rows - 1) * gap)) / 2
+    out = []
+    for i in range(n):
+        r, c = divmod(i, cols)
+        in_row = min(cols, n - r * cols)
+        x0 = 60 + (840 - (in_row * w + (in_row - 1) * gap)) / 2
+        out.append((x0 + c * (w + gap), y0 + r * (h + gap), w, h))
+    return out
+
+
+# For an item screen of k units: the unit its price lands on, and the units
+# where the caption slot changes.
+MARKS = {6: (2, [3]), 8: (2, [3, 5]), 10: (2, [3, 6]), 12: (4, [5, 8]), 16: (4, [5, 8, 12])}
+
+
 def _marks(k: int) -> tuple:
-    """For an item screen of k units: the unit its price lands on, and the
-    units where the caption slot changes."""
-    return {8: (2, [3, 5]), 12: (4, [5, 8]), 16: (4, [5, 8, 12])}[k]
+    return MARKS[k]
 
 
 # ------------------------------------------------------------------ the price
@@ -470,16 +516,16 @@ def build(ctx: Ctx, **_):
     s0 = ui
     t_out = u(s0)
     tiles, labels, first, first_it = "", "", "", None
-    for i, ((it, price), (x, y, w, h)) in enumerate(zip(shown, _grid(len(shown)))):
+    for i, ((it, price), (x, y, w, h)) in enumerate(zip(shown, _outro_grid(len(shown)))):
         iid, html = tile_for(it, x, y, w, h, fig=.92)
         if not first:
             first, first_it = iid, it
         tiles += html
-        at = u(s0 + i / 2)                               # the prices ticked off on the eighth notes
+        at = u(s0 + i * _label_step(beat.period))        # the prices ticked off on the eighth notes
         labels += ED.caption(f"{price:,}", x + w / 2, y + h - 46, 30, at, width=w + 20, weight=900)
         ed.cue(at, "pop2")
     ed.scene(t_out, content_end, ED.canvas(first, ED.tile_colors(first_it), 1.0, .6) + tiles)
-    t_code = u(s0 + max(4, (len(shown) - 1) // 2 + 1))
+    t_code = u(s0 + _code_unit(len(shown), beat.period, plan["outro"]))
     ed.over(t_out, content_end,
             ED.caption("what are you buying? 👇", 540, 540, 60, t_out, width=900, rot=-1.5)
             + labels

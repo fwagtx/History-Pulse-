@@ -6,7 +6,8 @@ reset. A format picks its rows with its classic's own data functions, turns
 each into an Entry, and gets back the finished edit (cc_edit's kit, cut to a
 real track).
 
-    cut(ctx, entries, salt=, title=, sub=, tease=, ask=, crown="👑") -> Comp | None
+    timing_for(ctx, salt, n_max, n_min) -> Timing | None  the track, and how many entries it takes
+    cut(ctx, entries, timing=, salt=, title=, sub=, tease=, ask=, crown="👑") -> Comp | None
 
   entries  #1 first. Entry(item, stat, facts, react, name="", tag="", label="")
   stat     Stat(kicker, value=None, unit="", text="", guess="?"): a count with
@@ -18,23 +19,30 @@ real track).
 
   hook    frame 0 is the cover: `title` over the entries' tiles, `sub` under
           it; half-way through the hook "wait for #1 👀"
-  items   #N to #2, the same whole number of bars each, cut on a bar line
+  items   #N to #2, the same number of half-bars each, cut on the beat
           with a whip or a zoom-through (alternating): the rank in outline top
           right (it gives a little on every bar), the name under it, the
           kicker and the stat (rolling from the screen's second unit, landing
-          on its sixth with a hit, a shake and a flash), then the facts one at
-          a time in one caption slot and one line about it (`react`)
+          about 2.8 s in -- its sixth unit at 120 BPM -- with a hit, a shake
+          and a flash), then the facts one at a time in one caption slot and
+          one line about it (`react`)
   #1      a bar (two on a long cut) of "and #1 is… 🥁" and `tease` over its
           silhouette with a riser, then the drop: flash, boom, shake, the rank
           in lime and `crown` on its tile
   outro   the entries lined up with their labels ("#1 · 2,931 days"), `ask`,
           "use code BAD in the item shop 💚"
 
-Every screen is a whole number of bars and every cut lands on a bar line of
+Every screen is a whole number of half-bars and every cut lands on a beat of
 the track (cc_edit.music_for with the format's own `salt`, so two formats on
-one day get different tracks). The units per item are chosen per track --
-about 10 s an item, the content 57-84 s (the caller's end card adds 5.1 s) --
-and so is how many of an entry's facts get a turn: each one stays up at
+one day get different tracks). The pace is the narrator's: about 6.5 s an
+item (10 s until 2026-12-09, when the owner asked for a quicker voice "along
+with the videos": her line took half of each screen and the rest was dead
+air). The posting job only schedules a video of a minute or more, so a
+quicker countdown is a longer list: a format offers up to eight entries and
+timing_for() picks, for the day's track, how many of them and the units of each
+part -- the content 57-84 s (the caller's end card adds 5.1 s). A list too
+short to fill that at 6.5 s an item gets longer screens, as before. How many
+of an entry's facts get a turn is chosen per track too: each one stays up at
 least 1.1 s, the line about it at least 2 s, and facts that don't fit that
 are left off the screen (put the ones that matter first).
 
@@ -82,12 +90,24 @@ SILHOUETTE = "filter:brightness(0) drop-shadow(0 0 20px rgba(255,255,255,.4))"
 TRANSITIONS = ["whip_up", "zoom", "whip_left", "zoom"]
 HOOK_ROT = [-2, 3, -3, 2, -1, 1, -2, 2]
 
-# (hook, #1's build-up, outro) in units, and how much less we like the shape;
-# the units per item, a whole number of bars.
-SHAPES = [((8, 4, 12), 0.0), ((8, 8, 12), .5), ((8, 8, 16), 1.0)]
-KS = (12, 16, 20, 24, 28, 32, 36, 40)
-PER_ITEM = 10.0                 # seconds an item, about
+MAX_N = 8                       # entries in one countdown, at most (the grids and the narrator's ranks take eight)
+KS = (8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40)     # units an item: half-bars
+PER_ITEM = 6.5                  # seconds an item, about: the narrator's line and a beat to read the screen
+HOOK_S, BUILD_S, OUTRO_S = 3.6, 1.8, 5.2                 # seconds of hook, of #1's build-up and of outro, about
+LAND_S = 2.8                    # the stat lands this far into its screen, about
 FACT_MIN, REACT_MIN = 1.1, 2.0   # seconds a fact / the line about it stays up, at least
+
+
+@dataclass
+class Timing:
+    """The day's track for a countdown and its cut to it: plan["n"] entries, and
+    the units of each part."""
+    beat: object
+    plan: dict
+
+    @property
+    def n(self) -> int:
+        return self.plan["n"]
 
 
 @dataclass
@@ -232,38 +252,73 @@ def _title_html(text: str, width: float = 940, most: float = 72) -> tuple:
 
 # ------------------------------------------------------------------ timing
 
-def _plan(beat: ED.Beat, n: int) -> dict | None:
-    """Units per part: every item the same whole number of bars, about
-    PER_ITEM seconds each, the content between MIN_CONTENT and MAX_CONTENT."""
+def _land(per: float) -> int:
+    """The unit of an item's screen its stat lands on: about LAND_S in (unit 6
+    at 120 BPM, the reference's; unit 4 on a slow track)."""
+    return int(min(6, max(3, round(LAND_S / per))))
+
+
+def _plan(beat: ED.Beat, n_max: int, n_min: int | None = None) -> dict | None:
+    """Units per part, and how many entries (n_max down to n_min; all of them
+    when n_min isn't given): every item the same number of half-bars, about
+    PER_ITEM seconds each, the hook, the build-up and the outro about HOOK_S,
+    BUILD_S and OUTRO_S, the content between MIN_CONTENT and MAX_CONTENT."""
     u, per = beat.unit, beat.period
+    land = _land(per)
+    n_min = n_max if n_min is None else max(2, min(n_max, n_min))
+    hooks = [h for h in (4, 6, 8, 12) if 2.9 <= h * per <= 5.2] or [8]
+    builds = [b for b in (2, 4, 8) if 1.25 <= b * per <= 3.4] or [4]
+    outros = [o for o in (6, 8, 10, 12, 16) if 4.3 <= o * per <= 8.5] or [12]
     best = None
-    for (hook, build, outro), pen in SHAPES:
+    for n in range(n_max, n_min - 1, -1):
         for k in KS:
-            total = hook + n * k + build + outro
-            if not MIN_CONTENT <= u(total) <= MAX_CONTENT:
-                continue
-            score = abs(k * per - PER_ITEM) + pen + (.8 if k == 12 else 0)
-            if best is None or score < best[0]:
-                best = (score, dict(k=k, hook=hook, build=build, outro=outro, total=total))
+            if _slots(k, 0, per, land) is None:
+                continue                          # too short a screen for the stat and a line about it
+            for hook in hooks:
+                for build in builds:
+                    for outro in outros:
+                        total = hook + n * k + build + outro
+                        secs = u(total)
+                        if not MIN_CONTENT <= secs <= MAX_CONTENT:
+                            continue
+                        score = (abs(k * per - PER_ITEM) + .3 * abs(hook * per - HOOK_S)
+                                 + .3 * abs(build * per - BUILD_S) + .25 * abs(outro * per - OUTRO_S)
+                                 + .03 * (secs - MIN_CONTENT) + (.25 if k % 4 else 0) + .1 * (n_max - n))
+                        if best is None or score < best[0]:
+                            best = (score, dict(n=n, k=k, hook=hook, build=build, outro=outro, total=total,
+                                                land=land))
     return best[1] if best else None
 
 
-def _slots(k: int, m: int, per: float) -> tuple:
+def timing_for(ctx, salt: str, n_max: int, n_min: int | None = None) -> Timing | None:
+    """The day's track for the format `salt` and the cut of a countdown to it:
+    how many of up to n_max entries (at most MAX_N; n_min or more) and the
+    units of each part. None when no cut fits 57-84 s. A format asks this
+    first, builds its timing.n entries and hands both to cut()."""
+    beat = ED.music_for(ctx.seed, "hype", day=ctx.day, salt=salt)
+    plan = _plan(beat, min(n_max, MAX_N), n_min)
+    return Timing(beat, plan) if plan else None
+
+
+def _slots(k: int, m: int, per: float, land: int = 6) -> tuple | None:
     """(the units where each shown fact comes in, the unit of the line about
-    it) within a screen of k units whose stat lands on unit 6. Up to two
-    facts keep the reference's rhythm (k=20: 9, 12, then the line on 15); more
-    spread evenly from unit 8. Facts that can't stay up FACT_MIN are dropped
-    from the end."""
+    it) within a screen of k units whose stat lands on unit `land`. Up to two
+    facts keep the reference's rhythm (k=20, land 6: 9, 12, then the line on
+    15); more spread evenly from two units after the stat. Facts that can't
+    stay up FACT_MIN are dropped from the end; None when not even the line
+    about it can stay up REACT_MIN after the stat."""
     f_min = max(2, math.ceil(FACT_MIN / per - 1e-9))
     r_min = max(3, math.ceil(REACT_MIN / per - 1e-9))
+    if k - (land + 1) < r_min:
+        return None
     while True:
         if m == 0:
-            return [], max(7, min(round(.45 * k), k - r_min))
+            return [], max(land + 1, min(round(.45 * k), k - r_min))
         if m <= 2:
-            a = max(8, round(.45 * k)) if k >= 16 else 7
+            a = max(land + 2, round(.45 * k)) if k >= 16 else land + 1
             r = max(a + f_min * m, round(.75 * k))
         else:
-            a = 8
+            a = land + 2
             r = max(a + f_min * m, round(a + (k - a) * m / (m + 1.6)))
         if k - r >= r_min:
             return [a + round((r - a) * i / m) for i in range(m)], r
@@ -306,18 +361,24 @@ def _grid(n: int, top: float, bottom: float, one_row_h: float = 420) -> list:
 # ------------------------------------------------------------------ the cut
 
 def cut(ctx, entries: list, *, salt: str, title: str, sub: str, tease: str, ask: str, crown: str = "👑",
-        wait: str = "wait for #1 👀"):
+        wait: str = "wait for #1 👀", timing: Timing | None = None):
     """The countdown edit of `entries` (#1 first), or None when no cut of them
-    fits 57-84 s on the day's track."""
-    n = len(entries)
-    if n < 2:
+    fits 57-84 s on the day's track. With `timing` (from timing_for(), which
+    a format asks first to know how many entries to make) the cut is that one;
+    without it, every entry is shown. comp.shown is how many were."""
+    if len(entries) < 2:
         return None
-    beat = ED.music_for(ctx.seed, "hype", day=ctx.day, salt=salt)
-    plan = _plan(beat, n)
-    if plan is None:
+    if timing is None:
+        timing = timing_for(ctx, salt, len(entries), len(entries))
+        if timing is None:
+            return None
+    beat, plan = timing.beat, timing.plan
+    entries = entries[:plan["n"]]
+    n = len(entries)
+    if n != plan["n"]:
         return None
     u, per = beat.unit, beat.period
-    k = plan["k"]
+    k, land = plan["k"], plan["land"]
     content_end = u(plan["total"])
     ed = ED.Edit(beat, content_end, ctx.seed)
     cam, rnd = ed.cam, ed.rnd
@@ -397,7 +458,8 @@ def cut(ctx, entries: list, *, salt: str, title: str, sub: str, tease: str, ask:
             over += ED.caption(e.tag, TOP_R - 230, 312, 34, bu(1), style="lime", align="right", width=140,
                                weight=800, rot=4)
         # the stat rolls up (or stands as its guess) on the beat and lands with a hit
-        c0, c1 = bu(2), bu(6)
+        roll = 2 if land >= 4 else 1
+        c0, c1 = bu(roll), bu(land)
         st = e.stat
         over += ED.caption(st.kicker, MID, KICK_Y, _fit(st.kicker, 800, KICK_F, 28), c0, style="dark", weight=700,
                            rot=-1, width=820)
@@ -412,14 +474,14 @@ def cut(ctx, entries: list, *, salt: str, title: str, sub: str, tease: str, ask:
                                c1 - FRAME, width=STAT_W, weight=900, rot=-1, lh=1.28)
             over += ED.caption(st.text, MID, STAT_Y, size, c1, width=STAT_W, weight=900, rot=-1, lh=1.28,
                                anim="edslam")
-        for j in range(2, 6):
+        for j in range(roll, land):
             ed.cue(bu(j), "tick2")
         ed.cue(c1, "boom" if rank <= 2 else "impact")
         cam.shake(c1, 16 if rank > 1 else 24, .4)
         cam.punch(c1, .05)
         cam.flash(c1, .25 if rank > 1 else .45, .18)
         # one caption slot over the lower half of the tile: the facts, then the line about it
-        f_units, r_unit = _slots(k, len(e.facts), per)
+        f_units, r_unit = _slots(k, len(e.facts), per, land)
         times = [bu(f) for f in f_units] + [bu(r_unit)]
         for j, fu in enumerate(f_units):
             text = e.facts[j]
@@ -461,7 +523,7 @@ def cut(ctx, entries: list, *, salt: str, title: str, sub: str, tease: str, ask:
 
     # ------------------------------------------------------------ outro
     s0 = ui
-    t_out, t_code = u(s0), u(s0 + 4)
+    t_out, t_code = u(s0), u(s0 + min(4, plan["outro"] // 2))
     tiles, labels, first = "", "", ""
     for i, (x, y, w, h) in enumerate(_grid(n, 722, 1306, one_row_h=440)):
         iid, tl = tile_for(i, x, y, w, h, fig=.92)
@@ -490,4 +552,5 @@ def cut(ctx, entries: list, *, salt: str, title: str, sub: str, tease: str, ask:
 
     comp = ed.finish()
     comp.timeline = when
+    comp.shown = n
     return comp

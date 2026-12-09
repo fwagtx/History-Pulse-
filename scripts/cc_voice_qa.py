@@ -82,9 +82,28 @@ def hear(x: np.ndarray, sr: int = 16000) -> str:
     quiet = np.zeros(int(.3 * 16000), dtype=np.float32)      # Whisper drops a clip's first word without a lead-in
     x = np.concatenate([quiet, x, quiet])
     st = recognizer().create_stream()
+    if hasattr(st, "set_option"):
+        # the recognizer stops at 6 word-pieces a second unless told otherwise: fine for slow speech, but it cut
+        # the quick narrator's lines short ("19 tokens for 3.17 s of audio") and they read as missed words
+        st.set_option("max_tokens_per_second", "14")
     st.accept_waveform(16000, x)
     recognizer().decode_stream(st)
-    return st.result.text.strip()
+    return _unloop(st.result.text.strip())
+
+
+def _unloop(text: str) -> str:
+    """`text` without a recognizer's stutter: Whisper sometimes writes a line it
+    heard once two or three times over ("8. Stick em up ... 2025. 8. Stick em
+    up ... 2025. 8. Stick em"). When the words from some point on only repeat
+    the words before it (four or more of them), they're dropped."""
+    ws = text.split()
+    low = [w.lower() for w in ws]
+    for n in range(4, len(ws) // 2 + 1):
+        # the last word may be cut off where the recognizer stopped ("la" for "last")
+        if (all(low[i] == low[i % n] for i in range(n, len(ws) - 1))
+                and low[(len(ws) - 1) % n].startswith(low[-1])):
+            return " ".join(ws[:n])
+    return text
 
 
 # ------------------------------------------------------------------ comparing what was said with what was heard
@@ -131,7 +150,15 @@ def words(text: str) -> list:
                 break
             i += 1
         out.append(str(total + cur))
-    return out
+    # "twenty twenty-five" is one year ("2025", as the recognizer writes it), and "number eight" a rank it writes
+    # "8." or "#8" as often as "Number 8": neither is a word missed
+    merged = []
+    for w in out:
+        if merged and merged[-1] in ("19", "20") and w.isdigit() and len(w) <= 2:
+            merged[-1] = f"{merged[-1]}{int(w):02d}"
+        else:
+            merged.append(w)
+    return [w for i, w in enumerate(merged) if not (w == "number" and i + 1 < len(merged) and merged[i + 1].isdigit())]
 
 
 def missed(said: str, heard: str) -> tuple:

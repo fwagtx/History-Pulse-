@@ -27,8 +27,12 @@ Anime like"). It isn't one of Kokoro's stock voices; it's made here from them
                        higher and nothing is pitch-shifted afterwards
   resonance            2 semitones up, by resampling (younger, brighter); the
                        model is run that much slower, so the pace comes out right
-  pace                 1.33, and pauses over 0.16 s cut to 0.1 s (tighten), the
-                       way a TikTok voiceover is cut
+  pace                 1.66. She talks at 1.33, the pace of the lineup the owner
+                       picked from, and is then played 1.25 times as fast at
+                       the same pitch (quicken): the owner, 2026-12-09, on the
+                       first narrated video, "I need you to make the voice
+                       quicker please". Pauses over 0.16 s are cut to 0.1 s
+                       (tighten), the way a TikTok voiceover is cut
   first words          a silent run-up before each line (CUSTOM's "run_up"), so
                        its first word is said in full, not swallowed
 
@@ -63,9 +67,16 @@ CUSTOM = {
         "push": 1.5,
         "pitch": 1.775567,      # 285 Hz over am_fenrir's own 143, less the 2 semitones the resampling adds
         "formant": 2.0,         # semitones
-        "speed": 1.33,
-        "max_speed": 1.42,      # a line that runs long may be said this fast: as clear as 1.33 when checked
-                                # with speech recognition; from 1.5 the words run together
+        "tempo": 1.25,          # how much of the pace is playing her faster at the same pitch (quicken). Kokoro's
+                                # own speed can't do it: checked with speech recognition over 30 of the videos'
+                                # lines, it's as clear at 1.42 as at 1.33 (33 words of 384 missed, names mostly),
+                                # misses 49 at 1.5 and 92 at 1.6, where it drops words. Played faster instead she
+                                # stays as clear: 33, 31, 34, 34 and 35 missed at 1.15, 1.2, 1.25, 1.3 and 1.4.
+                                # (The long video's 94 lines, many of them a second long and dense: 76 of 928
+                                # missed at 1.0, 85 at 1.15, 91 at 1.2, 90 at 1.25. Holding the densest lines
+                                # back made no difference, so the tempo is the same for every line.)
+        "speed": 1.66,          # the pace: 1.33 x the tempo (about 260 words a minute; 1.33 was about 215)
+        "max_speed": 1.77,      # a line that runs long may be said this fast (Kokoro's 1.42 x the tempo)
         "run_up": "... ",       # said (silently) before every line: see speak()
         "lang": "en-us",
     },
@@ -203,6 +214,36 @@ def _stretch(x: np.ndarray, m: int) -> np.ndarray:
     return np.fft.irfft(out, m) * (m / len(x))
 
 
+def quicken(x: np.ndarray, rate: float, sr: int = SR, win: float = .025, tol: float = .006) -> np.ndarray:
+    """x played `rate` times as fast at the same pitch and resonance (WSOLA):
+    25 ms windows taken from x every rate * 12.5 ms and overlapped every
+    12.5 ms, each slid up to `tol` either way to where it lines up best with
+    the wave so far. Every sound is still there, just for less time -- which is
+    why the voice stays clear where a faster Kokoro starts dropping words."""
+    if abs(rate - 1) < 1e-3 or len(x) < 4 * int(win * sr):
+        return x
+    n = int(win * sr) // 2 * 2
+    hs, t = n // 2, int(tol * sr)
+    ha = hs * rate
+    w = np.hanning(n + 1)[:n]                       # at half overlap these add up to 1
+    xp = np.concatenate([np.zeros(t), np.asarray(x, dtype=np.float64), np.zeros(n + 2 * t)])
+    frames = max(1, int((len(x) - n) / ha) + 1)
+    out = np.zeros(frames * hs + n)
+    pos = t
+    for k in range(frames):
+        a = int(round(k * ha)) + t
+        if k:
+            follows = xp[pos + hs:pos + hs + n]     # what came next in x after the last window
+            seg = xp[a - t:a + t + n]
+            cc = np.correlate(seg, follows, "valid")
+            cs = np.concatenate([[0.0], np.cumsum(seg ** 2)])
+            pos = a - t + int(np.argmax(cc / (np.sqrt(cs[n:n + 2 * t + 1] - cs[:2 * t + 1]) + 1e-9)))
+        else:
+            pos = a
+        out[k * hs:k * hs + n] += w * xp[pos:pos + n]
+    return out[:int(len(x) / rate) + hs]
+
+
 def trim(x: np.ndarray, floor_db: float = -45.0, pad: float = .03) -> np.ndarray:
     """Without the silence Kokoro leaves at both ends (30 ms kept), so a line
     starts right on its beat and the lines run tight."""
@@ -309,16 +350,18 @@ def speak(text: str, voice: str = VOICE, speed: float | None = None) -> np.ndarr
         assert sr == SR
         return audio.astype(np.float32)
     r = 2 ** (spec["formant"] / 12)
+    tempo = spec.get("tempo", 1.0)
     # The run-up: with nothing before it the model swallows a line's first, unstressed word ("Use code bad" was
     # heard as "If code bad", "It came out in" as "Come on in", "And that's the list" as "Naturalist"; over 16
     # typical lines speech recognition missed 16 words of 159 without it, 2 with it). A silent "... " in front
     # gives it the run-up a sentence has in mid-speech; the pause it makes is trimmed off below.
     audio, sr = _engine_for(spec["pitch"]).create(spec.get("run_up", "") + text, voice=_style(voice),
-                                                  speed=(speed or spec["speed"]) / r, lang=spec["lang"])
+                                                  speed=(speed or spec["speed"]) / r / tempo, lang=spec["lang"])
     assert sr == SR
     x = audio.astype(np.float64)
     if r != 1:
-        x = _stretch(x, int(round(len(x) / r)))     # resonance and pitch up by r; the pace back to `speed`
+        x = _stretch(x, int(round(len(x) / r)))     # resonance and pitch up by r; the pace back to speed / tempo
+    x = quicken(x, tempo)                           # ...and on to `speed`, at the same pitch
     return tighten(trim(x)).astype(np.float32)
 
 

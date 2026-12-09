@@ -5,7 +5,7 @@ real track. Not the ones gone the longest -- that's cc_edit_longest_gone.
 
     build(ctx, kind="outfit")       kind: outfit | pickaxe | emote | backpack | glider
 
-  hook    frame 0: "the rarest skins in fortnite 😭" over the five on their
+  hook    frame 0: "the rarest skins in fortnite 😭" over them on their
           tiles, "fewest times in the item shop 🛒"; a bar later "wait for #1 👀"
   items   #5 to #2, cut on bar lines: the rank, the name, "in the item shop"
           over "? times" while the ticks run, "only once" slamming in on the
@@ -13,8 +13,8 @@ real track. Not the ones gone the longest -- that's cc_edit_longest_gone.
           season, and one line about it ("that was over 7 years ago 😭")
   #1      "and #1 is… 🥁" over its silhouette, "the fewest times in the item
           shop 👀", the drop, 💎 on its tile
-  outro   the five with their days in the shop ("#1 · 1 day"; "#1 · once" /
-          "#2 · 2x" when not all five were in it once), "do you own any of
+  outro   all of them with their days in the shop ("#1 · 1 day"; "#1 · once" /
+          "#2 · 2x" when not all of them were in it once), "do you own any of
           these? 👇", use code BAD
 
 Ranking and truth -- cc_rarity's rules, through the classic data functions
@@ -32,8 +32,9 @@ days and first/last days up to ctx.day):
   - "for just 3 days: <dates>"    <- its days in the shop, when it had one run
   - "last seen <date>"            <- its latest day in the shop
   - "that was over 7 years ago"   <- whole years from that day to ctx.day
-Every one of the five must have art, or no video (None): skipping one would
-put the wrong rank on the next. Never why it's rare, never that it won't
+Five to eight of them, as many as the day's track takes at the narrator's
+pace (cc_edit_countdown.timing_for). The list stops before one without art
+(skipping it would put the wrong rank on the next); fewer than five: None. Never why it's rare, never that it won't
 come back, never "rarest ever" beyond what the ranking is.
 """
 
@@ -46,12 +47,15 @@ from cc_fmt_most_common import KINDS, _ranked
 from cc_fmt_rarity import _item, _season_text, history
 from cc_formats import Ctx, Video, _caption, _hashtags, num
 
-COUNT = 5
+COUNT = CD.MAX_N                # as many as a countdown takes (CD.timing_for picks how many of them it shows)
+LEAST = 5                       # fewer than this: not a countdown
 MIN_AGE = 365                   # days from its first day in the shop to ctx.day, at least
 
 
-def rows(ctx: Ctx, kind: str, count: int = COUNT) -> list | None:
-    """The `count` rarest of `kind` as of ctx.day, rarest first, or None."""
+def rows(ctx: Ctx, kind: str, count: int = COUNT, least: int = LEAST) -> list | None:
+    """The `count` rarest of `kind` as of ctx.day, rarest first -- fewer when
+    one of them has no art (the list stops before it: a rank is never skipped)
+    -- or None when that leaves fewer than `least`."""
     hist = history()
     listed = CD.listed_today(ctx)
     gone = [r for r in _ranked(hist, ctx.day, kind, None) if r["key"] not in listed and r["last"] < ctx.day]
@@ -73,11 +77,9 @@ def rows(ctx: Ctx, kind: str, count: int = COUNT) -> list | None:
                         **{"with": left[key] - 1 if key[0] else 0}))
         if len(out) == count:
             break
-    if len(out) < count:
-        return None
-    if any(not ctx.art(r["item"]) for r in out):
-        return None
-    return out
+    no_art = next((k for k, r in enumerate(out) if not ctx.art(r["item"])), len(out))
+    out = out[:no_art]
+    return out if len(out) >= least else None
 
 
 def _set(raw: dict) -> str:
@@ -126,9 +128,13 @@ def build(ctx: Ctx, kind: str = "outfit", **_):
     picked = rows(ctx, kind)
     if not picked:
         return None
+    timing = CD.timing_for(ctx, "rarest", len(picked), LEAST)     # the track, and how many of them it shows
+    if timing is None:
+        return None
+    picked = picked[:timing.n]
     word, cap, one = KINDS[kind]
     rnd = random.Random(ctx.seed * 7 + 3)
-    # The outro's labels: the days when all five were in the shop once (the
+    # The outro's labels: the days when all of them were in the shop once (the
     # days are what order them then), else how many times.
     by_days = all(r["times"] == 1 for r in picked)
     top_one_day = picked[0]["times"] == 1 and picked[0]["days"] == 1
@@ -145,7 +151,7 @@ def build(ctx: Ctx, kind: str = "outfit", **_):
                         guess="? times"),
             facts, lines[rank - 1],
             label=_days(r["days"]) if by_days else ("once" if times == 1 else f"{times}x")))
-    comp = CD.cut(ctx, entries, salt="rarest", title=f"the rarest {cap} in fortnite 😭",
+    comp = CD.cut(ctx, entries, timing=timing, salt="rarest", title=f"the rarest {cap} in fortnite 😭",
                   sub="fewest times in the item shop 🛒", tease="the fewest times in the item shop 👀",
                   ask="do you own any of these? 👇", crown="💎")
     if comp is None:

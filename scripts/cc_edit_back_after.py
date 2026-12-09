@@ -28,9 +28,13 @@ Data and truth -- cc_rarity.back_in_shop through the classic's own pieces
   - one card per comeback: items last in the shop the same day that came back
     the same day are one comeback (the classic's grouping), named by their
     shop section or set when they share one, else by the lead item
-  - at least 180 days away, or -- when that leaves fewer than three
-    comebacks -- at least 90 (as cc_samples does); fewer than three either
-    way: None, the slot makes something else. Up to five, longest last.
+  - at least 90 days away (as cc_samples does); fewer than three comebacks:
+    None, the slot makes something else. Up to eight, longest last, as many
+    as the day's track takes at the narrator's pace (CD.timing_for). Until
+    2026-12-09 the ones of 90 to 180 days were only shown when fewer than
+    three were longer, five at most: four comebacks then took 12 s a screen,
+    and the owner asked for quicker videos; a quicker countdown is a longer
+    list, so they now fill its lower ranks.
   - "in the item shop N times before" <- separate runs before this listing
   - prices are the rows' own.
   - "the longest wait in today's shop" only when nothing in today's shop, of
@@ -47,7 +51,8 @@ import cc_voiceover as VO
 from cc_fmt_rarity import SHOWN, TYPE_ORDER, _group_title, history
 from cc_formats import Ctx, Video, _caption, _hashtags, num
 
-MIN_CARDS, MAX_CARDS = 3, 5
+MIN_CARDS, MAX_CARDS = 3, CD.MAX_N      # CD.timing_for picks how many of a day's comebacks the track takes
+MIN_DAYS = 90                           # a comeback: back after this many days, at least
 
 
 def cards(ctx: Ctx, min_days: int) -> tuple:
@@ -117,11 +122,13 @@ def _options(gone: int, last, times: int, single: bool, rank: int, longest: int,
 
 
 def build(ctx: Ctx, **_):
-    got, longest = cards(ctx, 180)
-    if len(got) < MIN_CARDS:
-        got, longest = cards(ctx, 90)
+    got, longest = cards(ctx, MIN_DAYS)          # longest wait first
     if len(got) < MIN_CARDS:
         return None
+    timing = CD.timing_for(ctx, "back_after", len(got), MIN_CARDS)
+    if timing is None:
+        return None
+    got = got[:timing.n]
     rnd = random.Random(ctx.seed * 7 + 11)
     lines = CD.choose([_options(gone, last, members[0][2], len(members) == 1, rank, longest, ctx.day)
                        for rank, (gone, last, members, _) in enumerate(got, 1)], rnd)
@@ -145,15 +152,18 @@ def build(ctx: Ctx, **_):
             lines[rank - 1], name=title or row["name"], tag="tied" if tied and rank > 1 else "",
             label=f"{gone:,} days"))
     top = got[0][0]
-    comp = CD.cut(ctx, entries, salt="back_after", title=f"back in the shop after {top:,} days 😭",
+    comp = CD.cut(ctx, entries, timing=timing, salt="back_after", title=f"back in the shop after {top:,} days 😭",
                   sub="today's longest comebacks 🛒", tease="the longest wait 👀",
                   ask="which one were you waiting for? 👇", crown="🎉")
     if comp is None:
         return None
 
     # ------------------------------------------------------------ what the narrator says
+    # the line about it too (the one on the screen) where a screen is long: a day with few comebacks
+    roomy = {rank: comp.timeline[rank][1] - comp.timeline[rank][0] >= 8.0 for rank in range(1, len(got) + 1)}
     said = [(title or members[0][0]["name"], f"Back after {VO.said_num(gone)} days.",
-             VO.said_text(lines[0]) if rank == 1 else f"Last in the shop {VO.said_day(last, True)}.")
+             *((VO.said_text(lines[0]),) if rank == 1 else
+               (f"Last in the shop {VO.said_day(last, True)}.",) + ((VO.said_text(lines[rank - 1]),) if roomy[rank] else ())))
             for rank, (gone, last, members, title) in enumerate(got, 1)]
     narration = VO.countdown((f"Back in the shop after {VO.said_num(top)} days!", "Today's longest comebacks!"), said,
                              "Which one were you waiting for?", VO.FOLLOW_SHOP)
