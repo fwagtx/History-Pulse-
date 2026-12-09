@@ -1,24 +1,24 @@
 {
  "tag": "shop-2026-12-09",
  "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-09/",
- "checked_at": "2026-12-09T00:35:21+00:00",
+ "checked_at": "2026-12-09T05:07:54+00:00",
  "files": {
   "bad-2026-12-09-1-edit-most-common-backpack-cover.png": 928869,
   "bad-2026-12-09-1-edit-most-common-backpack-qa.jpg": 351922,
-  "bad-2026-12-09-1-edit-most-common-backpack.mp4": 19665772,
+  "bad-2026-12-09-1-edit-most-common-backpack.mp4": 19689030,
   "bad-2026-12-09-2-edit-shop-recap-cover.png": 765863,
   "bad-2026-12-09-2-edit-shop-recap-qa.jpg": 293809,
-  "bad-2026-12-09-2-edit-shop-recap.mp4": 18654451,
+  "bad-2026-12-09-2-edit-shop-recap.mp4": 18649574,
   "bad-2026-12-09-3-edit-og-check-cover.png": 662994,
   "bad-2026-12-09-3-edit-og-check-qa.jpg": 288061,
-  "bad-2026-12-09-3-edit-og-check.mp4": 15877901,
+  "bad-2026-12-09-3-edit-og-check.mp4": 15892835,
   "bad-2026-12-09-4-edit-back-after-cover.png": 533924,
   "bad-2026-12-09-4-edit-back-after-qa.jpg": 262602,
-  "bad-2026-12-09-4-edit-back-after.mp4": 14242963,
+  "bad-2026-12-09-4-edit-back-after.mp4": 14256010,
   "bad-2026-12-09-5-edit-rarest-emote-cover.png": 622487,
   "bad-2026-12-09-5-edit-rarest-emote-qa.jpg": 260254,
-  "bad-2026-12-09-5-edit-rarest-emote.mp4": 12559365,
-  "manifest.json": 20273
+  "bad-2026-12-09-5-edit-rarest-emote.mp4": 12570989,
+  "manifest.json": 29526
  },
  "manifest": {
   "shop_day": "2026-12-09",
@@ -27,7 +27,9 @@
   "rotation_utc": "2026-12-10T00:00:00Z",
   "rotation_local": "2026-12-09T18:00:00",
   "release": "shop-2026-12-09",
-  "generated_utc": "2026-12-09T00:35:07Z",
+  "generated_utc": "2026-12-09T05:06:19Z",
+  "voice": "cute",
+  "voice_problem": "",
   "videos": [
    {
     "slot": 1,
@@ -66,7 +68,65 @@
      "ok": true,
      "violations": 0,
      "cover": 0
-    }
+    },
+    "voice": "cute",
+    "voice_lines": 9,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 2.94,
+      "text": "The most common back blings in Fortnite! Wait for number one!"
+     },
+     {
+      "screen": "5",
+      "at": 4.54,
+      "seconds": 4.83,
+      "text": "Number five: Last Kiss! In the Item Shop sixty-five times. Last seen thirty-nine days ago."
+     },
+     {
+      "screen": "4",
+      "at": 15.15,
+      "seconds": 4.23,
+      "text": "Number four: Scrappy! In the Item Shop sixty-six times. Last seen thirty days ago."
+     },
+     {
+      "screen": "3",
+      "at": 25.69,
+      "seconds": 4.76,
+      "text": "Number three: Nucleus! In the Item Shop sixty-seven times. Last seen forty-eight days ago."
+     },
+     {
+      "screen": "2",
+      "at": 36.28,
+      "seconds": 4.25,
+      "text": "Number two: Red Shield! In the Item Shop seventy-one times. And it's in the shop today!"
+     },
+     {
+      "screen": "build",
+      "at": 46.82,
+      "seconds": 0.67,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 48.98,
+      "seconds": 4.36,
+      "text": "Red Alert! In the Item Shop seventy-three times. No back bling has been in the shop more!"
+     },
+     {
+      "screen": "outro",
+      "at": 59.57,
+      "seconds": 3.09,
+      "text": "How many of these do you own? Follow for the Item Shop every day!"
+     },
+     {
+      "screen": "end",
+      "at": 65.76,
+      "seconds": 3.47,
+      "text": "Buying something? Use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
    },
    {
     "slot": 2,
@@ -105,7 +165,77 @@
      "ok": true,
      "violations": 0,
      "cover": 0
-    }
+    },
+    "voice": "cute",
+    "voice_lines": 11,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 2.33,
+      "text": "Today's Fortnite Item Shop! Here's what's worth knowing."
+     },
+     {
+      "screen": "bundle",
+      "at": 5.51,
+      "seconds": 4.22,
+      "text": "The South Park bundle is four thousand V-Bucks today. You save sixty-eight hundred!"
+     },
+     {
+      "screen": "item2",
+      "at": 13.48,
+      "seconds": 3.88,
+      "text": "First up, Moon Punk Ione: eight hundred V-Bucks. It leaves at the next reset!"
+     },
+     {
+      "screen": "item3",
+      "at": 18.82,
+      "seconds": 3.74,
+      "text": "Next, Airlift: twelve hundred V-Bucks. It's OG: Chapter one, Season five."
+     },
+     {
+      "screen": "item4",
+      "at": 24.18,
+      "seconds": 3.49,
+      "text": "Dark Shard, for twelve hundred V-Bucks. Leaving at the next reset too!"
+     },
+     {
+      "screen": "item5",
+      "at": 29.55,
+      "seconds": 1.73,
+      "text": "Then Par Patroller: eight hundred V-Bucks."
+     },
+     {
+      "screen": "item6",
+      "at": 34.84,
+      "seconds": 3.05,
+      "text": "Chew Toy: five hundred V-Bucks. Also leaving at the next reset."
+     },
+     {
+      "screen": "item7",
+      "at": 40.18,
+      "seconds": 3.75,
+      "text": "Next, Renegade: eight hundred V-Bucks. It's OG: Chapter one, Season one."
+     },
+     {
+      "screen": "item8",
+      "at": 45.48,
+      "seconds": 4.09,
+      "text": "And Flappy Flyer: eight hundred V-Bucks. That one leaves at the next reset as well!"
+     },
+     {
+      "screen": "outro",
+      "at": 50.79,
+      "seconds": 2.44,
+      "text": "What are you buying? Follow for the Item Shop every day!"
+     },
+     {
+      "screen": "end",
+      "at": 58.63,
+      "seconds": 3.12,
+      "text": "Don't forget: use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
    },
    {
     "slot": 3,
@@ -144,7 +274,65 @@
      "ok": true,
      "violations": 0,
      "cover": 0
-    }
+    },
+    "voice": "cute",
+    "voice_lines": 9,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 2.83,
+      "text": "How old is today's Item Shop? Here are its oldest items."
+     },
+     {
+      "screen": "5",
+      "at": 3.63,
+      "seconds": 4.54,
+      "text": "Number five: Zany! An emote from Chapter one, Season four. Five hundred V-Bucks today."
+     },
+     {
+      "screen": "4",
+      "at": 13.87,
+      "seconds": 4.84,
+      "text": "Number four: Airfoil! A pickaxe from Chapter one, Season four. Eight hundred V-Bucks today."
+     },
+     {
+      "screen": "3",
+      "at": 24.11,
+      "seconds": 4.74,
+      "text": "Number three: Steelcast! A back bling from Chapter one, Season three. Two hundred V-Bucks today."
+     },
+     {
+      "screen": "2",
+      "at": 34.24,
+      "seconds": 4.81,
+      "text": "Number two: Red Shield! A back bling from Chapter one, Season three. Three hundred V-Bucks today."
+     },
+     {
+      "screen": "build",
+      "at": 44.59,
+      "seconds": 0.67,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 46.29,
+      "seconds": 3.38,
+      "text": "Renegade! From Chapter one, Season one. The oldest in today's shop."
+     },
+     {
+      "screen": "outro",
+      "at": 56.53,
+      "seconds": 2.49,
+      "text": "How OG is your locker? Follow for tomorrow's shop!"
+     },
+     {
+      "screen": "end",
+      "at": 61.49,
+      "seconds": 3.32,
+      "text": "And if you're buying, use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
    },
    {
     "slot": 4,
@@ -182,7 +370,59 @@
      "ok": true,
      "violations": 0,
      "cover": 0
-    }
+    },
+    "voice": "cute",
+    "voice_lines": 8,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 2.53,
+      "text": "Back in the shop after three hundred and fifty-six days!"
+     },
+     {
+      "screen": "4",
+      "at": 3.63,
+      "seconds": 5.77,
+      "text": "Number four: Chicken Wing It! Back after a hundred and ninety-three days. Last in the shop May thirtieth, twenty twenty-six."
+     },
+     {
+      "screen": "3",
+      "at": 15.64,
+      "seconds": 6.32,
+      "text": "Number three: Froststorm Bomber! Back after a hundred and ninety-five days. Last in the shop May twenty-eighth, twenty twenty-six."
+     },
+     {
+      "screen": "2",
+      "at": 27.64,
+      "seconds": 5.96,
+      "text": "Number two: Shot Rock Tote! Back after two hundred and six days. Last in the shop May seventeenth, twenty twenty-six."
+     },
+     {
+      "screen": "build",
+      "at": 39.65,
+      "seconds": 0.67,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 41.37,
+      "seconds": 4.19,
+      "text": "Frozen Legends! Back after three hundred and fifty-six days. That's about twelve months."
+     },
+     {
+      "screen": "outro",
+      "at": 53.35,
+      "seconds": 2.48,
+      "text": "Which one were you waiting for? Follow for tomorrow's shop!"
+     },
+     {
+      "screen": "end",
+      "at": 58.33,
+      "seconds": 3.48,
+      "text": "Support the channel: use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
    },
    {
     "slot": 5,
@@ -221,7 +461,65 @@
      "ok": true,
      "violations": 0,
      "cover": 0
-    }
+    },
+    "voice": "cute",
+    "voice_lines": 9,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 2.41,
+      "text": "The rarest emotes in Fortnite! Wait for number one!"
+     },
+     {
+      "screen": "5",
+      "at": 4.98,
+      "seconds": 5.88,
+      "text": "Number five: Deep End! In the Item Shop only once, for just one day. Last seen July fifth, twenty twenty-five."
+     },
+     {
+      "screen": "4",
+      "at": 14.5,
+      "seconds": 5.38,
+      "text": "Number four: Wobblin'! Same story: only once in the shop. Last seen July third, twenty twenty-five."
+     },
+     {
+      "screen": "3",
+      "at": 23.98,
+      "seconds": 4.67,
+      "text": "Number three: Beat Chopper! Only once as well. Last seen July second, twenty twenty-five."
+     },
+     {
+      "screen": "2",
+      "at": 33.45,
+      "seconds": 4.39,
+      "text": "Number two: Front Page Pose! Once. That's it. Last seen April first, twenty twenty-five."
+     },
+     {
+      "screen": "build",
+      "at": 43.09,
+      "seconds": 0.67,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 45.36,
+      "seconds": 5.33,
+      "text": "Zombie Shambles! In the Item Shop only once. For one day. Ever! Last seen November sixth, twenty twenty."
+     },
+     {
+      "screen": "outro",
+      "at": 54.97,
+      "seconds": 2.84,
+      "text": "Do you own any of these? Follow for the Item Shop every day!"
+     },
+     {
+      "screen": "end",
+      "at": 61.98,
+      "seconds": 3.47,
+      "text": "Buying something? Use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
    }
   ]
  }
