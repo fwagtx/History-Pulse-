@@ -353,7 +353,7 @@ def countdown(lv, rows: list, day: date, hist: R.History, rnd: random.Random, st
         move = "whip" if rank % 2 else "zoom"
         if rank == cta_before and rank != n:
             lv.segment([two("Quick one before the top {n}.", n=rank),
-                        ("If you're buying anything in the Item Shop, you can support the channel with code B, A, D.",
+                        ("If you're buying anything in the Item Shop, you can support the channel with code bad.",
                          "If you're buying anything in the Item Shop, you can support the channel with code BAD."),
                         "Just type it into the Support-A-Creator box. Thanks, it really helps. 💚"],
                        cta_screen, cue="swoosh", min_len=8)
@@ -539,11 +539,11 @@ def _make(ep: dict, day: date, hist: R.History, art, rnd: random.Random, seed: i
     def close(lv, question, rows):
         if cadence:
             ending = [f"If you want more like this, subscribe. {cadence} 🔔",
-                      ("And if you're buying anything in the Item Shop, use code B, A, D. See you next time.",
+                      ("And if you're buying anything in the Item Shop, use code bad. See you next time.",
                        "And if you're buying anything in the Item Shop, use code BAD. See you next time! 💚")]
         else:
             ending = ["If you want more like this, subscribe. There's a new one every weekday. 🔔",
-                      ("And if you're buying anything in the Item Shop, use code B, A, D. See you tomorrow.",
+                      ("And if you're buying anything in the Item Shop, use code bad. See you tomorrow.",
                        "And if you're buying anything in the Item Shop, use code BAD. See you tomorrow! 💚")]
         lv.segment(["And that's the list.", question] + ending,
                    lambda lv_, s: outro_screen(lv_, s, rows, question.lower()), chapter="Outro", min_len=11)

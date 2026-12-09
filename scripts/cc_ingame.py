@@ -125,31 +125,9 @@ CSS = f"""
 # ------------------------------------------------------------------ the voice
 
 def _timed_model() -> Path:
-    """kokoro-v1.0.onnx with the duration predictor's frames per sound exposed
-    as a second output, "duration" (what kokoro-onnx reads timings from). The
-    model is unchanged otherwise: same voice, same speed."""
+    """kokoro-v1.0.onnx with each sound's length as a second output (cc_voice.timed_model)."""
     import cc_voice as V
-    src = V._fetch(V.MODEL)
-    dst = src.with_name("kokoro-v1.0-timed.onnx")
-    if dst.exists():
-        return dst
-    try:
-        import onnx
-    except ModuleNotFoundError:
-        import cc_bootstrap
-        cc_bootstrap.ensure_pip({"onnx": "onnx"})
-        import onnx
-    from onnx import TensorProto, helper
-    m = onnx.load(str(src))
-    # Round -> Clip(min 1) -> Cast(int64) -> Gather: the frames per token that
-    # the decoder repeats each token for (Kokoro's pred_dur).
-    m.graph.node.append(helper.make_node("Identity", ["/encoder/Gather_output_0"], ["duration"],
-                                         name="duration_out"))
-    m.graph.output.append(helper.make_tensor_value_info("duration", TensorProto.INT64, ["tokens"]))
-    tmp = dst.with_suffix(".tmp")
-    onnx.save(m, str(tmp))
-    tmp.replace(dst)
-    return dst
+    return V.timed_model()
 
 
 _engine = None
@@ -256,6 +234,8 @@ class Line:
     def __init__(self, text: str, voice: str = VOICE, speed: float = SPEED):
         self.text = text
         said, shown = _parse(text)
+        import cc_voice as V
+        said = V.spoken(said)                      # the code as a word ("use code bad"), never spelled out
         first = next(iter(VOICES.get(voice, {voice: 1.0})))
         lang = "en-gb" if first.startswith("b") else "en-us"
         audio, sr, timings = engine().create_timed(said, voice=_style(voice), speed=speed, lang=lang)

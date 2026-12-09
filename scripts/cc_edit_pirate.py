@@ -792,7 +792,7 @@ def _post_time(day: date, at: tuple, about_shop: bool) -> datetime:
     return local
 
 
-def make_daily(shop: dict, cast: dict, art, out: Path, voice: str = "michael", at: list | None = None,
+def make_daily(shop: dict, cast: dict, art, out: Path, voice: str = "cute", at: list | None = None,
                no_video: bool = False) -> list:
     """Build D's three into `out` and return their manifest entries (cc_build's
     shape, with "series": "pirate"); [] past END or with no One Piece offers."""
@@ -876,7 +876,8 @@ def main():
     ap.add_argument("--only", default=",".join(BUILDERS))
     ap.add_argument("--no-video", action="store_true")
     ap.add_argument("--map", help="the current map, cropped to the island (PNG); --daily fetches it")
-    ap.add_argument("--voice", default="michael", help="the narrator (cc_ingame.VOICES); '' for none")
+    ap.add_argument("--voice", default="cute", help="the narrator: the channel's voice (cc_voice.CUSTOM), or one "
+                                                    "of cc_ingame.VOICES (\"michael\", these videos' first); '' for none")
     ap.add_argument("--daily", action="store_true",
                     help="the shop day's three (make_daily) -> OUT/videos.json, manifest entries")
     ap.add_argument("--at", help="--daily: post times instead of the usual, e.g. 14:15,16:45,20:00")

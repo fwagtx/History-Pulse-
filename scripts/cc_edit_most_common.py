@@ -23,6 +23,7 @@ from datetime import date
 
 import cc_edit as ED
 import cc_rarity as R
+import cc_voiceover as VO
 from cc_fmt_most_common import KINDS, _period, _pick, _ranked
 from cc_fmt_rarity import history
 from cc_formats import Ctx, Video, _caption, _hashtags, num
@@ -143,6 +144,7 @@ def build(ctx: Ctx, kind: str = "outfit", since: int | None = None, count: int =
             + ED.caption("wait for #1 👀", 480, 720, 48, u(4), style="dark", weight=800, width=820))
     cam.push(0, t_items, 1.0, 1.05, 480, 1050)
     ed.cue(0, "impact")
+    when = {"hook": (0.0, t_items)}                   # each screen's (start, end): for the voiceover
     cam.punch(u(4), .06)
     ed.cue(u(4), "impact")
 
@@ -163,12 +165,14 @@ def build(ctx: Ctx, kind: str = "outfit", since: int | None = None, count: int =
                     + ED.caption("the most times in the item shop 👀", 480, 1110, 44, u(ui + 1),
                                  style="dark", weight=700, width=820))
             ed.cue(t_pre, "glitch")
+            when["build"] = (t_pre, t_hit)
             cam.flash(t_pre, .35, .12)
             cam.push(t_pre, t_hit, 1.0, 1.1, TILE_CX, 900)
             ed.cue(t_hit - 2.0, "riser")
             ui += 4
         s0 = ui
         start, end = u(s0), u(s0 + k)
+        when[rank] = (start, end)
         bu = lambda i, s0=s0: u(s0 + i)                    # noqa: E731 -- unit i of this screen
 
         iid, main = tile_for(r, TILE_X, TILE_Y, TILE_W, TILE_H)
@@ -253,8 +257,24 @@ def build(ctx: Ctx, kind: str = "outfit", since: int | None = None, count: int =
     ed.cue(t_out, "impact")
     cam.push(t_out, content_end, 1.0, 1.04, 480, 1000)
     ed.cue(u(ui + 4), "pop2")
+    when["outro"] = (t_out, content_end)
 
     comp = ed.finish()
+    comp.timeline = when
+
+    # ------------------------------------------------------------ what the narrator says
+    span = VO.said_text(period["short"].lower()).rstrip(".")          # "", "this year", "since twenty twenty-five"
+    span = f" {span[0].lower()}{span[1:]}" if span else ""
+    said = []
+    for rank, r in enumerate(rows, 1):
+        count = f"In the Item Shop {VO.said_num(r['times'])} times{span}."
+        ago = (ctx.day - r["last"]).days
+        seen = ("And it's in the shop today!" if ago <= 0 else "Last seen yesterday." if ago == 1 else
+                f"Last seen {VO.said_num(ago)} days ago." if ago < 100 else f"Last seen {VO.said_day(r['last'], True)}.")
+        top = (f"Tied for the most in Fortnite{span}." if r.get("tied") else f"No {one} has been in the shop more{span}!")
+        said.append((r["item"]["name"], count, top if rank == 1 else seen))
+    narration = VO.countdown((f"The most common {cap} in Fortnite{span}!", f"Fortnite's most common {cap}!"), said,
+                             "How many of these do you own?")
 
     # ------------------------------------------------------------ the post
     top = rows[0]
@@ -279,4 +299,4 @@ def build(ctx: Ctx, kind: str = "outfit", since: int | None = None, count: int =
         title=f"The Most Common Fortnite {title_kind}{span} — Item Shop History, {ctx.day_label}",
         yt_title=f"The Most Common Fortnite {title_kind}{span}: #1 Was in the Item Shop {top['times']:,} Times #shorts",
         caption=_caption(head + credit, body, "How many of these do you own?", tags),
-        hashtags=tags)
+        hashtags=tags, narration=narration)

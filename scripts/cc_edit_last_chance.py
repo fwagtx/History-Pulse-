@@ -41,6 +41,7 @@ leaving, so the end card's wall shows the first of them, as the classic's does.)
 import random
 
 import cc_edit_countdown as CD
+import cc_voiceover as VO
 from cc_fmt_last_chance import MIN_OFFERS, _leaving, _members, _meta, _pick, _regular, _shown_name, _since
 from cc_formats import BRAND_TAGS, Ctx, Video, _caption, _hashtags
 
@@ -114,6 +115,13 @@ def build(ctx: Ctx, **_):
     if comp is None:
         return None
 
+    # ------------------------------------------------------------ what the narrator says
+    said = [(_shown_name(it), f"{VO.said_vb(it['price']).capitalize()} V-Bucks.", VO.said_text(lines[rank - 1]))
+            for rank, it in enumerate(shown, 1)]
+    narration = VO.countdown(("Last chance! These leave the Item Shop at the next reset.",
+                              "Last chance before these leave the shop!"), said, "Which one are you grabbing?",
+                             VO.FOLLOW_SHOP)
+
     # ------------------------------------------------------------ the post (the classic's lines)
     def line(it):
         if it.get("is_bundle"):
@@ -136,4 +144,4 @@ def build(ctx: Ctx, **_):
     if len(yt) > 100:
         yt = f"Last Chance: Fortnite Item Shop {ctx.day_label} #shorts"
     return Video("edit_last_chance", comp, title=f"Last Chance — Fortnite Item Shop, {ctx.day_label}"[:60],
-                 yt_title=yt, caption=caption, hashtags=tags)
+                 yt_title=yt, caption=caption, hashtags=tags, narration=narration)

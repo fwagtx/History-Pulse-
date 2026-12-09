@@ -11,9 +11,9 @@ What the builds need, installed on the machine that runs them.
 
   ensure_emoji_font()   the edits' captions use emojis, as people's do: the
                         system's Noto Color Emoji (fonts-noto-color-emoji)
-  ensure_tts()          the long videos' narration: kokoro-onnx + soundfile
-                        (free, open source; the voice model is fetched by
-                        cc_voice on first use)
+  ensure_tts()          the narrator on every video: kokoro-onnx + soundfile
+                        + onnx (free, open source; the voice model is fetched
+                        by cc_voice on first use)
   ensure_pillow()       the long videos' thumbnail and QA sheet
 
 Both do nothing when what they install is already there, and never fail a
@@ -93,8 +93,18 @@ def ensure_pip(modules: dict) -> bool:
     return all(_loads(mod) for mod in modules)
 
 
+KOKORO_ONNX = "0.6.1"       # the version the channel's voice was made and approved with (2026-12-08)
+
+
 def ensure_tts() -> bool:
-    return ensure_pip({"kokoro_onnx": "kokoro-onnx", "soundfile": "soundfile"})
+    """The narrator (cc_voice): kokoro-onnx and soundfile, and onnx, which the
+    channel's voice needs to raise the model's pitch (cc_voice._pitched_model).
+    kokoro-onnx at the version the voice was approved with (how it joins
+    sentences is part of the voice's flow); if that one won't install any
+    more, the current one: a slightly different rhythm beats no voice."""
+    rest = {"soundfile": "soundfile", "onnx": "onnx"}
+    return (ensure_pip({"kokoro_onnx": f"kokoro-onnx=={KOKORO_ONNX}", **rest})
+            or ensure_pip({"kokoro_onnx": "kokoro-onnx", **rest}))
 
 
 def ensure_pillow() -> bool:

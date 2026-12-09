@@ -211,14 +211,14 @@ def _close(lv, question, rows: list, done: str = "And that's the list."):
     ask = question if isinstance(question, str) else question[1]
     lv.segment([done, question,
                 f"If you want more like this, subscribe. {CADENCE} 🔔",
-                ("And if you're buying anything in the Item Shop, use code B, A, D. See you next time.",
+                ("And if you're buying anything in the Item Shop, use code bad. See you next time.",
                  "And if you're buying anything in the Item Shop, use code BAD. See you next time! 💚")],
                lambda lv_, s: outro_screen(lv_, s, rows, ask.lower()), chapter="Outro", min_len=11)
 
 
 def _cta(lv, rank: int):
     lv.segment([two("Quick one before the top {n}.", n=rank),
-                ("If you're buying anything in the Item Shop, you can support the channel with code B, A, D.",
+                ("If you're buying anything in the Item Shop, you can support the channel with code bad.",
                  "If you're buying anything in the Item Shop, you can support the channel with code BAD."),
                 "Just type it into the Support-A-Creator box. Thanks, it really helps. 💚"],
                cta_screen, cue="swoosh", min_len=8)

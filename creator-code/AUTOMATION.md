@@ -35,6 +35,26 @@ owner's request.)
 Both shop videos post before the shop resets, so none ever shows items that are gone. The
 7 PM video isn't about the day's shop.
 
+**Every video is narrated (since December 9, 2026).** The owner picked the channel's voice
+on December 8 from the voice lineups: an energetic, anime-style female voice ("cute" in
+`scripts/cc_voice.py`; the setting is `"voice"` in `creator-code/lineup.json`, and `""`
+turns the narrator off). It says a line on each screen: the opening, every item with its
+number, "and number one?", the question, "follow for the Item Shop every day", and, as the
+end card types the code in, the code line: "Buying something? Use code bad in the Item
+Shop! I'm an Epic partner." (four wordings, taken in turn through the day). The code is
+always said as the word "bad", never spelled out. The music dips under the voice. Each
+format writes its own lines from the same data as its captions (`Video.narration`), a line
+that can't fit its screen is said faster or in a shorter wording, and nothing is ever
+talked over. The voice is free and runs on the build machine (Kokoro, open source): no
+account, no paid service. No AI labels, as on every post (see RULES.md).
+
+To check a day by ear, `python3 scripts/cc_voice_qa.py shop-YYYY-MM-DD` listens to that
+day's finished videos (free speech recognition on the machine) and says, video by video,
+whether the narrator is on it, what was heard against what was written, and that the code
+came out as a word. Each video's manifest entry lists what the narrator says and when
+(`"voice"`, `"narration"`). `python3 scripts/cc_voice.py "any line" out.wav` says a line
+in the channel's voice.
+
 **Quality gate — a video is only published when all of these hold** (otherwise that slot
 tries its next format, and if none passes it stays empty rather than posting something
 worse):
@@ -43,10 +63,14 @@ worse):
   captions and headers (checked automatically, 4 times a second, on the real video)
 - 62–90 seconds long (TikTok's one-minute bar, Facebook's 90-second Reel limit)
 - it has its music, its words are postable (titles, hashtags, disclosure)
+- the narrator never says the code as letters (checked on every line before it's spoken)
 - every fact comes from Epic's item data or the Item Shop's own records
 
 If the whole five-video build ever fails (say the emoji font can't be installed), that
-day falls back to three classic shop videos instead of posting nothing.
+day falls back to three classic shop videos instead of posting nothing. If the voice can't
+be made one night (its model didn't download after three tries), the videos still post,
+without it, and the night's status says so (`_status/nightly.json`, "problems"; each
+video's `"voice"` in the manifest is empty).
 
 ## Until December 5: 3 Pirate Shop Access videos a day
 
@@ -75,7 +99,9 @@ so Friday is the one that stays. The days are `long_days` in `creator-code/lineu
 (remove it to go back to every weekday); on the other days nothing is built, so the
 posting job has nothing to schedule.
 
-About 8–10 minutes, 16:9, narrated by a free open-source voice (Kokoro), with subtitles,
+About 5–8 minutes (8–10 before December 9, 2026: the new narrator talks faster), 16:9,
+narrated by the channel's voice (the same one as the shorts; free and open source, made
+with Kokoro), with subtitles,
 YouTube chapters, a custom thumbnail, a new public-domain music track about every minute,
 a "use code BAD" moment before the top ten and the code-entry card at the end.
 

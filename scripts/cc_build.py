@@ -281,6 +281,47 @@ def build_all(shop: dict, art, day: date, only: list | None) -> list:
 LINEUP = Path(__file__).resolve().parent.parent / "creator-code" / "lineup.json"
 
 
+def lineup_voice() -> str:
+    """The narrator for the edit-style shorts: creator-code/lineup.json's
+    "voice" (a cc_voice.CUSTOM name or a Kokoro voice; "" or null = none),
+    else the channel's voice (cc_voice.VOICE). CC_VOICE overrides it (previews)."""
+    env = os.environ.get("CC_VOICE")
+    if env is not None:
+        return env.strip()
+    try:
+        import json
+        cfg = json.loads(LINEUP.read_text())
+    except (OSError, ValueError):
+        cfg = {}
+    if "voice" in cfg:
+        return (cfg["voice"] or "").strip()
+    import cc_voice
+    return cc_voice.VOICE
+
+
+def voice_ready(voice: str, tries: int = 3, wait: float = 90.0) -> str:
+    """"" when the narrator can speak, else why not. What it needs (kokoro-onnx,
+    onnx, the model files from GitHub) is installed and fetched here, with
+    `tries` attempts `wait` seconds apart: one dropped download shouldn't cost
+    a day its voice."""
+    why = ""
+    for k in range(tries):
+        try:
+            import cc_bootstrap
+            if not cc_bootstrap.ensure_tts():
+                raise RuntimeError("kokoro-onnx, soundfile or onnx couldn't be installed")
+            import cc_voice
+            if len(cc_voice.speak("Use code bad in the Item Shop!", voice)) < cc_voice.SR // 2:
+                raise RuntimeError("the test line came out empty")
+            return ""
+        except Exception as e:  # noqa: BLE001 - whatever it is, the videos can still be made
+            why = repr(e)[:300]
+            log(f"The {voice} voice isn't ready (try {k + 1} of {tries}): {why}")
+            if k + 1 < tries:
+                time.sleep(wait)
+    return why
+
+
 def edit_lineup(day: date) -> bool:
     """Whether this day is built as the five edit-style shorts (cc_lineup.py)
     rather than the three classic shop videos: from creator-code/lineup.json's
@@ -307,6 +348,8 @@ def main():
     ap.add_argument("--jobs", type=int, default=0, help="videos to render at once (default: cores/2)")
     ap.add_argument("--release", help="release tag the videos will live under (default shop-DAY; "
                                       "a remake of chosen formats uses shop-DAY-remake)")
+    ap.add_argument("--voice", help="the narrator on the edit-style shorts ('' for none; default: "
+                                    "creator-code/lineup.json's \"voice\", else the channel's voice)")
     args = ap.parse_args()
 
     import json
@@ -325,6 +368,13 @@ def main():
     edit = edit_lineup(day)
     art = art_fn(args.art)
     chosen = []
+    voice = (lineup_voice() if args.voice is None else args.voice.strip()) if edit else ""
+    voice_problem = ""
+    if voice:
+        voice_problem = voice_ready(voice)
+        if voice_problem:
+            print(f"::error::the {voice} voice can't speak today ({voice_problem}); the videos go out without it",
+                  file=sys.stderr)
     if edit:
         # The five edit-style shorts (cc_lineup.py): real music, emoji captions.
         import cc_bootstrap
@@ -332,7 +382,8 @@ def main():
         import cc_plan_keeper
         if cc_bootstrap.ensure_emoji_font():
             plan = cc_plan_keeper.load_plan(extend_to=day + timedelta(days=45))
-            lineup = cc_lineup.build_day(shop, art, day, plan, only, post_problems)
+            lineup = cc_lineup.build_day(shop, art, day, plan, only, post_problems,
+                                         voice="" if voice_problem else voice)
             chosen = [({"slot": slot["slot"], "name": slot["name"], "at": slot["at"], "shop": slot["shop"]}, v, safe)
                       for slot, v, safe in lineup]
         else:
@@ -401,6 +452,11 @@ def main():
             "threads_caption": th,                      # Threads allows 500 characters
             "hashtags": v.hashtags,
             "safe_zones": S.note(safe),
+            # the narrator on it (cc_voiceover): "" when it went out without one
+            "voice": (getattr(v.comp, "voice", "") or "") if getattr(v.comp, "voiceover", None) else "",
+            "voice_lines": len(getattr(v.comp, "voiceover", None) or []),
+            # what it says and when: [{"screen", "at", "seconds", "text"}] (scripts/cc_voice_qa.py listens for it)
+            "narration": list(getattr(v.comp, "voice_said", None) or []) if getattr(v.comp, "voiceover", None) else [],
         })
 
     manifest = {
@@ -411,12 +467,18 @@ def main():
         "rotation_local": rot.astimezone(LOCAL_TZ).strftime("%Y-%m-%dT%H:%M:%S"),
         "release": tag,
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "voice": voice,                          # the narrator asked for ("" = none)
+        "voice_problem": voice_problem,
         "videos": videos,
     }
     write_json(out / "manifest.json", manifest)
     log(f"Wrote {out / 'manifest.json'} with {len(videos)} videos")
     for v in videos:
-        log(f"  {v['post_at_local']}  {v['format']:<14} {v['file']}")
+        log(f"  {v['post_at_local']}  {v['format']:<14} {v['file']}"
+            + (f"  voice: {v['voice']} ({v['voice_lines']} lines)" if v["voice"] else "  no voice" if voice else ""))
+    silent = [v["file"] for v in videos if voice and not v["voice"]]
+    if silent:
+        print(f"::error::{len(silent)} of {len(videos)} videos have no narrator: {', '.join(silent)}", file=sys.stderr)
 
 
 if __name__ == "__main__":

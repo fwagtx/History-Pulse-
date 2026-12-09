@@ -496,7 +496,7 @@ def make(ep: dict, day: date, hist: R.History, art, rnd: random.Random, seed: in
         first, last = t * LEVELS_PER_TIER + 1, (t + 1) * LEVELS_PER_TIER
         if t == 3:
             lv.segment(["Quick one before the impossible levels.",
-                        ("If you're buying anything in the Item Shop, you can support the channel with code B, A, D.",
+                        ("If you're buying anything in the Item Shop, you can support the channel with code bad.",
                          "If you're buying anything in the Item Shop, you can support the channel with code BAD."),
                         "Just type it into the Support-A-Creator box. Thanks, it really helps. 💚"],
                        cta_screen, cue="swoosh", min_len=8)
@@ -512,7 +512,7 @@ def make(ep: dict, day: date, hist: R.History, art, rnd: random.Random, seed: in
     last = levels[-LEVELS_PER_TIER:]
     lv.segment([SER.two("That's all {n} levels!", n=n), "How many did you get? Tell us your score in the comments.",
                 f"If you want more like this, subscribe. {V2.CADENCE} 🔔",
-                ("And if you're buying anything in the Item Shop, use code B, A, D. See you next time.",
+                ("And if you're buying anything in the Item Shop, use code bad. See you next time.",
                  "And if you're buying anything in the Item Shop, use code BAD. See you next time! 💚")],
                lambda lv_, s: SER.grid_screen(lv_, s, "the impossible ten", [x["a"] for x in last],
                                               [f"level {x['n']}" for x in last]),

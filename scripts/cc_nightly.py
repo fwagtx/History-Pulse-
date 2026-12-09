@@ -182,7 +182,23 @@ def shop(day: date | None = None) -> bool:
     if _run(["scripts/cc_build.py", "--wait", "50"], timeout=150 * 60) != 0 or not (out / "manifest.json").exists():
         log(f"{tag}: the build failed (a shop that hasn't rotated yet gets retried by the next run)")
         return False
+    _voice_notes(tag, out / "manifest.json")
     return publish(out, tag, SHOP_FILES)
+
+
+def _voice_notes(tag: str, manifest: Path):
+    """Every video is narrated since 2026-12-09: one that went out without its
+    voice is a problem the run's status reports."""
+    try:
+        m = json.loads(manifest.read_text())
+    except (OSError, ValueError):
+        return
+    silent = [v["file"] for v in m.get("videos", []) if not v.get("voice")]
+    if m.get("voice") and silent:
+        why = f" ({m['voice_problem']})" if m.get("voice_problem") else ""
+        NOTES.setdefault("problems", []).append(
+            f"{tag}: {len(silent)} of {len(m['videos'])} videos went out without the {m['voice']} voice{why}"[:400])
+        log(f"{tag}: without the narrator: {', '.join(silent)}")
 
 
 def _is_day(path: Path, day: date) -> bool:

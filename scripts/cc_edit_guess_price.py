@@ -34,6 +34,7 @@ choices are always in price order, and the post never lists the prices.
 import math
 
 import cc_edit as ED
+import cc_voiceover as VO
 from cc_fmt_guess_price import _leaves_today, _pick
 from cc_formats import Ctx, Video, _caption, _hashtags, num, singles
 from cc_motion import FPS, trim_for
@@ -263,6 +264,8 @@ def build(ctx: Ctx, **_):
             + ED.caption(f"can you get all {n} right? 👀", MID_X, BTN_Y, BTN_SIZE, u(4), width=820,
                          weight=800, rot=2))
     cam.push(0, t_game, 1.0, 1.05, MID_X, CAM_Y)
+    when = {"hook": (0.0, t_game)}                        # each screen's (start, end): for the voiceover
+    said = {"hook": (f"Guess the price! Can you get all {VO.said_num(n)} right?", "Guess the price!")}
     cam.punch(u(4), .06)
     ed.cue(u(4), "impact")
     ed.cue(u(4), "pop2")
@@ -287,6 +290,11 @@ def build(ctx: Ctx, **_):
         land = cd + 4                                     # the reveal, on a bar line
         t_q = bu(1)
         t_roll, t_land = bu(cd + 3), bu(land)
+        # the question is asked from the cut; the answer is only said once the price has landed
+        when[f"q{r}"], when[f"a{r}"] = (start, t_land), (t_land, end)
+        ask = VO.said_text(_question(it))
+        said[f"q{r}"] = (("Final round! " if last else f"Round {VO.said_num(r + 1)}! ") + ask, ask)
+        said[f"a{r}"] = VO.ways(f"{VO.said_vb(it['price']).capitalize()} V-Bucks!", VO.said_text(verdicts[r][0]))
         marks = [land + 1] + ([land + 4] if nr >= 2 else []) + ([land + 8] if nr >= 3 else [])
         lines = verdicts[r][:len(marks)]
 
@@ -391,8 +399,12 @@ def build(ctx: Ctx, **_):
     ed.cue(t_code, "pop2")
     for b in range(8, outro, 4):
         cam.punch(u(ui + b), .025, .25)
+    when["outro"] = (t_out, content_end)
+    said["outro"] = VO.ways("How many did you get right?", VO.FOLLOW_SHOP)
+    said["end"] = VO.END
 
     comp = ed.finish()
+    comp.timeline = when
 
     # ------------------------------------------------------------ the post: the classic's words, no prices
     body = "\n".join(f"{num(i)} {it['name']} · {it['type']}" for i, it in enumerate(items, 1))
@@ -406,4 +418,4 @@ def build(ctx: Ctx, **_):
         caption=_caption(f"💸 GUESS THE PRICE — Fortnite Item Shop, {ctx.day_label}\n"
                          f"{n} items from today's shop. Pick A, B or C, then watch the reveal 👇" + credit,
                          body, f"How many did you get out of {n}? Comment your score", tags),
-        hashtags=tags)
+        hashtags=tags, narration=said)

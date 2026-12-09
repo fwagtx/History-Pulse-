@@ -41,6 +41,7 @@ import math
 from datetime import date
 
 import cc_edit as ED
+import cc_voiceover as VO
 from cc_edit_on_this_day import _em, _grid, _name_fit
 from cc_fmt_shop_recap import _clean_name, _facts, _headline_bundle, _pick_items
 from cc_formats import BRAND_TAGS, Ctx, Video, _caption, _hashtags, singles
@@ -349,6 +350,7 @@ def build(ctx: Ctx, **_):
     over += ED.caption("here's what's worth knowing 👀", MID, 1314, 50, t_half, width=840, rot=2)
     ed.over(0, t1, over)
     cam.push(0, t1, 1.0, 1.05, 480, 1030)
+    when = {"hook": (0.0, t1)}                           # each screen's (start, end): for the voiceover
     cam.punch(t_half, .06)
     ed.cue(t_half, "impact")
     ed.cue(t_half, "pop2")
@@ -424,6 +426,7 @@ def build(ctx: Ctx, **_):
         ci += 1
         bar_punches(s0, kb, busy)
         shown.append((head, price))
+        when["bundle"] = (start, end)
         ui += kb
 
     # ------------------------------------------------------------ the items
@@ -459,6 +462,7 @@ def build(ctx: Ctx, **_):
         cut(start, TRANSITIONS[ci % len(TRANSITIONS)])
         ci += 1
         bar_punches(s0, K, {0, land, *marks[:len(lines)]})
+        when[f"item{len(when)}"] = (start, end)
         shown.append((it, price))
         ui += K
 
@@ -486,9 +490,69 @@ def build(ctx: Ctx, **_):
     cam.punch(t_code, .04, .3)
     for b in range(8, plan["outro"], 4):
         cam.punch(u(s0 + b), .025, .25)
+    when["outro"] = (t_out, content_end)
 
     comp = ed.finish()
-    return _post(ctx, comp, head, items, offers)
+    comp.timeline = when
+    video = _post(ctx, comp, head, items, offers)
+    video.narration = _narration(ctx, when, head, items)
+    return video
+
+
+# ------------------------------------------------------------------ what the narrator says
+
+LEADS = ("{name}: {price} V-Bucks.", "Next, {name}: {price} V-Bucks.", "{name}, for {price} V-Bucks.",
+         "Then {name}: {price} V-Bucks.")
+LEAVES = "It leaves at the next reset!"
+LEAVES_AGAIN = ("Leaving at the next reset too!", "Also leaving at the next reset.", "That one leaves at the next reset as well!")
+
+
+def _said_fact(it: dict, ctx: Ctx) -> str:
+    """The one thing worth saying about an item, from the classic's own facts
+    (_facts): it leaves at the next reset, it's new today, or it's from Chapter 1."""
+    kinds = {k for k, _ in _facts(it, ctx)}
+    intro = it.get("introduction") or {}
+    ch, se = str(intro.get("chapter") or ""), str(intro.get("season") or "")
+    if "leaves" in kinds:
+        return LEAVES
+    if "added" in kinds and it.get("in_day") == ctx.day.isoformat():
+        return "New in today's shop!"
+    if "og" in kinds and ch == "1":
+        return VO.said_season(f"It's OG: Chapter 1, Season {se}." if se else "It's OG: Chapter 1.")
+    return ""
+
+
+def _narration(ctx: Ctx, when: dict, head: dict | None, items: list) -> dict:
+    """A line a screen (cc_voiceover.narrate): the cover, the bundle (its price
+    today, and what it saves only when Epic lists a higher regular price), each
+    item with its price and one fact, the question, the code. Nothing the
+    screens don't show; never "discount"."""
+    said = {"hook": ("Today's Fortnite Item Shop! Here's what's worth knowing.", "Today's Fortnite Item Shop!"),
+            "outro": VO.ways("What are you buying?", VO.FOLLOW), "end": VO.END}
+    if head and "bundle" in when:
+        name = VO.said_name(head.get("section") or _clean_name(head["name"]))
+        price, reg = int(head["price"]), int(head.get("regular_price") or 0)
+        size = int(head.get("bundle_size") or 0)
+        if head.get("discounted") and reg > price:
+            said["bundle"] = VO.ways(f"The {name} bundle is {VO.said_vb(price)} V-Bucks today.",
+                                     f"You save {VO.said_vb(reg - price)}!")
+        else:
+            said["bundle"] = VO.ways(f"The {name} bundle: {VO.said_vb(price)} V-Bucks.",
+                                     f"That's {VO.said_num(size)} items." if size > 1 else "")
+    keys = sorted((k for k in when if str(k).startswith("item")), key=lambda k: when[k][0])
+    facts, n_leaving = [], 0
+    for it in items:
+        fact = _said_fact(it, ctx)
+        if fact == LEAVES:                               # the second one leaving, and the ones after, in other words
+            fact = LEAVES if not n_leaving else LEAVES_AGAIN[(n_leaving - 1) % len(LEAVES_AGAIN)]
+            n_leaving += 1
+        facts.append(fact)
+    for i, (key, it) in enumerate(zip(keys, items)):
+        name, price = VO.said_name(it["name"]), VO.said_vb(it["price"])
+        lead = ("First up, {name}: {price} V-Bucks." if i == 0 else
+                "And {name}: {price} V-Bucks." if i == len(keys) - 1 else LEADS[i % len(LEADS)])
+        said[key] = VO.ways(lead.format(name=name.rstrip(".!?"), price=price), facts[i])
+    return said
 
 
 # ------------------------------------------------------------------ the post

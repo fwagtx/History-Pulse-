@@ -75,7 +75,14 @@ from everything: videos, descriptions, filmed scripts and pinned comments. Never
 or a reworded version of them.
 
 In a filmed script, a short spoken form works: "Use code BAD in the Item Shop — I'm an Epic
-partner."
+partner." The narrator says it as each video's end card types the code in, after a few
+words of lead-in ("Buying something? Use code bad in the Item Shop! I'm an Epic partner.").
+
+**The code is said as a word.** On 2026-12-08 the owner asked: "When saying our code don't
+say the letters B.A.D. Actually say the word Bad." A text-to-speech voice spells capitals
+out, so everything the narrator is given goes through `cc_voice.spoken()`, which turns the
+code into the word "bad" whatever the script wrote; the on-screen text keeps **BAD**. Never
+write a line that spells it ("B-A-D", "bee ay dee").
 
 It is **not a discount**. Never imply otherwise.
 
@@ -91,12 +98,16 @@ wording to a caption, title or description, and never embed AI/"Content Credenti
 metadata in a video or thumbnail.
 
 That is accurate, not a dodge: every picture is Epic's own item art and our own graphics,
-every fact comes from the shop records, and the narrators (the long videos' voice, and
-Michael on the shorts: Kokoro `am_michael`, scripts/cc_voiceover.py) are generic
-text-to-speech voices, not an imitation of any real person, over graphics. The platforms'
-labels are for realistic AI-made people, real people's voices and made-up scenes. So never
-use a cloned or real person's voice, or AI-generated footage or people: those would need
-the label, and the owner wants none.
+every fact comes from the shop records, and the narrator is a generic text-to-speech voice,
+not an imitation of any real person, over graphics. Since 2026-12-09 that is the channel's
+own voice on every video, shorts and long: "cute", the anime-style voice the owner picked
+on 2026-12-08, made in `scripts/cc_voice.py` from Kokoro's stock voices (a blend of two of
+them, a third one's way of talking, raised in pitch). Before it: Kokoro's `am_michael` on
+the long videos and the Pirate Shop Access shorts. The platforms' labels are for realistic
+AI-made people, real people's voices and made-up scenes. So never use a cloned or real
+person's voice (the channel's voice is never tuned to copy a real person or another
+creator's narrator), or AI-generated footage or people: those would need the label, and
+the owner wants none.
 
 ---
 

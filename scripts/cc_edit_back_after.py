@@ -43,6 +43,7 @@ from datetime import date
 
 import cc_edit_countdown as CD
 import cc_rarity as R
+import cc_voiceover as VO
 from cc_fmt_rarity import SHOWN, TYPE_ORDER, _group_title, history
 from cc_formats import Ctx, Video, _caption, _hashtags, num
 
@@ -150,6 +151,13 @@ def build(ctx: Ctx, **_):
     if comp is None:
         return None
 
+    # ------------------------------------------------------------ what the narrator says
+    said = [(title or members[0][0]["name"], f"Back after {VO.said_num(gone)} days.",
+             VO.said_text(lines[0]) if rank == 1 else f"Last in the shop {VO.said_day(last, True)}.")
+            for rank, (gone, last, members, title) in enumerate(got, 1)]
+    narration = VO.countdown((f"Back in the shop after {VO.said_num(top)} days!", "Today's longest comebacks!"), said,
+                             "Which one were you waiting for?", VO.FOLLOW_SHOP)
+
     # ------------------------------------------------------------ the post (the classic's lines)
     def line(k, gone, last, members, title):
         when = f"back after {gone:,} days (last in the shop {last:%b %-d, %Y})"
@@ -167,4 +175,4 @@ def build(ctx: Ctx, **_):
         caption=_caption(f"⏳ BACK AFTER {top:,} DAYS — Fortnite Item Shop, {ctx.day_label}\n"
                          f"Today's rare returns, by how long they were gone (the Item Shop's own history) 👇"
                          + CD.credit(comp), body, "Which one were you waiting for?", tags),
-        hashtags=tags)
+        hashtags=tags, narration=narration)

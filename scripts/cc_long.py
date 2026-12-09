@@ -91,7 +91,7 @@ def wipe(t: float) -> str:
 
 
 class LongVideo:
-    def __init__(self, seed: int, voice: str = V.VOICE, speed: float = V.SPEED):
+    def __init__(self, seed: int, voice: str = V.VOICE, speed: float | None = None):
         self.segs, self.seed, self.voice, self.speed = [], seed, voice, speed
 
     def segment(self, lines: list, draw, chapter: str = "", **kw) -> Seg:

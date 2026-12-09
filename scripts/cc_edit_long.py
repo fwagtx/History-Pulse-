@@ -2,7 +2,7 @@
 Long videos for YouTube in the edit style: 16:9 (1920x1080), narrated,
 8-10 minutes, with the shorts' look -- the cosmetic on its tile over a blurred
 copy of itself, TikTok Sans captions, a camera that pushes and punches -- a
-narrator (cc_voice: Kokoro, free and open source), real music under the voice
+narrator (cc_voice: the channel's voice, made with Kokoro, free and open source), real music under the voice
 (cc_music, a new track every chapter, ducked while the narrator speaks),
 burned-in subtitles, YouTube chapters, and the lime code-entry card at the end.
 
@@ -70,7 +70,8 @@ class Seg:
 
 
 class LongEdit:
-    def __init__(self, seed: int, title: str, voice: str = V.VOICE, speed: float = V.SPEED, day=None):
+    def __init__(self, seed: int, title: str, voice: str = V.VOICE, speed: float | None = None, day=None):
+        # speed None: the voice's own pace (cc_voice: the channel's voice has one; a stock Kokoro voice gets V.SPEED)
         self.seed, self.title, self.voice, self.speed, self.day = seed, title, voice, speed, day
         self.segs = []
         self.rnd = random.Random(seed)

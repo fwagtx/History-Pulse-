@@ -42,6 +42,7 @@ import random
 import re
 
 import cc_edit_countdown as CD
+import cc_voiceover as VO
 from cc_fmt_og_check import _order, _pick, _season
 from cc_formats import Ctx, Video, _caption, _hashtags, num, singles
 
@@ -110,6 +111,18 @@ def build(ctx: Ctx, **_):
     if comp is None:
         return None
 
+    # ------------------------------------------------------------ what the narrator says
+    said = []
+    for rank, it in enumerate(shown, 1):
+        season = VO.said_season(_said(it))               # Epic's own words: "Chapter one, Season three"
+        if rank == 1:
+            said.append((it["name"], f"From {season}.", VO.said_text(lines[0])))
+        else:
+            said.append((it["name"], f"{VO.a_kind(it['type']).capitalize()} from {season}.",
+                         f"{VO.said_vb(it['price']).capitalize()} V-Bucks today."))
+    narration = VO.countdown(("How old is today's Item Shop? Here are its oldest items.", "How old is today's Item Shop?"),
+                             said, "How OG is your locker?", VO.FOLLOW_SHOP)
+
     # ------------------------------------------------------------ the post (the classic's lines)
     oldest = shown[0]
     # Epic's own wording, as written: "Chapter 1, Season 3", "Chapter 4, Season OG".
@@ -123,4 +136,4 @@ def build(ctx: Ctx, **_):
         caption=_caption(f"👴 OG CHECK — Fortnite Item Shop, {ctx.day_label}\n"
                          f"The oldest items in today's shop, by the season Epic says each came out in 👇"
                          + CD.credit(comp), body, "How OG is your locker? Tell us below", tags),
-        hashtags=tags)
+        hashtags=tags, narration=narration)

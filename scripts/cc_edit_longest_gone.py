@@ -43,6 +43,7 @@ import random
 from collections import Counter
 
 import cc_edit_countdown as CD
+import cc_voiceover as VO
 from cc_edit_rarest import _what
 from cc_fmt_most_common import KINDS
 from cc_fmt_rarity import _item, history
@@ -122,6 +123,13 @@ def build(ctx: Ctx, kind: str = "outfit", **_):
     if comp is None:
         return None
 
+    # ------------------------------------------------------------ what the narrator says
+    said = [(r["item"]["name"], f"Gone for {VO.said_num(r['days'])} {'day' if r['days'] == 1 else 'days'}.",
+             VO.said_text(lines[0]) if rank == 1 else f"Last seen {VO.said_day(r['last'], True)}.")
+            for rank, r in enumerate(picked, 1)]
+    narration = VO.countdown((f"The {cap} gone the longest from the Item Shop!", f"The {cap} gone the longest!"), said,
+                             "Which one do you want back?")
+
     # ------------------------------------------------------------ the post (the classic's lines)
     title_kind = cap.title() if kind != "backpack" else "Back Blings"
     body = "\n".join(f"{num(k)} {r['item']['name']} · last in the Item Shop {r['last']:%b %-d, %Y} ({r['days']:,} days)"
@@ -135,4 +143,4 @@ def build(ctx: Ctx, kind: str = "outfit", **_):
         title=f"Fortnite {title_kind} Gone the Longest From the Item Shop — {ctx.day_label}",
         yt_title=f"Fortnite {title_kind} Gone the Longest: #1 Last in the Item Shop {picked[0]['days']:,} Days Ago #shorts",
         caption=_caption(head + CD.credit(comp), body, "Which one do you want back?", tags),
-        hashtags=tags)
+        hashtags=tags, narration=narration)

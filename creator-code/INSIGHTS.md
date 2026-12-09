@@ -5,6 +5,31 @@ Numbers come from Metricool (brand 7066444 only). Each weekly review adds a sect
 
 ---
 
+## 2026-12-09: every video gets a narrator (the owner's pick)
+
+**Why:** the owner asked for a voice like their other channel's, chose one from the voice
+lineups on December 8 (an energetic, anime-style female voice, "cute" in
+`scripts/cc_voice.py`), and asked for it on all future videos, with the code said as the
+word "bad" instead of spelled out.
+
+### Changed
+
+- All five daily shorts and the Friday long video are narrated by the new voice, from the
+  December 9 posts on (that day's queue was rebuilt with it).
+- The long videos used to spell the code out ("B, A, D"); every video now says "bad".
+- Each short opens with a spoken hook on its first frame and ends with "follow for the
+  Item Shop every day" and "use code bad in the Item Shop".
+
+### What to watch in the next review
+
+- **Average watch time on TikTok** (it was 4–10 seconds on 62–90 second videos, the biggest
+  lever in the November review). A voice from the first frame is the change most likely to
+  move it. Compare December 9 onwards with the two weeks before, slot by slot.
+- **YouTube Shorts "viewed vs swiped away"** and subscribers per 1,000 views (about 1 per
+  770 before).
+- If the 8 AM and 7 PM countdowns don't improve, the next test is still the shorter
+  30–45 second cut.
+
 ## 2026-11-22: why YouTube subscribers grew so slowly
 
 **Why:** the owner asked why the channel had stayed under 100 subscribers for so long.

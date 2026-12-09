@@ -265,6 +265,7 @@ def make(day: date, out_dir: Path, base_url: str, art, no_video: bool = False) -
                     "category": "GAMING", "made_for_kids": False, "privacy": "public"},
         "chapters": [[round(t, 2), name] for t, name in meta["chapters"]],
         "music": getattr(comp, "music_used", []),
+        "voice": L.V.VOICE,                      # the narrator (cc_voice: the channel's voice)
         "safe_zones": S.note(checked["safe"]),
         **extra,
     }

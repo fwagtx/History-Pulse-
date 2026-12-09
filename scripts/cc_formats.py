@@ -57,6 +57,7 @@ class Video:
     yt_title: str           # <= 100 chars, for YouTube
     caption: str            # full caption, disclosure included
     hashtags: list = field(default_factory=list)
+    narration: dict = field(default_factory=dict)    # the voiceover's lines per screen (cc_voiceover.narrate)
 
 
 @dataclass

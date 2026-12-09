@@ -26,6 +26,12 @@ frame keeps its text, cosmetics and code inside the apps' safe box (cc_safe:
 sampled every 0.25 s), its length is 62-90 s, and its post text passes
 post_problems. A video that fails is never published "as the best we had";
 the slot tries its next format, or stays empty.
+
+The narrator: since 2026-12-09 every video is voiced (the owner: "add this
+new voice to our future videos"). Each format writes its lines per screen
+(Video.narration) and build_day(voice=...) has cc_voiceover speak them over
+the finished video, end card included (add_voice). A video whose voice can't
+be made still posts, without it, and the build says so.
 """
 
 import importlib
@@ -162,9 +168,32 @@ def _edit_look_for_otd():
     os.environ["CC_LOOKS"] = ",".join(sorted(cur | {"on_this_day"}))
 
 
+def add_voice(video, voice: str, name: str = "", turn: int = 0) -> int:
+    """The narrator over a finished video (its end card on): the number of
+    lines said, 0 when it has none. Lines that can't fit their screen are left
+    out one by one (cc_voiceover.narrate, strict=False); a video whose voice
+    can't be made at all goes out without it. `turn` picks the wording of the
+    code line on the end card, so a day's videos don't all end on the same one."""
+    lines = getattr(video, "narration", None)
+    if not lines:
+        log(f"  {name}: {video.format} has no lines for the narrator; it goes out without the voice")
+        return 0
+    try:
+        import cc_voiceover
+        if lines.get("end") == cc_voiceover.END:
+            lines = dict(lines, end=cc_voiceover.end_line(turn))
+        said = cc_voiceover.narrate(video.comp, lines, voice=voice, strict=False)
+    except Exception as e:  # noqa: BLE001 - the video is still good without its voice
+        log(f"  {name}: the voiceover failed ({e!r}); it goes out without the voice"[:500])
+        video.comp.voiceover = []
+        return 0
+    return len(said)
+
+
 def build_day(shop: dict, art, day: date, plan: dict, only: list | None = None,
-              post_problems=None) -> list:
-    """[(slot, video, safe)] for the day, best candidate per slot."""
+              post_problems=None, voice: str = "") -> list:
+    """[(slot, video, safe)] for the day, best candidate per slot; with `voice`,
+    each one narrated (add_voice)."""
     import cc_looks as LK
     _edit_look_for_otd()
     items = plan.get("items", {})
@@ -211,9 +240,11 @@ def build_day(shop: dict, art, day: date, plan: dict, only: list | None = None,
             if not safe["ok"]:
                 log(f"  {name}: something sits under the apps' UI -- {S.summary(safe, 4)}; trying the next")
                 continue
+            lines = add_voice(video, voice, name, turn=day.toordinal() + slot["slot"]) if voice else 0
             got = (slot, video, safe)
             used.add(key)
-            log(f"  {name}: {dur:.1f}s, safe zones OK, music {video.comp.music.get('title') or 'synth'}")
+            log(f"  {name}: {dur:.1f}s, safe zones OK, music {video.comp.music.get('title') or 'synth'}"
+                + (f", {lines} lines in the {voice} voice" if voice else ""))
             break
         if got is None:
             print(f"::warning::slot {slot['slot']} ({slot['name']}): no video passed today", file=sys.stderr)

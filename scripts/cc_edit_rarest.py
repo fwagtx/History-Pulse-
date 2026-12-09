@@ -41,6 +41,7 @@ import random
 from collections import Counter
 
 import cc_edit_countdown as CD
+import cc_voiceover as VO
 from cc_fmt_most_common import KINDS, _ranked
 from cc_fmt_rarity import _item, _season_text, history
 from cc_formats import Ctx, Video, _caption, _hashtags, num
@@ -150,6 +151,26 @@ def build(ctx: Ctx, kind: str = "outfit", **_):
     if comp is None:
         return None
 
+    # ------------------------------------------------------------ what the narrator says
+    def stat(r):
+        n, once = r["days"], r["times"] == 1
+        times = "In the Item Shop only once" if once else f"In the Item Shop only {VO.said_num(r['times'])} times"
+        return times + (f", for just {VO.said_num(n)} {'day' if n == 1 else 'days'}." if once and n <= 7 else
+                        f", for {VO.said_num(n)} days." if once else f". {VO.said_num(n).capitalize()} days in all.")
+    # said from #5 down: a stat that repeats the screen before it is reworded
+    stats = VO.varied([stat(r) for r in reversed(picked)],
+                      ("Same story: only once in the shop.", "Only once as well.", "Once. That's it."))[::-1]
+    said = []
+    for rank, r in enumerate(picked, 1):
+        seen = f"Last seen {VO.said_day(r['last'], True)}."
+        if rank > 1:
+            said.append((r["item"]["name"], stats[rank - 1], seen))
+        elif lines[0] == ONE_DAY:
+            said.append((r["item"]["name"], "In the Item Shop only once. For one day. Ever!", seen))
+        else:
+            said.append((r["item"]["name"], stat(r), VO.said_text(lines[0]) or seen))
+    narration = VO.countdown((f"The rarest {cap} in Fortnite!",), said, "Do you own any of these?")
+
     # ------------------------------------------------------------ the post
     title_kind = cap.title() if kind != "backpack" else "Back Blings"
 
@@ -170,4 +191,4 @@ def build(ctx: Ctx, kind: str = "outfit", **_):
         title=f"Rarest Fortnite {title_kind}: Fewest Times in the Item Shop — {ctx.day_label}",
         yt_title=f"Rarest Fortnite {title_kind}: Fewest Times in the Item Shop (#1: {once}) #shorts",
         caption=_caption(head + CD.credit(comp), body, "Do you own any of these?", tags),
-        hashtags=tags)
+        hashtags=tags, narration=narration)
