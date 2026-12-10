@@ -1,24 +1,24 @@
 {
  "tag": "shop-2026-12-10",
  "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-10/",
- "checked_at": "2026-12-10T00:38:07+00:00",
+ "checked_at": "2026-12-10T01:49:31+00:00",
  "files": {
-  "bad-2026-12-10-1-edit-longest-gone-emote-cover.png": 667434,
-  "bad-2026-12-10-1-edit-longest-gone-emote-qa.jpg": 269046,
-  "bad-2026-12-10-1-edit-longest-gone-emote.mp4": 14600591,
+  "bad-2026-12-10-1-edit-longest-gone-emote-cover.png": 647135,
+  "bad-2026-12-10-1-edit-longest-gone-emote-qa.jpg": 267736,
+  "bad-2026-12-10-1-edit-longest-gone-emote.mp4": 14545922,
   "bad-2026-12-10-2-edit-shop-recap-cover.png": 834204,
   "bad-2026-12-10-2-edit-shop-recap-qa.jpg": 305068,
-  "bad-2026-12-10-2-edit-shop-recap.mp4": 21111237,
-  "bad-2026-12-10-3-edit-og-check-cover.png": 697215,
-  "bad-2026-12-10-3-edit-og-check-qa.jpg": 309929,
-  "bad-2026-12-10-3-edit-og-check.mp4": 17699826,
-  "bad-2026-12-10-4-edit-last-chance-cover.png": 919498,
-  "bad-2026-12-10-4-edit-last-chance-qa.jpg": 307342,
-  "bad-2026-12-10-4-edit-last-chance.mp4": 21562173,
-  "bad-2026-12-10-5-edit-most-common-pickaxe-cover.png": 657929,
-  "bad-2026-12-10-5-edit-most-common-pickaxe-qa.jpg": 281341,
-  "bad-2026-12-10-5-edit-most-common-pickaxe.mp4": 16038433,
-  "manifest.json": 34147
+  "bad-2026-12-10-2-edit-shop-recap.mp4": 21131295,
+  "bad-2026-12-10-3-edit-og-check-cover.png": 662224,
+  "bad-2026-12-10-3-edit-og-check-qa.jpg": 307328,
+  "bad-2026-12-10-3-edit-og-check.mp4": 17664724,
+  "bad-2026-12-10-4-edit-back-after-cover.png": 710227,
+  "bad-2026-12-10-4-edit-back-after-qa.jpg": 261788,
+  "bad-2026-12-10-4-edit-back-after.mp4": 14816273,
+  "bad-2026-12-10-5-edit-most-common-pickaxe-cover.png": 576137,
+  "bad-2026-12-10-5-edit-most-common-pickaxe-qa.jpg": 240571,
+  "bad-2026-12-10-5-edit-most-common-pickaxe.mp4": 14024234,
+  "manifest.json": 33864
  },
  "manifest": {
   "shop_day": "2026-12-10",
@@ -27,7 +27,7 @@
   "rotation_utc": "2026-12-11T00:00:00Z",
   "rotation_local": "2026-12-10T18:00:00",
   "release": "shop-2026-12-10",
-  "generated_utc": "2026-12-10T00:37:54Z",
+  "generated_utc": "2026-12-10T01:47:23Z",
   "voice": "cute",
   "voice_problem": "",
   "videos": [
@@ -387,33 +387,32 @@
     "slot_name": "shop_game",
     "kind": "short",
     "about_shop": true,
-    "format": "edit_last_chance",
-    "file": "bad-2026-12-10-4-edit-last-chance.mp4",
-    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-10/bad-2026-12-10-4-edit-last-chance.mp4",
-    "cover": "bad-2026-12-10-4-edit-last-chance-cover.png",
-    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-10/bad-2026-12-10-4-edit-last-chance-cover.png",
+    "format": "edit_back_after",
+    "file": "bad-2026-12-10-4-edit-back-after.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-10/bad-2026-12-10-4-edit-back-after.mp4",
+    "cover": "bad-2026-12-10-4-edit-back-after-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-10/bad-2026-12-10-4-edit-back-after-cover.png",
     "cover_ms": 0,
-    "duration": 66.59,
+    "duration": 62.15,
     "post_at_local": "2026-12-10T16:00:00",
     "post_at_iso": "2026-12-10T16:00:00-06:00",
     "post_at_utc": "2026-12-10T22:00:00Z",
-    "title": "Last Chance — Fortnite Item Shop, December 10, 2026",
-    "yt_title": "Last Chance: Leaving the Fortnite Item Shop at Reset (December 10, 2026) #shorts",
-    "caption": "⏰ LAST CHANCE — Fortnite Item Shop, December 10, 2026\nThese leave the shop at the next reset (7 PM ET) 👇\n🎵 Action2 - Army Approaching by Juhani Junkala (public domain, CC0)\n\n🔥 SypherPK bundle (6 items) · 2,800 (regular 4,600)\n🔥 Infinite bundle (6 items) · 2,100 (regular 4,300)\n🔥 Winter Legends bundle (6 items) · 2,000 (regular 5,000)\n▸ Airlift · Epic Glider · 1,200\n▸ Elf on the Shelf · Uncommon Sidekick · 1,200\n▸ Nike Air Force 1 '07 'White Skeleton' · Uncommon Shoes · 1,200\n▸ Shugoki · Icon Series Glider · 1,200\n▸ Air Jordan 4 Retro OG 'Cave Stone' · Uncommon Shoes · 1,000\n\n70 offers leave at this reset; these are 8 of them, priciest first. Prices in V-Bucks.\n\n💬 Which one are you grabbing?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #lastchance #sypherpk #infinite",
-    "ig_caption": "⏰ LAST CHANCE — Fortnite Item Shop, December 10, 2026\nThese leave the shop at the next reset (7 PM ET) 👇\n🎵 Action2 - Army Approaching by Juhani Junkala (public domain, CC0)\n\n🔥 SypherPK bundle (6 items) · 2,800 (regular 4,600)\n🔥 Infinite bundle (6 items) · 2,100 (regular 4,300)\n🔥 Winter Legends bundle (6 items) · 2,000 (regular 5,000)\n▸ Airlift · Epic Glider · 1,200\n▸ Elf on the Shelf · Uncommon Sidekick · 1,200\n▸ Nike Air Force 1 '07 'White Skeleton' · Uncommon Shoes · 1,200\n▸ Shugoki · Icon Series Glider · 1,200\n▸ Air Jordan 4 Retro OG 'Cave Stone' · Uncommon Shoes · 1,000\n\n70 offers leave at this reset; these are 8 of them, priciest first. Prices in V-Bucks.\n\n💬 Which one are you grabbing?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "title": "Back After 717 Days — Fortnite Item Shop, December 10, 2026",
+    "yt_title": "Back in the Fortnite Shop After 717 Days: December 10, 2026 #shorts",
+    "caption": "⏳ BACK AFTER 717 DAYS — Fortnite Item Shop, December 10, 2026\nToday's rare returns, by how long they were gone (the Item Shop's own history) 👇\n🎵 Retrouvons nous dans tes bras by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Water Wand · back after 717 days (last in the shop Dec 23, 2024) · 800 V-Bucks\n2️⃣ Winter Legends (2 items): Arctic Cutter, Arctic Hardcase · back after 577 days (last in the shop May 12, 2025)\n3️⃣ Snowcarver · back after 346 days (last in the shop Dec 29, 2025) · 800 V-Bucks\n4️⃣ Icy Peace Axes · back after 158 days (last in the shop Jul 5, 2026) · 500 V-Bucks\n5️⃣ Master Chief (5 items): Gravity Hammer, UNSC Pelican, Battle Legend, Lil' Warthog, Halo Ring · back after 101 days (last in the shop Aug 31, 2026)\n6️⃣ Excalibur · back after 93 days (last in the shop Sep 8, 2026) · 1,500 V-Bucks\n\n💬 Which one were you waiting for?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #itemshop #fortnitebr #fortniteitemshop #rareskins #waterwand",
+    "ig_caption": "⏳ BACK AFTER 717 DAYS — Fortnite Item Shop, December 10, 2026\nToday's rare returns, by how long they were gone (the Item Shop's own history) 👇\n🎵 Retrouvons nous dans tes bras by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Water Wand · back after 717 days (last in the shop Dec 23, 2024) · 800 V-Bucks\n2️⃣ Winter Legends (2 items): Arctic Cutter, Arctic Hardcase · back after 577 days (last in the shop May 12, 2025)\n3️⃣ Snowcarver · back after 346 days (last in the shop Dec 29, 2025) · 800 V-Bucks\n4️⃣ Icy Peace Axes · back after 158 days (last in the shop Jul 5, 2026) · 500 V-Bucks\n5️⃣ Master Chief (5 items): Gravity Hammer, UNSC Pelican, Battle Legend, Lil' Warthog, Halo Ring · back after 101 days (last in the shop Aug 31, 2026)\n6️⃣ Excalibur · back after 93 days (last in the shop Sep 8, 2026) · 1,500 V-Bucks\n\n💬 Which one were you waiting for?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
     "threads": true,
-    "threads_caption": "⏰ LAST CHANCE — Fortnite Item Shop, December 10, 2026\nThese leave the shop at the next reset (7 PM ET) 👇\n\n🔥 SypherPK bundle (6 items)\n\n💬 Which one are you grabbing?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.",
+    "threads_caption": "⏳ BACK AFTER 717 DAYS — Fortnite Item Shop, December 10, 2026\nToday's rare returns, by how long they were gone (the Item Shop's own history) 👇\n\n💬 Which one were you waiting for?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.",
     "hashtags": [
      "usecodebad",
      "creatorcodebad",
      "codebad",
      "fortnite",
-     "fortniteitemshop",
      "itemshop",
      "fortnitebr",
-     "lastchance",
-     "sypherpk",
-     "infinite"
+     "fortniteitemshop",
+     "rareskins",
+     "waterwand"
     ],
     "safe_zones": {
      "ok": true,
@@ -421,77 +420,65 @@
      "cover": 0
     },
     "voice": "cute",
-    "voice_lines": 12,
+    "voice_lines": 10,
     "narration": [
      {
       "screen": "hook",
       "at": 0.22,
-      "seconds": 2.0,
-      "text": "Last chance! These leave the Item Shop at the next reset."
-     },
-     {
-      "screen": "8",
-      "at": 3.45,
-      "seconds": 4.35,
-      "text": "Number eight: Air Jordan 4 Retro OG 'Cave Stone'! One thousand V-Bucks. Last chance to grab it."
-     },
-     {
-      "screen": "7",
-      "at": 9.81,
-      "seconds": 3.28,
-      "text": "Number seven: Shugoki! Twelve hundred V-Bucks. Leaving at seven PM Eastern."
+      "seconds": 2.99,
+      "text": "Back in the shop after seven hundred and seventeen days! Wait for number one!"
      },
      {
       "screen": "6",
-      "at": 16.2,
-      "seconds": 4.46,
-      "text": "Number six: Nike Air Force 1 '07 'White Skeleton'! Twelve hundred V-Bucks. Last chance to grab it."
+      "at": 4.98,
+      "seconds": 4.4,
+      "text": "Number six: Excalibur! Back after ninety-three days. Last in the shop September eighth, twenty twenty-six."
      },
      {
       "screen": "5",
-      "at": 22.53,
-      "seconds": 3.55,
-      "text": "Number five: Elf on the Shelf! Twelve hundred V-Bucks. Leaving at seven PM Eastern."
+      "at": 12.06,
+      "seconds": 4.65,
+      "text": "Number five: Master Chief! Back after a hundred and one days. Last in the shop August thirty-first, twenty twenty-six."
      },
      {
       "screen": "4",
-      "at": 28.83,
-      "seconds": 2.69,
-      "text": "Number four: Airlift! Twelve hundred V-Bucks. Last chance to grab it."
+      "at": 19.21,
+      "seconds": 5.19,
+      "text": "Number four: Icy Peace Axes! Back after a hundred and fifty-eight days. Last in the shop July fifth, twenty twenty-six."
      },
      {
       "screen": "3",
-      "at": 35.23,
-      "seconds": 3.2,
-      "text": "Number three: Winter Legends! Two thousand V-Bucks. Six items in one bundle."
+      "at": 26.41,
+      "seconds": 5.19,
+      "text": "Number three: Snowcarver! Back after three hundred and forty-six days. Last in the shop December twenty-ninth, twenty twenty-five."
      },
      {
       "screen": "2",
-      "at": 41.6,
-      "seconds": 2.88,
-      "text": "Number two: Infinite! Twenty-one hundred V-Bucks. Last chance to grab it."
+      "at": 33.45,
+      "seconds": 4.96,
+      "text": "Number two: Winter Legends! Back after five hundred and seventy-seven days. Last in the shop May twelfth, twenty twenty-five."
      },
      {
       "screen": "build",
-      "at": 47.94,
+      "at": 40.65,
       "seconds": 0.54,
       "text": "And number one?"
      },
      {
       "screen": "1",
-      "at": 50.05,
-      "seconds": 3.23,
-      "text": "SypherPK! Twenty-eight hundred V-Bucks. The priciest offer leaving at reset."
+      "at": 43.09,
+      "seconds": 2.97,
+      "text": "Water Wand! Back after seven hundred and seventeen days. That's over one year."
      },
      {
       "screen": "outro",
-      "at": 56.41,
-      "seconds": 1.85,
-      "text": "Which one are you grabbing? Follow for tomorrow's shop!"
+      "at": 50.17,
+      "seconds": 2.02,
+      "text": "Which one were you waiting for? Follow for tomorrow's shop!"
      },
      {
       "screen": "end",
-      "at": 61.54,
+      "at": 57.1,
       "seconds": 2.87,
       "text": "Buying something? Use code bad in the Item Shop! I'm an Epic partner."
      }
@@ -508,14 +495,14 @@
     "cover": "bad-2026-12-10-5-edit-most-common-pickaxe-cover.png",
     "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-10/bad-2026-12-10-5-edit-most-common-pickaxe-cover.png",
     "cover_ms": 0,
-    "duration": 67.84,
+    "duration": 62.34,
     "post_at_local": "2026-12-10T19:00:00",
     "post_at_iso": "2026-12-10T19:00:00-06:00",
     "post_at_utc": "2026-12-11T01:00:00Z",
     "title": "The Most Common Fortnite Pickaxes — Item Shop History, December 10, 2026",
     "yt_title": "The Most Common Fortnite Pickaxes: #1 Was in the Item Shop 100 Times #shorts",
-    "caption": "🔁 The most common pickaxes in Fortnite — the pickaxes that have been in the Item Shop the most times, as of December 10, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n🎵 Roller Fever by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Ice Breaker · in the Item Shop 100 times · last seen Nov 29, 2026\n2️⃣ Spectral Axe · in the Item Shop 78 times · last seen Oct 5, 2026\n3️⃣ Vision · in the Item Shop 74 times · last seen Dec 10, 2026\n4️⃣ Rainbow Smash · in the Item Shop 74 times · last seen Oct 27, 2026\n5️⃣ Studded Axe · in the Item Shop 72 times · last seen Oct 3, 2026\n6️⃣ Star Wand · in the Item Shop 71 times · last seen Dec 10, 2026\n7️⃣ Bitemark · in the Item Shop 68 times · last seen Jun 11, 2026\n8️⃣ Thunder Crash · in the Item Shop 68 times · last seen Oct 8, 2026\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #fortnitepickaxes #fortniteskins #icebreaker",
-    "ig_caption": "🔁 The most common pickaxes in Fortnite — the pickaxes that have been in the Item Shop the most times, as of December 10, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n🎵 Roller Fever by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Ice Breaker · in the Item Shop 100 times · last seen Nov 29, 2026\n2️⃣ Spectral Axe · in the Item Shop 78 times · last seen Oct 5, 2026\n3️⃣ Vision · in the Item Shop 74 times · last seen Dec 10, 2026\n4️⃣ Rainbow Smash · in the Item Shop 74 times · last seen Oct 27, 2026\n5️⃣ Studded Axe · in the Item Shop 72 times · last seen Oct 3, 2026\n6️⃣ Star Wand · in the Item Shop 71 times · last seen Dec 10, 2026\n7️⃣ Bitemark · in the Item Shop 68 times · last seen Jun 11, 2026\n8️⃣ Thunder Crash · in the Item Shop 68 times · last seen Oct 8, 2026\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "caption": "🔁 The most common pickaxes in Fortnite — the pickaxes that have been in the Item Shop the most times, as of December 10, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n🎵 Walk in the forest by Komiku (public domain, CC0)\n\n1️⃣ Ice Breaker · in the Item Shop 100 times · last seen Nov 29, 2026\n2️⃣ Spectral Axe · in the Item Shop 78 times · last seen Oct 5, 2026\n3️⃣ Vision · in the Item Shop 74 times · last seen Dec 10, 2026\n4️⃣ Rainbow Smash · in the Item Shop 74 times · last seen Oct 27, 2026\n5️⃣ Studded Axe · in the Item Shop 72 times · last seen Oct 3, 2026\n6️⃣ Star Wand · in the Item Shop 71 times · last seen Dec 10, 2026\n7️⃣ Bitemark · in the Item Shop 68 times · last seen Jun 11, 2026\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #fortnitepickaxes #fortniteskins #icebreaker",
+    "ig_caption": "🔁 The most common pickaxes in Fortnite — the pickaxes that have been in the Item Shop the most times, as of December 10, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n🎵 Walk in the forest by Komiku (public domain, CC0)\n\n1️⃣ Ice Breaker · in the Item Shop 100 times · last seen Nov 29, 2026\n2️⃣ Spectral Axe · in the Item Shop 78 times · last seen Oct 5, 2026\n3️⃣ Vision · in the Item Shop 74 times · last seen Dec 10, 2026\n4️⃣ Rainbow Smash · in the Item Shop 74 times · last seen Oct 27, 2026\n5️⃣ Studded Axe · in the Item Shop 72 times · last seen Oct 3, 2026\n6️⃣ Star Wand · in the Item Shop 71 times · last seen Dec 10, 2026\n7️⃣ Bitemark · in the Item Shop 68 times · last seen Jun 11, 2026\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
     "threads": false,
     "threads_caption": "🔁 The most common pickaxes in Fortnite — the pickaxes that have been in the Item Shop the most times, as of December 10, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n\n1️⃣ Ice Breaker · in the Item Shop 100 times · last seen Nov 29, 2026\n2️⃣ Spectral Axe\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner",
     "hashtags": [
@@ -536,7 +523,7 @@
      "cover": 0
     },
     "voice": "cute",
-    "voice_lines": 12,
+    "voice_lines": 11,
     "narration": [
      {
       "screen": "hook",
@@ -545,68 +532,62 @@
       "text": "The most common pickaxes in Fortnite! Wait for number one!"
      },
      {
-      "screen": "8",
-      "at": 3.89,
-      "seconds": 3.94,
-      "text": "Number eight: Thunder Crash! In the Item Shop sixty-eight times. Last seen sixty-three days ago."
-     },
-     {
       "screen": "7",
-      "at": 10.37,
+      "at": 4.21,
       "seconds": 4.55,
       "text": "Number seven: Bitemark! In the Item Shop sixty-eight times. Last seen June eleventh, twenty twenty-six."
      },
      {
       "screen": "6",
-      "at": 16.82,
+      "at": 10.9,
       "seconds": 3.62,
       "text": "Number six: Star Wand! In the Item Shop seventy-one times. And it's in the shop today!"
      },
      {
       "screen": "5",
-      "at": 23.3,
+      "at": 17.47,
       "seconds": 3.99,
       "text": "Number five: Studded Axe! In the Item Shop seventy-two times. Last seen sixty-eight days ago."
      },
      {
       "screen": "4",
-      "at": 29.76,
+      "at": 24.18,
       "seconds": 4.27,
       "text": "Number four: Rainbow Smash! In the Item Shop seventy-four times. Last seen forty-four days ago."
      },
      {
       "screen": "3",
-      "at": 36.21,
+      "at": 30.87,
       "seconds": 3.35,
       "text": "Number three: Vision! In the Item Shop seventy-four times. And it's in the shop today!"
      },
      {
       "screen": "2",
-      "at": 42.67,
+      "at": 37.53,
       "seconds": 4.21,
       "text": "Number two: Spectral Axe! In the Item Shop seventy-eight times. Last seen sixty-six days ago."
      },
      {
       "screen": "build",
-      "at": 49.15,
+      "at": 44.15,
       "seconds": 0.54,
       "text": "And number one?"
      },
      {
       "screen": "1",
-      "at": 50.98,
+      "at": 45.48,
       "seconds": 3.48,
       "text": "Ice Breaker! In the Item Shop a hundred times. No pickaxe has been in the shop more!"
      },
      {
       "screen": "outro",
-      "at": 57.43,
+      "at": 52.14,
       "seconds": 2.51,
       "text": "How many of these do you own? Follow for the Item Shop every day!"
      },
      {
       "screen": "end",
-      "at": 62.79,
+      "at": 57.29,
       "seconds": 2.53,
       "text": "Don't forget: use code bad in the Item Shop! I'm an Epic partner."
      }
