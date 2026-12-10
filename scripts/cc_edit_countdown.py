@@ -85,6 +85,11 @@ STAT_W = 820
 FACT_FOOT, FACT_F, FACT_W = 1218, 40, 780         # one line of a fact sits at y 1164
 REACT_Y, REACT_F, REACT_W = 1060, 50, 780
 HOOK_TILES = 790               # the top of the hook's tiles
+HOOK_FOOT = 1386               # ...and where they end: 34 px above the apps' captions (y 1420), so the hook's push
+                               # and the tiles' tilt never carry the bottom row under them. It was 1400: the first
+                               # six-entry countdown (2026-12-10, Back After, two full rows of three) had a corner
+                               # tile over the box's side and its foot at once for the hook's last second, the
+                               # check turned the video down and the slot fell back to Last Chance.
 FRAME = 1 / FPS
 SILHOUETTE = "filter:brightness(0) drop-shadow(0 0 20px rgba(255,255,255,.4))"
 TRANSITIONS = ["whip_up", "zoom", "whip_left", "zoom"]
@@ -338,7 +343,11 @@ def _grid(n: int, top: float, bottom: float, one_row_h: float = 420) -> list:
         rows = [-(-n // 2), n // 2]
     cols = max(rows)
     gap = 45 if cols <= 3 else 24
-    w = min(250.0, (840 - (cols - 1) * gap) / cols)
+    # The rows stay inside x 80-880, not the safe box's 60-900: the camera pushes in on these screens (x1.05 on
+    # the hook) and the hook's tiles are tilted, which carries an outer tile a few px over the box's edge by the
+    # end of the screen. One edge over is within what the check allows; a corner tile over two edges isn't (see
+    # HOOK_FOOT).
+    w = min(250.0, (800 - (cols - 1) * gap) / cols)
     if len(rows) == 1:
         h = min(one_row_h, bottom - top)
     else:
@@ -398,7 +407,7 @@ def cut(ctx, entries: list, *, salt: str, title: str, sub: str, tease: str, ask:
     sub_y = HOOK_TILES - 8 - 48 * 1.36 + 6
     title_y = sub_y - 10 - tlines * tsize * 1.36
     hook_tiles, first_id = "", ""
-    for i, (x, y, w, h) in enumerate(_grid(n, HOOK_TILES, 1400)):
+    for i, (x, y, w, h) in enumerate(_grid(n, HOOK_TILES, HOOK_FOOT)):
         iid, tl = tile_for(i, x, y, w, h, extra=f"transform:rotate({HOOK_ROT[i % len(HOOK_ROT)]}deg)")
         first_id = first_id or iid
         hook_tiles += tl
