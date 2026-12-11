@@ -1,0 +1,101 @@
+{
+ "tag": "quiz-2026-12-25",
+ "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2026-12-25/",
+ "checked_at": "2026-12-11T00:45:35+00:00",
+ "files": {
+  "bad-quiz-long-2026-12-11-cover.png": 469701,
+  "bad-quiz-long-2026-12-11-qa.jpg": 198577,
+  "bad-quiz-long-2026-12-11.mp4": 57995873,
+  "manifest.json": 3672
+ },
+ "manifest": {
+  "kind": "quiz",
+  "quiz_day": "2026-12-25",
+  "timezone": "America/Chicago",
+  "release": "quiz-2026-12-25",
+  "generated_utc": "2026-12-11T00:45:30Z",
+  "videos": [],
+  "long_videos": [
+   {
+    "kind": "long",
+    "day": "2026-12-11",
+    "series": "collection",
+    "topic": "the rarest DC skins",
+    "file": "bad-quiz-long-2026-12-11.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2026-12-25/bad-quiz-long-2026-12-11.mp4",
+    "thumbnail": "bad-quiz-long-2026-12-11-cover.png",
+    "thumbnail_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2026-12-25/bad-quiz-long-2026-12-11-cover.png",
+    "duration": 265.47,
+    "post_at_local": "2026-12-11T15:00:00",
+    "post_at_iso": "2026-12-11T15:00:00-06:00",
+    "post_at_utc": "2026-12-11T21:00:00Z",
+    "youtube": {
+     "title": "The 20 Rarest DC Skins in Fortnite (December 2026)",
+     "description": "Number 1 has been in the Item Shop just once.\n\nEvery number here comes from the Fortnite Item Shop's own records, as of Dec 11, 2026. A few days in a row in the shop counts as one time.\n\nChapters\n0:00 Intro\n0:12 #20 Harley Quinn\n2:14 #10 Wonder Woman\n3:10 #5 Dreamer\n3:56 #1 Black Adam\n4:08 Outro\n\nThe list\n#1 Black Adam\n#2 The Engineer (DC)\n#3 Peacemaker\n#4 Cyborg\n#5 Dreamer\n#6 Karuta Harley Quinn\n#7 Starfire\n#8 Bloodsport\n#9 Rebirth Harley Quinn\n#10 Wonder Woman\n#11 Black Manta\n#12 Deathstroke Zero\n#13 The Batman Who Laughs\n#14 Batman Zero\n#15 Armored Batman Zero\n#16 The Flash\n#17 Beast Boy\n#18 Catwoman Zero\n#19 Catwoman Comic Book Outfit\n#20 Harley Quinn\n\n💚 Support the channel: use Creator Code BAD in the Item Shop #EpicPartner\n🔔 A new long video every Friday, and new Shorts every day.\n\n🎵 Music (public domain, CC0): \"Retrouvons nous dans tes bras\" by Loyalty Freak Music; \"Barque sur le lac\" by Komiku; \"Level 3\" by Juhani Junkala; \"The Tears\" by Loyalty Freak Music; \"04 j'aurai toujours peur de me perdre\" by Monplaisir\n\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #EpicPartner #fortnite",
+     "tags": [
+      "usecodebad",
+      "creatorcodebad",
+      "codebad",
+      "creator code bad",
+      "fortnite",
+      "fortnite item shop",
+      "fortnite dc skins",
+      "rarest fortnite skins",
+      "fortnite skins",
+      "item shop history",
+      "Black Adam",
+      "The Engineer (DC)",
+      "Peacemaker",
+      "Cyborg",
+      "Dreamer",
+      "Karuta Harley Quinn",
+      "Starfire",
+      "Bloodsport"
+     ],
+     "category": "GAMING",
+     "made_for_kids": false,
+     "privacy": "public"
+    },
+    "chapters": [
+     [
+      0.0,
+      "Intro"
+     ],
+     [
+      12.63,
+      "#20 Harley Quinn"
+     ],
+     [
+      134.18,
+      "#10 Wonder Woman"
+     ],
+     [
+      190.52,
+      "#5 Dreamer"
+     ],
+     [
+      236.65,
+      "#1 Black Adam"
+     ],
+     [
+      248.27,
+      "Outro"
+     ]
+    ],
+    "music": [
+     "loyalty-freak-music-retrouvons-nous-dans-tes-bras",
+     "komiku-barque-sur-le-lac",
+     "juhani-junkala-level-3",
+     "loyalty-freak-music-the-tears",
+     "monplaisir-04-j-aurai-toujours-peur-de-me-perdre"
+    ],
+    "voice": "cute",
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    }
+   }
+  ]
+ }
+}
