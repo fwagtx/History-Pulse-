@@ -1,0 +1,628 @@
+{
+ "tag": "shop-2026-12-16",
+ "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/",
+ "checked_at": "2026-12-16T00:38:01+00:00",
+ "files": {
+  "bad-2026-12-16-1-edit-rarest-outfit-cover.png": 687238,
+  "bad-2026-12-16-1-edit-rarest-outfit-qa.jpg": 293201,
+  "bad-2026-12-16-1-edit-rarest-outfit.mp4": 18632636,
+  "bad-2026-12-16-2-edit-shop-recap-cover.png": 788467,
+  "bad-2026-12-16-2-edit-shop-recap-qa.jpg": 283020,
+  "bad-2026-12-16-2-edit-shop-recap.mp4": 22055196,
+  "bad-2026-12-16-3-edit-og-check-cover.png": 709513,
+  "bad-2026-12-16-3-edit-og-check-qa.jpg": 295063,
+  "bad-2026-12-16-3-edit-og-check.mp4": 18218795,
+  "bad-2026-12-16-4-edit-back-after-cover.png": 684068,
+  "bad-2026-12-16-4-edit-back-after-qa.jpg": 262431,
+  "bad-2026-12-16-4-edit-back-after.mp4": 17834700,
+  "bad-2026-12-16-5-edit-most-common-outfit-2025-cover.png": 669190,
+  "bad-2026-12-16-5-edit-most-common-outfit-2025-qa.jpg": 297030,
+  "bad-2026-12-16-5-edit-most-common-outfit-2025.mp4": 18491356,
+  "manifest.json": 36682
+ },
+ "manifest": {
+  "shop_day": "2026-12-16",
+  "lineup": "edit",
+  "timezone": "America/Chicago",
+  "rotation_utc": "2026-12-17T00:00:00Z",
+  "rotation_local": "2026-12-16T18:00:00",
+  "release": "shop-2026-12-16",
+  "generated_utc": "2026-12-16T00:37:48Z",
+  "voice": "cute",
+  "voice_problem": "",
+  "videos": [
+   {
+    "slot": 1,
+    "slot_name": "countdown",
+    "kind": "short",
+    "about_shop": false,
+    "format": "edit_rarest_outfit",
+    "file": "bad-2026-12-16-1-edit-rarest-outfit.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-1-edit-rarest-outfit.mp4",
+    "cover": "bad-2026-12-16-1-edit-rarest-outfit-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-1-edit-rarest-outfit-cover.png",
+    "cover_ms": 0,
+    "duration": 66.38,
+    "post_at_local": "2026-12-16T08:00:00",
+    "post_at_iso": "2026-12-16T08:00:00-06:00",
+    "post_at_utc": "2026-12-16T14:00:00Z",
+    "title": "Rarest Fortnite Skins: Fewest Times in the Item Shop — December 16, 2026",
+    "yt_title": "Rarest Fortnite Skins: Fewest Times in the Item Shop (#1: Only Once) #shorts",
+    "caption": "💎 The rarest skins in Fortnite — the fewest separate times in the Item Shop, as of December 16, 2026\nRanked by separate times in the Item Shop (consecutive days count once); ties go to fewer days in the shop, then longer gone. Only skins first sold at least a year ago and not in today's shop 👇\n🎵 Town3 - Sunshine Coast by Juhani Junkala (public domain, CC0)\n\n1️⃣ Rogue Agent · in the Item Shop only once (1 day in all) · last seen Sep 15, 2018\n2️⃣ Reflex · in the Item Shop only once (2 days in all) · last seen Mar 4, 2019\n3️⃣ World Warrior · in the Item Shop only once (3 days in all) · last seen Jul 28, 2019\n4️⃣ Karl Keyes · in the Item Shop only once (3 days in all) · last seen Apr 16, 2025\n5️⃣ Cursed Kodama · in the Item Shop only once (3 days in all) · last seen Sep 13, 2025\n6️⃣ Clarity · in the Item Shop only once (3 days in all) · last seen Dec 18, 2025\n7️⃣ Xiomara · in the Item Shop only once (3 days in all) · last seen Dec 18, 2025\n8️⃣ The Champion · in the Item Shop only once (5 days in all) · last seen May 31, 2021\n\n💬 Do you own any of these?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #rareskins #ogfortnite #rogueagent",
+    "ig_caption": "💎 The rarest skins in Fortnite — the fewest separate times in the Item Shop, as of December 16, 2026\nRanked by separate times in the Item Shop (consecutive days count once); ties go to fewer days in the shop, then longer gone. Only skins first sold at least a year ago and not in today's shop 👇\n🎵 Town3 - Sunshine Coast by Juhani Junkala (public domain, CC0)\n\n1️⃣ Rogue Agent · in the Item Shop only once (1 day in all) · last seen Sep 15, 2018\n2️⃣ Reflex · in the Item Shop only once (2 days in all) · last seen Mar 4, 2019\n3️⃣ World Warrior · in the Item Shop only once (3 days in all) · last seen Jul 28, 2019\n4️⃣ Karl Keyes · in the Item Shop only once (3 days in all) · last seen Apr 16, 2025\n5️⃣ Cursed Kodama · in the Item Shop only once (3 days in all) · last seen Sep 13, 2025\n6️⃣ Clarity · in the Item Shop only once (3 days in all) · last seen Dec 18, 2025\n7️⃣ Xiomara · in the Item Shop only once (3 days in all) · last seen Dec 18, 2025\n8️⃣ The Champion · in the Item Shop only once (5 days in all) · last seen May 31, 2021\n\n💬 Do you own any of these?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": false,
+    "threads_caption": "💎 The rarest skins in Fortnite — the fewest separate times in the Item Shop, as of December 16, 2026\nRanked by separate times in the Item Shop (consecutive days count once); ties go to fewer days in the shop, then longer gone. Only skins first sold at least a year ago and not in today's shop 👇\n\n1️⃣ Rogue Agent\n\n💬 Do you own any of these?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "fortniteitemshop",
+     "itemshop",
+     "fortnitebr",
+     "rareskins",
+     "ogfortnite",
+     "rogueagent"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 12,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 1.86,
+      "text": "The rarest skins in Fortnite! Wait for number one!"
+     },
+     {
+      "screen": "8",
+      "at": 4.05,
+      "seconds": 4.93,
+      "text": "Number eight: The Champion! In the Item Shop only once, for just five days. Last seen May thirty-first, twenty twenty-one."
+     },
+     {
+      "screen": "7",
+      "at": 10.44,
+      "seconds": 5.02,
+      "text": "Number seven: Xiomara! In the Item Shop only once, for just three days. Last seen December eighteenth, twenty twenty-five."
+     },
+     {
+      "screen": "6",
+      "at": 16.82,
+      "seconds": 4.26,
+      "text": "Number six: Clarity! Same story: only once in the shop. Last seen December eighteenth, twenty twenty-five."
+     },
+     {
+      "screen": "5",
+      "at": 23.21,
+      "seconds": 4.06,
+      "text": "Number five: Cursed Kodama! Only once as well. Last seen September thirteenth, twenty twenty-five."
+     },
+     {
+      "screen": "4",
+      "at": 29.57,
+      "seconds": 3.59,
+      "text": "Number four: Karl Keyes! Once. That's it. Last seen April sixteenth, twenty twenty-five."
+     },
+     {
+      "screen": "3",
+      "at": 35.96,
+      "seconds": 4.41,
+      "text": "Number three: World Warrior! Same story: only once in the shop. Last seen July twenty-eighth, twenty nineteen."
+     },
+     {
+      "screen": "2",
+      "at": 42.34,
+      "seconds": 4.55,
+      "text": "Number two: Reflex! In the Item Shop only once, for just two days. Last seen March fourth, twenty nineteen."
+     },
+     {
+      "screen": "build",
+      "at": 48.73,
+      "seconds": 0.54,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 50.0,
+      "seconds": 4.52,
+      "text": "Rogue Agent! In the Item Shop only once. For one day. Ever! Last seen September fifteenth, twenty eighteen."
+     },
+     {
+      "screen": "outro",
+      "at": 56.39,
+      "seconds": 2.36,
+      "text": "Do you own any of these? Follow for the Item Shop every day!"
+     },
+     {
+      "screen": "end",
+      "at": 61.33,
+      "seconds": 2.8,
+      "text": "Support the channel: use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   },
+   {
+    "slot": 2,
+    "slot_name": "shop",
+    "kind": "short",
+    "about_shop": true,
+    "format": "edit_shop_recap",
+    "file": "bad-2026-12-16-2-edit-shop-recap.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-2-edit-shop-recap.mp4",
+    "cover": "bad-2026-12-16-2-edit-shop-recap-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-2-edit-shop-recap-cover.png",
+    "cover_ms": 0,
+    "duration": 63.08,
+    "post_at_local": "2026-12-16T11:00:00",
+    "post_at_iso": "2026-12-16T11:00:00-06:00",
+    "post_at_utc": "2026-12-16T17:00:00Z",
+    "title": "Today's Fortnite Item Shop — December 16, 2026",
+    "yt_title": "Fortnite Item Shop December 16, 2026: TMNT Bundle Saves 5,700 V-Bucks #shorts",
+    "caption": "🛒 FORTNITE ITEM SHOP — December 16, 2026\n323 offers today. Here's everything worth knowing 👇\n🎵 Together to play ! by Komiku (public domain, CC0)\n\n🔥 BUNDLE DEAL: TMNT (16 items)\n3,200 V-Bucks today · regular 8,900 · you save 5,700\n\n⭐ STANDOUT ITEMS\n▸ Tilted Trooper · Rare Outfit · 1,200 🆕 ⏰\n▸ Toothpick · MARVEL SERIES Pickaxe · 800 · Ch2 S5\n▸ Riot · Rare Outfit · 1,500 · OG Ch1 S6 🆕\n▸ Ski Boot · Rare Pickaxe · 800 · OG Ch1 S2 ⏰\n▸ Recon Expert · Rare Outfit · 1,200 · OG Ch1 S1\n▸ Snow Day · Rare Emote · 500 · Ch2 S1 ⏰\n▸ Air Jordan 4 'Black Anthracite' · Uncommon Shoes · 1,000 · Ch2 SRemix\n▸ Patrick Star · Uncommon Sidekick · 1,800\n▸ Chugga-Chugga · Rare Emote · 600 · Ch2 S6 🆕\n▸ Air Jordan 11 'University Blue' · Uncommon Shoes · 1,000 · Ch2 SRemix ⏰\n▸ Bear Force One · Epic Glider · 1,500 · OG Ch1 S2 🆕\n\nPrices in V-Bucks. 🆕 = new today. ⏰ = leaves at the next reset (7 PM ET).\n\n💬 What are you buying?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #itemshoptoday #tmnt #tiltedtrooper",
+    "ig_caption": "🛒 FORTNITE ITEM SHOP — December 16, 2026\n323 offers today. Here's everything worth knowing 👇\n🎵 Together to play ! by Komiku (public domain, CC0)\n\n🔥 BUNDLE DEAL: TMNT (16 items)\n3,200 V-Bucks today · regular 8,900 · you save 5,700\n\n⭐ STANDOUT ITEMS\n▸ Tilted Trooper · Rare Outfit · 1,200 🆕 ⏰\n▸ Toothpick · MARVEL SERIES Pickaxe · 800 · Ch2 S5\n▸ Riot · Rare Outfit · 1,500 · OG Ch1 S6 🆕\n▸ Ski Boot · Rare Pickaxe · 800 · OG Ch1 S2 ⏰\n▸ Recon Expert · Rare Outfit · 1,200 · OG Ch1 S1\n▸ Snow Day · Rare Emote · 500 · Ch2 S1 ⏰\n▸ Air Jordan 4 'Black Anthracite' · Uncommon Shoes · 1,000 · Ch2 SRemix\n▸ Patrick Star · Uncommon Sidekick · 1,800\n▸ Chugga-Chugga · Rare Emote · 600 · Ch2 S6 🆕\n▸ Air Jordan 11 'University Blue' · Uncommon Shoes · 1,000 · Ch2 SRemix ⏰\n▸ Bear Force One · Epic Glider · 1,500 · OG Ch1 S2 🆕\n\nPrices in V-Bucks. 🆕 = new today. ⏰ = leaves at the next reset (7 PM ET).\n\n💬 What are you buying?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": true,
+    "threads_caption": "🛒 FORTNITE ITEM SHOP — December 16, 2026\n323 offers today. Here's everything worth knowing 👇\n\n🔥 BUNDLE DEAL: TMNT (16 items)\n3,200 V-Bucks today · regular 8,900\n\n💬 What are you buying?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "fortniteitemshop",
+     "itemshop",
+     "fortnitebr",
+     "itemshoptoday",
+     "tmnt",
+     "tiltedtrooper"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 15,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 1.9,
+      "text": "Today's Fortnite Item Shop! Here's what's worth knowing."
+     },
+     {
+      "screen": "bundle",
+      "at": 3.22,
+      "seconds": 3.69,
+      "text": "The TMNT bundle is thirty-two hundred V-Bucks today. You save fifty-seven hundred!"
+     },
+     {
+      "screen": "item2",
+      "at": 9.21,
+      "seconds": 3.04,
+      "text": "First up, Tilted Trooper: twelve hundred V-Bucks. It leaves at the next reset!"
+     },
+     {
+      "screen": "item3",
+      "at": 13.2,
+      "seconds": 1.34,
+      "text": "Next, Toothpick: eight hundred V-Bucks."
+     },
+     {
+      "screen": "item4",
+      "at": 17.22,
+      "seconds": 2.16,
+      "text": "Riot, for fifteen hundred V-Bucks. New in today's shop!"
+     },
+     {
+      "screen": "item5",
+      "at": 21.21,
+      "seconds": 2.74,
+      "text": "Then Ski Boot: eight hundred V-Bucks. Leaving at the next reset too!"
+     },
+     {
+      "screen": "item6",
+      "at": 25.2,
+      "seconds": 3.23,
+      "text": "Recon Expert: twelve hundred V-Bucks. It's OG: Chapter one, Season one."
+     },
+     {
+      "screen": "item7",
+      "at": 29.22,
+      "seconds": 2.81,
+      "text": "Next, Snow Day: five hundred V-Bucks. Also leaving at the next reset."
+     },
+     {
+      "screen": "item8",
+      "at": 33.22,
+      "seconds": 2.35,
+      "text": "Air Jordan 4 'Black Anthracite', for one thousand V-Bucks."
+     },
+     {
+      "screen": "item9",
+      "at": 37.23,
+      "seconds": 1.56,
+      "text": "Then Patrick Star: eighteen hundred V-Bucks."
+     },
+     {
+      "screen": "item10",
+      "at": 41.23,
+      "seconds": 2.09,
+      "text": "Chugga-Chugga: six hundred V-Bucks. New in today's shop!"
+     },
+     {
+      "screen": "item11",
+      "at": 45.2,
+      "seconds": 2.7,
+      "text": "Next, Air Jordan 11 'University Blue': one thousand V-Bucks."
+     },
+     {
+      "screen": "item12",
+      "at": 49.21,
+      "seconds": 2.65,
+      "text": "And Bear Force One: fifteen hundred V-Bucks. New in today's shop!"
+     },
+     {
+      "screen": "outro",
+      "at": 53.23,
+      "seconds": 1.99,
+      "text": "What are you buying? Follow for the Item Shop every day!"
+     },
+     {
+      "screen": "end",
+      "at": 58.03,
+      "seconds": 2.87,
+      "text": "Buying something? Use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   },
+   {
+    "slot": 3,
+    "slot_name": "shop_extra",
+    "kind": "short",
+    "about_shop": true,
+    "format": "edit_og_check",
+    "file": "bad-2026-12-16-3-edit-og-check.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-3-edit-og-check.mp4",
+    "cover": "bad-2026-12-16-3-edit-og-check-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-3-edit-og-check-cover.png",
+    "cover_ms": 0,
+    "duration": 66.59,
+    "post_at_local": "2026-12-16T13:00:00",
+    "post_at_iso": "2026-12-16T13:00:00-06:00",
+    "post_at_utc": "2026-12-16T19:00:00Z",
+    "title": "OG Check — Fortnite Item Shop, December 16, 2026",
+    "yt_title": "The Oldest Items in Today's Fortnite Shop: December 16, 2026 #shorts",
+    "caption": "👴 OG CHECK — Fortnite Item Shop, December 16, 2026\nThe oldest items in today's shop, by the season Epic says each came out in 👇\n🎵 Action2 - Army Approaching by Juhani Junkala (public domain, CC0)\n\n1️⃣ Recon Expert · Outfit · Chapter 1, Season 1 · 1,200 V-Bucks\n2️⃣ Slow Clap · Emote · Chapter 1, Season 1 · 200 V-Bucks\n3️⃣ Bear Force One · Glider · Chapter 1, Season 2 · 1,500 V-Bucks\n4️⃣ Ski Boot · Pickaxe · Chapter 1, Season 2 · 800 V-Bucks\n5️⃣ Scarlet Defender · Outfit · Chapter 1, Season 3 · 800 V-Bucks\n6️⃣ Alpine Accessories (GER) · Back Bling · Chapter 1, Season 3 · 300 V-Bucks\n7️⃣ Mogul Ski Bag (CAN) · Back Bling · Chapter 1, Season 3 · 300 V-Bucks\n8️⃣ Mogul Ski Bag (FRA) · Back Bling · Chapter 1, Season 3 · 300 V-Bucks\n\n💬 How OG is your locker? Tell us below\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #ogfortnite #ogcheck #reconexpert",
+    "ig_caption": "👴 OG CHECK — Fortnite Item Shop, December 16, 2026\nThe oldest items in today's shop, by the season Epic says each came out in 👇\n🎵 Action2 - Army Approaching by Juhani Junkala (public domain, CC0)\n\n1️⃣ Recon Expert · Outfit · Chapter 1, Season 1 · 1,200 V-Bucks\n2️⃣ Slow Clap · Emote · Chapter 1, Season 1 · 200 V-Bucks\n3️⃣ Bear Force One · Glider · Chapter 1, Season 2 · 1,500 V-Bucks\n4️⃣ Ski Boot · Pickaxe · Chapter 1, Season 2 · 800 V-Bucks\n5️⃣ Scarlet Defender · Outfit · Chapter 1, Season 3 · 800 V-Bucks\n6️⃣ Alpine Accessories (GER) · Back Bling · Chapter 1, Season 3 · 300 V-Bucks\n7️⃣ Mogul Ski Bag (CAN) · Back Bling · Chapter 1, Season 3 · 300 V-Bucks\n8️⃣ Mogul Ski Bag (FRA) · Back Bling · Chapter 1, Season 3 · 300 V-Bucks\n\n💬 How OG is your locker? Tell us below\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": false,
+    "threads_caption": "👴 OG CHECK — Fortnite Item Shop, December 16, 2026\nThe oldest items in today's shop, by the season Epic says each came out in 👇\n\n1️⃣ Recon Expert\n\n💬 How OG is your locker? Tell us below\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "fortniteitemshop",
+     "itemshop",
+     "fortnitebr",
+     "ogfortnite",
+     "ogcheck",
+     "reconexpert"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 12,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 2.29,
+      "text": "How old is today's Item Shop? Here are its oldest items."
+     },
+     {
+      "screen": "8",
+      "at": 3.45,
+      "seconds": 4.29,
+      "text": "Number eight: Mogul Ski Bag! A back bling from Chapter one, Season three. Three hundred V-Bucks today."
+     },
+     {
+      "screen": "7",
+      "at": 9.81,
+      "seconds": 4.36,
+      "text": "Number seven: Mogul Ski Bag! A back bling from Chapter one, Season three. Three hundred V-Bucks today."
+     },
+     {
+      "screen": "6",
+      "at": 16.2,
+      "seconds": 4.44,
+      "text": "Number six: Alpine Accessories! A back bling from Chapter one, Season three. Three hundred V-Bucks today."
+     },
+     {
+      "screen": "5",
+      "at": 22.53,
+      "seconds": 4.26,
+      "text": "Number five: Scarlet Defender! An outfit from Chapter one, Season three. Eight hundred V-Bucks today."
+     },
+     {
+      "screen": "4",
+      "at": 28.83,
+      "seconds": 3.84,
+      "text": "Number four: Ski Boot! A pickaxe from Chapter one, Season two. Eight hundred V-Bucks today."
+     },
+     {
+      "screen": "3",
+      "at": 35.23,
+      "seconds": 4.16,
+      "text": "Number three: Bear Force One! A glider from Chapter one, Season two. Fifteen hundred V-Bucks today."
+     },
+     {
+      "screen": "2",
+      "at": 41.6,
+      "seconds": 3.57,
+      "text": "Number two: Slow Clap! An emote from Chapter one, Season one. Two hundred V-Bucks today."
+     },
+     {
+      "screen": "build",
+      "at": 47.94,
+      "seconds": 0.54,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 50.05,
+      "seconds": 3.42,
+      "text": "Recon Expert! From Chapter one, Season one. Tied for the oldest in today's shop."
+     },
+     {
+      "screen": "outro",
+      "at": 56.41,
+      "seconds": 2.03,
+      "text": "How OG is your locker? Follow for tomorrow's shop!"
+     },
+     {
+      "screen": "end",
+      "at": 61.54,
+      "seconds": 2.53,
+      "text": "Don't forget: use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   },
+   {
+    "slot": 4,
+    "slot_name": "shop_game",
+    "kind": "short",
+    "about_shop": true,
+    "format": "edit_back_after",
+    "file": "bad-2026-12-16-4-edit-back-after.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-4-edit-back-after.mp4",
+    "cover": "bad-2026-12-16-4-edit-back-after-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-4-edit-back-after-cover.png",
+    "cover_ms": 0,
+    "duration": 63.38,
+    "post_at_local": "2026-12-16T16:00:00",
+    "post_at_iso": "2026-12-16T16:00:00-06:00",
+    "post_at_utc": "2026-12-16T22:00:00Z",
+    "title": "Back After 496 Days — Fortnite Item Shop, December 16, 2026",
+    "yt_title": "Back in the Fortnite Shop After 496 Days: December 16, 2026 #shorts",
+    "caption": "⏳ BACK AFTER 496 DAYS — Fortnite Item Shop, December 16, 2026\nToday's rare returns, by how long they were gone (the Item Shop's own history) 👇\n🎵 Retrouvons nous dans tes bras by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Ava's Ravers · back after 496 days (last in the shop Aug 7, 2025) · 800 V-Bucks\n2️⃣ Winter Wonderland (2 items): Flurry, Glimmering Cloak · back after 361 days (last in the shop Dec 20, 2025)\n3️⃣ Bear Force One · back after 280 days (last in the shop Mar 11, 2026) · 1,500 V-Bucks\n4️⃣ Crystal Carriage · back after 227 days (last in the shop May 3, 2026) · 800 V-Bucks\n5️⃣ Locker Heat (4 items): Tilted Trooper, Ramirez Redux, Kick it!, Prickly Pose · back after 219 days (last in the shop May 11, 2026)\n6️⃣ Hoppabuns · back after 197 days (last in the shop Jun 2, 2026) · 300 V-Bucks\n7️⃣ Riot · back after 183 days (last in the shop Jun 16, 2026) · 1,500 V-Bucks\n8️⃣ David Beckham (5 items): Meteor Baller, Number Seven Scythe, Club Crest, Beckham's Number, Beckham's Shot · back after 142 days (last in the shop Jul 27, 2026)\n\n💬 Which one were you waiting for?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #itemshop #fortnitebr #fortniteitemshop #rareskins #avasravers",
+    "ig_caption": "⏳ BACK AFTER 496 DAYS — Fortnite Item Shop, December 16, 2026\nToday's rare returns, by how long they were gone (the Item Shop's own history) 👇\n🎵 Retrouvons nous dans tes bras by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Ava's Ravers · back after 496 days (last in the shop Aug 7, 2025) · 800 V-Bucks\n2️⃣ Winter Wonderland (2 items): Flurry, Glimmering Cloak · back after 361 days (last in the shop Dec 20, 2025)\n3️⃣ Bear Force One · back after 280 days (last in the shop Mar 11, 2026) · 1,500 V-Bucks\n4️⃣ Crystal Carriage · back after 227 days (last in the shop May 3, 2026) · 800 V-Bucks\n5️⃣ Locker Heat (4 items): Tilted Trooper, Ramirez Redux, Kick it!, Prickly Pose · back after 219 days (last in the shop May 11, 2026)\n6️⃣ Hoppabuns · back after 197 days (last in the shop Jun 2, 2026) · 300 V-Bucks\n7️⃣ Riot · back after 183 days (last in the shop Jun 16, 2026) · 1,500 V-Bucks\n8️⃣ David Beckham (5 items): Meteor Baller, Number Seven Scythe, Club Crest, Beckham's Number, Beckham's Shot · back after 142 days (last in the shop Jul 27, 2026)\n\n💬 Which one were you waiting for?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": true,
+    "threads_caption": "⏳ BACK AFTER 496 DAYS — Fortnite Item Shop, December 16, 2026\nToday's rare returns, by how long they were gone (the Item Shop's own history) 👇\n\n💬 Which one were you waiting for?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "itemshop",
+     "fortnitebr",
+     "fortniteitemshop",
+     "rareskins",
+     "avasravers"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 12,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 2.97,
+      "text": "Back in the shop after four hundred and ninety-six days! Wait for number one!"
+     },
+     {
+      "screen": "8",
+      "at": 3.77,
+      "seconds": 5.08,
+      "text": "Number eight: David Beckham! Back after a hundred and forty-two days. Last in the shop July twenty-seventh, twenty twenty-six."
+     },
+     {
+      "screen": "7",
+      "at": 9.72,
+      "seconds": 4.55,
+      "text": "Number seven: Riot! Back after a hundred and eighty-three days. Last in the shop June sixteenth, twenty twenty-six."
+     },
+     {
+      "screen": "6",
+      "at": 15.71,
+      "seconds": 4.68,
+      "text": "Number six: Hoppabuns! Back after a hundred and ninety-seven days. Last in the shop June second, twenty twenty-six."
+     },
+     {
+      "screen": "5",
+      "at": 21.58,
+      "seconds": 4.51,
+      "text": "Number five: Locker Heat! Back after two hundred and nineteen days. Last in the shop May eleventh, twenty twenty-six."
+     },
+     {
+      "screen": "4",
+      "at": 27.67,
+      "seconds": 4.9,
+      "text": "Number four: Crystal Carriage! Back after two hundred and twenty-seven days. Last in the shop May third, twenty twenty-six."
+     },
+     {
+      "screen": "3",
+      "at": 33.45,
+      "seconds": 4.81,
+      "text": "Number three: Bear Force One! Back after two hundred and eighty days. Last in the shop March eleventh, twenty twenty-six."
+     },
+     {
+      "screen": "2",
+      "at": 39.44,
+      "seconds": 5.12,
+      "text": "Number two: Winter Wonderland! Back after three hundred and sixty-one days. Last in the shop December twentieth, twenty twenty-five."
+     },
+     {
+      "screen": "build",
+      "at": 45.36,
+      "seconds": 0.54,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 47.82,
+      "seconds": 3.07,
+      "text": "Ava's Ravers! Back after four hundred and ninety-six days. That's over one year."
+     },
+     {
+      "screen": "outro",
+      "at": 53.74,
+      "seconds": 2.02,
+      "text": "Which one were you waiting for? Follow for tomorrow's shop!"
+     },
+     {
+      "screen": "end",
+      "at": 58.33,
+      "seconds": 2.69,
+      "text": "And if you're buying, use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   },
+   {
+    "slot": 5,
+    "slot_name": "history",
+    "kind": "short",
+    "about_shop": false,
+    "format": "edit_most_common_outfit_2025",
+    "file": "bad-2026-12-16-5-edit-most-common-outfit-2025.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-5-edit-most-common-outfit-2025.mp4",
+    "cover": "bad-2026-12-16-5-edit-most-common-outfit-2025-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-16/bad-2026-12-16-5-edit-most-common-outfit-2025-cover.png",
+    "cover_ms": 0,
+    "duration": 67.84,
+    "post_at_local": "2026-12-16T19:00:00",
+    "post_at_iso": "2026-12-16T19:00:00-06:00",
+    "post_at_utc": "2026-12-17T01:00:00Z",
+    "title": "The Most Common Fortnite Skins Since 2025 — Item Shop History, December 16, 2026",
+    "yt_title": "The Most Common Fortnite Skins Since 2025: #1 Was in the Item Shop 27 Times #shorts",
+    "caption": "🔁 The most common skins in Fortnite since 2025 — the skins that have been in the Item Shop the most times, Jan 1, 2025 – Dec 16, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n🎵 Roller Fever by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Backlash · in the Item Shop 27 times since Jan 1, 2025 · last seen Dec 7, 2026\n2️⃣ Joltara · in the Item Shop 26 times since Jan 1, 2025 · last seen Dec 7, 2026\n3️⃣ Aura · in the Item Shop 22 times since Jan 1, 2025 · last seen Nov 6, 2026\n4️⃣ Caper · in the Item Shop 22 times since Jan 1, 2025 · last seen Dec 16, 2026\n5️⃣ Hunter · in the Item Shop 22 times since Jan 1, 2025 · last seen Dec 7, 2026\n6️⃣ Monks · in the Item Shop 21 times since Jan 1, 2025 · last seen Dec 11, 2026\n7️⃣ Dynamo Dancer · in the Item Shop 21 times since Jan 1, 2025 · last seen Dec 5, 2026\n8️⃣ Blastoff · in the Item Shop 20 times since Jan 1, 2025 · last seen Dec 7, 2026\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #mostcommonskins #fortniteskins #backlash",
+    "ig_caption": "🔁 The most common skins in Fortnite since 2025 — the skins that have been in the Item Shop the most times, Jan 1, 2025 – Dec 16, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n🎵 Roller Fever by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Backlash · in the Item Shop 27 times since Jan 1, 2025 · last seen Dec 7, 2026\n2️⃣ Joltara · in the Item Shop 26 times since Jan 1, 2025 · last seen Dec 7, 2026\n3️⃣ Aura · in the Item Shop 22 times since Jan 1, 2025 · last seen Nov 6, 2026\n4️⃣ Caper · in the Item Shop 22 times since Jan 1, 2025 · last seen Dec 16, 2026\n5️⃣ Hunter · in the Item Shop 22 times since Jan 1, 2025 · last seen Dec 7, 2026\n6️⃣ Monks · in the Item Shop 21 times since Jan 1, 2025 · last seen Dec 11, 2026\n7️⃣ Dynamo Dancer · in the Item Shop 21 times since Jan 1, 2025 · last seen Dec 5, 2026\n8️⃣ Blastoff · in the Item Shop 20 times since Jan 1, 2025 · last seen Dec 7, 2026\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": false,
+    "threads_caption": "🔁 The most common skins in Fortnite since 2025 — the skins that have been in the Item Shop the most times, Jan 1, 2025 – Dec 16, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n\n1️⃣ Backlash · in the Item Shop 27 times since Jan 1, 2025 · last seen Dec 7, 2026\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "fortniteitemshop",
+     "itemshop",
+     "fortnitebr",
+     "mostcommonskins",
+     "fortniteskins",
+     "backlash"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 12,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 3.16,
+      "text": "The most common skins in Fortnite since twenty twenty-five! Wait for number one!"
+     },
+     {
+      "screen": "8",
+      "at": 3.89,
+      "seconds": 4.3,
+      "text": "Number eight: Blastoff! In the Item Shop twenty times since twenty twenty-five. Last seen nine days ago."
+     },
+     {
+      "screen": "7",
+      "at": 10.37,
+      "seconds": 4.99,
+      "text": "Number seven: Dynamo Dancer! In the Item Shop twenty-one times since twenty twenty-five. Last seen eleven days ago."
+     },
+     {
+      "screen": "6",
+      "at": 16.82,
+      "seconds": 4.36,
+      "text": "Number six: Monks! In the Item Shop twenty-one times since twenty twenty-five. Last seen five days ago."
+     },
+     {
+      "screen": "5",
+      "at": 23.3,
+      "seconds": 4.36,
+      "text": "Number five: Hunter! In the Item Shop twenty-two times since twenty twenty-five. Last seen nine days ago."
+     },
+     {
+      "screen": "4",
+      "at": 29.76,
+      "seconds": 4.06,
+      "text": "Number four: Caper! In the Item Shop twenty-two times since twenty twenty-five. And it's in the shop today!"
+     },
+     {
+      "screen": "3",
+      "at": 36.21,
+      "seconds": 4.33,
+      "text": "Number three: Aura! In the Item Shop twenty-two times since twenty twenty-five. Last seen forty days ago."
+     },
+     {
+      "screen": "2",
+      "at": 42.67,
+      "seconds": 4.65,
+      "text": "Number two: Joltara! In the Item Shop twenty-six times since twenty twenty-five. Last seen nine days ago."
+     },
+     {
+      "screen": "build",
+      "at": 49.15,
+      "seconds": 0.54,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 50.98,
+      "seconds": 5.13,
+      "text": "Backlash! In the Item Shop twenty-seven times since twenty twenty-five. No skin has been in the shop more since twenty twenty-five!"
+     },
+     {
+      "screen": "outro",
+      "at": 57.43,
+      "seconds": 2.51,
+      "text": "How many of these do you own? Follow for the Item Shop every day!"
+     },
+     {
+      "screen": "end",
+      "at": 62.79,
+      "seconds": 2.8,
+      "text": "Support the channel: use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   }
+  ]
+ }
+}
