@@ -1,0 +1,106 @@
+{
+ "tag": "quiz-2027-01-01",
+ "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2027-01-01/",
+ "checked_at": "2026-12-18T03:33:54+00:00",
+ "files": {
+  "bad-quiz-long-2026-12-18-cover.png": 458457,
+  "bad-quiz-long-2026-12-18-qa.jpg": 205524,
+  "bad-quiz-long-2026-12-18.mp4": 66735710,
+  "manifest.json": 4000
+ },
+ "manifest": {
+  "kind": "quiz",
+  "quiz_day": "2027-01-01",
+  "timezone": "America/Chicago",
+  "release": "quiz-2027-01-01",
+  "generated_utc": "2026-12-18T03:33:50Z",
+  "videos": [],
+  "long_videos": [
+   {
+    "kind": "long",
+    "day": "2026-12-18",
+    "series": "collection",
+    "topic": "the rarest Star Wars skins",
+    "file": "bad-quiz-long-2026-12-18.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2027-01-01/bad-quiz-long-2026-12-18.mp4",
+    "thumbnail": "bad-quiz-long-2026-12-18-cover.png",
+    "thumbnail_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2027-01-01/bad-quiz-long-2026-12-18-cover.png",
+    "duration": 315.89,
+    "post_at_local": "2026-12-18T15:00:00",
+    "post_at_iso": "2026-12-18T15:00:00-06:00",
+    "post_at_utc": "2026-12-18T21:00:00Z",
+    "youtube": {
+     "title": "The 25 Rarest Star Wars Skins in Fortnite (December 2026)",
+     "description": "Number 1 has been in the Item Shop just once.\n\nEvery number here comes from the Fortnite Item Shop's own records, as of Dec 18, 2026. A few days in a row in the shop counts as one time.\n\nChapters\n0:00 Intro\n0:13 #25 Sith Trooper\n1:09 #20 Zorii Bliss\n3:02 #10 Stormtrooper Samurai\n3:57 #5 Jar Jar Binks\n4:47 #1 Darth Jar Jar\n4:58 Outro\n\nThe list\n#1 Darth Jar Jar\n#2 Apprentice Rey\n#3 Chewbacca\n#4 Mace Windu\n#5 Jar Jar Binks\n#6 AWR Trooper\n#7 Lando Calrissian\n#8 IG-11\n#9 Mandalorian Warrior\n#10 Stormtrooper Samurai\n#11 Clone Trooper\n#12 501st Trooper\n#13 Darth Maul\n#14 Luke Skywalker\n#15 Krrsantan\n#16 Leia Organa\n#17 Padmé Amidala\n#18 Obi-Wan Kenobi\n#19 Finn\n#20 Zorii Bliss\n#21 Boba Fett\n#22 Imperial Stormtrooper\n#23 Rey\n#24 Kylo Ren\n#25 Sith Trooper\n\n💚 Support the channel: use Creator Code BAD in the Item Shop #EpicPartner\n🔔 A new long video every Friday, and new Shorts every day.\n\n🎵 Music (public domain, CC0): \"Walk in the forest\" by Komiku; \"The Tears\" by Loyalty Freak Music; \"Action2 - Army Approaching\" by Juhani Junkala; \"A story that's never been told\" by Loyalty Freak Music; \"04 j'aurai toujours peur de me perdre\" by Monplaisir; \"03 L'été sera chaud\" by Monplaisir\n\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #EpicPartner #fortnite",
+     "tags": [
+      "usecodebad",
+      "creatorcodebad",
+      "codebad",
+      "creator code bad",
+      "fortnite",
+      "fortnite item shop",
+      "fortnite star wars skins",
+      "rarest fortnite skins",
+      "fortnite skins",
+      "item shop history",
+      "Darth Jar Jar",
+      "Apprentice Rey",
+      "Chewbacca",
+      "Mace Windu",
+      "Jar Jar Binks",
+      "AWR Trooper",
+      "Lando Calrissian",
+      "IG-11"
+     ],
+     "category": "GAMING",
+     "made_for_kids": false,
+     "privacy": "public"
+    },
+    "chapters": [
+     [
+      0.0,
+      "Intro"
+     ],
+     [
+      13.09,
+      "#25 Sith Trooper"
+     ],
+     [
+      69.66,
+      "#20 Zorii Bliss"
+     ],
+     [
+      182.98,
+      "#10 Stormtrooper Samurai"
+     ],
+     [
+      237.94,
+      "#5 Jar Jar Binks"
+     ],
+     [
+      287.35,
+      "#1 Darth Jar Jar"
+     ],
+     [
+      298.69,
+      "Outro"
+     ]
+    ],
+    "music": [
+     "komiku-walk-in-the-forest",
+     "loyalty-freak-music-the-tears",
+     "juhani-junkala-action2-army-approaching",
+     "loyalty-freak-music-a-story-that-s-never-been-told",
+     "monplaisir-04-j-aurai-toujours-peur-de-me-perdre",
+     "monplaisir-03-l-t-sera-chaud"
+    ],
+    "voice": "cute",
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    }
+   }
+  ]
+ }
+}
