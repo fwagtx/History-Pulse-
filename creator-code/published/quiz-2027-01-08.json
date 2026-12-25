@@ -1,0 +1,107 @@
+{
+ "tag": "quiz-2027-01-08",
+ "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2027-01-08/",
+ "checked_at": "2026-12-25T00:55:04+00:00",
+ "files": {
+  "bad-quiz-long-2026-12-25-cover.png": 481767,
+  "bad-quiz-long-2026-12-25-qa.jpg": 183012,
+  "bad-quiz-long-2026-12-25.mp4": 76375000,
+  "manifest.json": 4044
+ },
+ "manifest": {
+  "kind": "quiz",
+  "quiz_day": "2027-01-08",
+  "timezone": "America/Chicago",
+  "release": "quiz-2027-01-08",
+  "generated_utc": "2026-12-25T00:54:58Z",
+  "videos": [],
+  "long_videos": [
+   {
+    "kind": "long",
+    "day": "2026-12-25",
+    "series": "collection",
+    "topic": "the rarest Gaming Legends skins",
+    "file": "bad-quiz-long-2026-12-25.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2027-01-08/bad-quiz-long-2026-12-25.mp4",
+    "thumbnail": "bad-quiz-long-2026-12-25-cover.png",
+    "thumbnail_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2027-01-08/bad-quiz-long-2026-12-25-cover.png",
+    "duration": 345.82,
+    "post_at_local": "2026-12-25T15:00:00",
+    "post_at_iso": "2026-12-25T15:00:00-06:00",
+    "post_at_utc": "2026-12-25T21:00:00Z",
+    "youtube": {
+     "title": "The 28 Rarest Gaming Legends Skins in Fortnite (December 2026)",
+     "description": "Number 1 has been in the Item Shop just twice.\n\nEvery number here comes from the Fortnite Item Shop's own records, as of Dec 25, 2026. A few days in a row in the shop counts as one time.\n\nChapters\n0:00 Intro\n0:13 #28 Ryu\n1:40 #20 Mad Moxxi\n3:36 #10 Aloy\n4:30 #5 Arcane Vi\n5:15 #1 Nord Warrior\n5:28 Outro\n\nThe list\n#1 Nord Warrior\n#2 Kratos\n#3 Kait Diaz\n#4 Ezio Auditore\n#5 Arcane Vi\n#6 Samael\n#7 The Scout\n#8 Semibot\n#9 Leon S. Kennedy\n#10 Aloy\n#11 Alan Wake\n#12 Arcane Jinx\n#13 Huggy Wuggy\n#14 Raiden\n#15 Chris Redfield\n#16 Commander Zavala\n#17 Lara Croft (2000s)\n#18 Kitana (MK3)\n#19 V\n#20 Mad Moxxi\n#21 The Employee\n#22 A Goat\n#23 Blanka\n#24 Yennefer of Vengerberg\n#25 Psycho Bandit\n#26 Master Chief\n#27 Guile\n#28 Ryu\n\n💚 Support the channel: use Creator Code BAD in the Item Shop #EpicPartner\n🔔 A new long video every Friday, and new Shorts every day.\n\n🎵 Music (public domain, CC0): \"Town3 - Sunshine Coast\" by Juhani Junkala; \"A story that's never been told\" by Loyalty Freak Music; \"04 j'aurai toujours peur de me perdre\" by Monplaisir; \"Barque sur le lac\" by Komiku; \"Roller Fever\" by Loyalty Freak Music; \"Sweet Sun\" by Loyalty Freak Music; \"Retrouvons nous dans tes bras\" by Loyalty Freak Music\n\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #EpicPartner #fortnite",
+     "tags": [
+      "usecodebad",
+      "creatorcodebad",
+      "codebad",
+      "creator code bad",
+      "fortnite",
+      "fortnite item shop",
+      "fortnite gaming legends skins",
+      "rarest fortnite skins",
+      "fortnite skins",
+      "item shop history",
+      "Nord Warrior",
+      "Kratos",
+      "Kait Diaz",
+      "Ezio Auditore",
+      "Arcane Vi",
+      "Samael",
+      "The Scout",
+      "Semibot"
+     ],
+     "category": "GAMING",
+     "made_for_kids": false,
+     "privacy": "public"
+    },
+    "chapters": [
+     [
+      0.0,
+      "Intro"
+     ],
+     [
+      13.15,
+      "#28 Ryu"
+     ],
+     [
+      100.08,
+      "#20 Mad Moxxi"
+     ],
+     [
+      216.35,
+      "#10 Aloy"
+     ],
+     [
+      270.67,
+      "#5 Arcane Vi"
+     ],
+     [
+      315.68,
+      "#1 Nord Warrior"
+     ],
+     [
+      328.62,
+      "Outro"
+     ]
+    ],
+    "music": [
+     "juhani-junkala-town3-sunshine-coast",
+     "loyalty-freak-music-a-story-that-s-never-been-told",
+     "monplaisir-04-j-aurai-toujours-peur-de-me-perdre",
+     "komiku-barque-sur-le-lac",
+     "loyalty-freak-music-roller-fever",
+     "loyalty-freak-music-sweet-sun",
+     "loyalty-freak-music-retrouvons-nous-dans-tes-bras"
+    ],
+    "voice": "cute",
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    }
+   }
+  ]
+ }
+}
