@@ -1,0 +1,628 @@
+{
+ "tag": "shop-2026-12-25",
+ "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/",
+ "checked_at": "2026-12-25T00:40:15+00:00",
+ "files": {
+  "bad-2026-12-25-1-edit-most-common-backpack-cover.png": 866272,
+  "bad-2026-12-25-1-edit-most-common-backpack-qa.jpg": 330950,
+  "bad-2026-12-25-1-edit-most-common-backpack.mp4": 19741129,
+  "bad-2026-12-25-2-edit-shop-recap-cover.png": 762475,
+  "bad-2026-12-25-2-edit-shop-recap-qa.jpg": 280280,
+  "bad-2026-12-25-2-edit-shop-recap.mp4": 21594370,
+  "bad-2026-12-25-3-edit-og-check-cover.png": 599079,
+  "bad-2026-12-25-3-edit-og-check-qa.jpg": 304371,
+  "bad-2026-12-25-3-edit-og-check.mp4": 17485287,
+  "bad-2026-12-25-4-edit-back-after-cover.png": 576556,
+  "bad-2026-12-25-4-edit-back-after-qa.jpg": 273520,
+  "bad-2026-12-25-4-edit-back-after.mp4": 16170048,
+  "bad-2026-12-25-5-edit-rarest-emote-cover.png": 649559,
+  "bad-2026-12-25-5-edit-rarest-emote-qa.jpg": 229148,
+  "bad-2026-12-25-5-edit-rarest-emote.mp4": 13671499,
+  "manifest.json": 36105
+ },
+ "manifest": {
+  "shop_day": "2026-12-25",
+  "lineup": "edit",
+  "timezone": "America/Chicago",
+  "rotation_utc": "2026-12-26T00:00:00Z",
+  "rotation_local": "2026-12-25T18:00:00",
+  "release": "shop-2026-12-25",
+  "generated_utc": "2026-12-25T00:40:01Z",
+  "voice": "cute",
+  "voice_problem": "",
+  "videos": [
+   {
+    "slot": 1,
+    "slot_name": "countdown",
+    "kind": "short",
+    "about_shop": false,
+    "format": "edit_most_common_backpack",
+    "file": "bad-2026-12-25-1-edit-most-common-backpack.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-1-edit-most-common-backpack.mp4",
+    "cover": "bad-2026-12-25-1-edit-most-common-backpack-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-1-edit-most-common-backpack-cover.png",
+    "cover_ms": 0,
+    "duration": 67.84,
+    "post_at_local": "2026-12-25T08:00:00",
+    "post_at_iso": "2026-12-25T08:00:00-06:00",
+    "post_at_utc": "2026-12-25T14:00:00Z",
+    "title": "The Most Common Fortnite Back Blings — Item Shop History, December 25, 2026",
+    "yt_title": "The Most Common Fortnite Back Blings: #1 Was in the Item Shop 73 Times #shorts",
+    "caption": "🔁 The most common back blings in Fortnite — the back blings that have been in the Item Shop the most times, as of December 25, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n🎵 Roller Fever by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Red Alert · in the Item Shop 73 times · last seen Nov 23, 2026\n2️⃣ Red Shield · in the Item Shop 71 times · last seen Dec 14, 2026\n3️⃣ Nucleus · in the Item Shop 67 times · last seen Oct 22, 2026\n4️⃣ Scrappy · in the Item Shop 66 times · last seen Nov 9, 2026\n5️⃣ Last Kiss · in the Item Shop 66 times · last seen Dec 25, 2026\n6️⃣ Wrong Turn · in the Item Shop 64 times · last seen Oct 24, 2026\n7️⃣ Chow Down · in the Item Shop 64 times · last seen Dec 21, 2026\n8️⃣ Peel Pack · in the Item Shop 63 times · last seen Dec 11, 2026\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #fortnitebackblings #fortniteskins #redalert",
+    "ig_caption": "🔁 The most common back blings in Fortnite — the back blings that have been in the Item Shop the most times, as of December 25, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n🎵 Roller Fever by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Red Alert · in the Item Shop 73 times · last seen Nov 23, 2026\n2️⃣ Red Shield · in the Item Shop 71 times · last seen Dec 14, 2026\n3️⃣ Nucleus · in the Item Shop 67 times · last seen Oct 22, 2026\n4️⃣ Scrappy · in the Item Shop 66 times · last seen Nov 9, 2026\n5️⃣ Last Kiss · in the Item Shop 66 times · last seen Dec 25, 2026\n6️⃣ Wrong Turn · in the Item Shop 64 times · last seen Oct 24, 2026\n7️⃣ Chow Down · in the Item Shop 64 times · last seen Dec 21, 2026\n8️⃣ Peel Pack · in the Item Shop 63 times · last seen Dec 11, 2026\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": false,
+    "threads_caption": "🔁 The most common back blings in Fortnite — the back blings that have been in the Item Shop the most times, as of December 25, 2026\nRanked by separate times in the Item Shop (consecutive days count once; ties go to more days in the shop) 👇\n\n1️⃣ Red Alert · in the Item Shop 73 times · last seen Nov 23, 2026\n2️⃣ Red Shield\n\n💬 How many of these do you own?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "fortniteitemshop",
+     "itemshop",
+     "fortnitebr",
+     "fortnitebackblings",
+     "fortniteskins",
+     "redalert"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 12,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 2.39,
+      "text": "The most common back blings in Fortnite! Wait for number one!"
+     },
+     {
+      "screen": "8",
+      "at": 3.89,
+      "seconds": 3.75,
+      "text": "Number eight: Peel Pack! In the Item Shop sixty-three times. Last seen fourteen days ago."
+     },
+     {
+      "screen": "7",
+      "at": 10.37,
+      "seconds": 3.7,
+      "text": "Number seven: Chow Down! In the Item Shop sixty-four times. Last seen four days ago."
+     },
+     {
+      "screen": "6",
+      "at": 16.82,
+      "seconds": 3.96,
+      "text": "Number six: Wrong Turn! In the Item Shop sixty-four times. Last seen sixty-two days ago."
+     },
+     {
+      "screen": "5",
+      "at": 23.3,
+      "seconds": 3.55,
+      "text": "Number five: Last Kiss! In the Item Shop sixty-six times. And it's in the shop today!"
+     },
+     {
+      "screen": "4",
+      "at": 29.76,
+      "seconds": 3.7,
+      "text": "Number four: Scrappy! In the Item Shop sixty-six times. Last seen forty-six days ago."
+     },
+     {
+      "screen": "3",
+      "at": 36.21,
+      "seconds": 3.98,
+      "text": "Number three: Nucleus! In the Item Shop sixty-seven times. Last seen sixty-four days ago."
+     },
+     {
+      "screen": "2",
+      "at": 42.67,
+      "seconds": 3.65,
+      "text": "Number two: Red Shield! In the Item Shop seventy-one times. Last seen eleven days ago."
+     },
+     {
+      "screen": "build",
+      "at": 49.15,
+      "seconds": 0.54,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 50.98,
+      "seconds": 3.54,
+      "text": "Red Alert! In the Item Shop seventy-three times. No back bling has been in the shop more!"
+     },
+     {
+      "screen": "outro",
+      "at": 57.43,
+      "seconds": 2.51,
+      "text": "How many of these do you own? Follow for the Item Shop every day!"
+     },
+     {
+      "screen": "end",
+      "at": 62.79,
+      "seconds": 2.87,
+      "text": "Buying something? Use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   },
+   {
+    "slot": 2,
+    "slot_name": "shop",
+    "kind": "short",
+    "about_shop": true,
+    "format": "edit_shop_recap",
+    "file": "bad-2026-12-25-2-edit-shop-recap.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-2-edit-shop-recap.mp4",
+    "cover": "bad-2026-12-25-2-edit-shop-recap-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-2-edit-shop-recap-cover.png",
+    "cover_ms": 0,
+    "duration": 63.08,
+    "post_at_local": "2026-12-25T11:00:00",
+    "post_at_iso": "2026-12-25T11:00:00-06:00",
+    "post_at_utc": "2026-12-25T17:00:00Z",
+    "title": "Today's Fortnite Item Shop — December 25, 2026",
+    "yt_title": "Fortnite Item Shop December 25, 2026: Family Guy Bundle Saves 4,100 V-Bucks #shorts",
+    "caption": "🛒 FORTNITE ITEM SHOP — December 25, 2026\n287 offers today. Here's everything worth knowing 👇\n🎵 Together to play ! by Komiku (public domain, CC0)\n\n🔥 BUNDLE DEAL: Family Guy (10 items)\n3,800 V-Bucks today · regular 7,900 · you save 4,100\n\n⭐ STANDOUT ITEMS\n▸ Formation Fighter · Epic Outfit · 1,500 · Ch2 S4\n▸ Cybernetic Ice Climbers · DC SERIES Pickaxe · 500 🆕\n▸ Crossbar Crusher · Epic Outfit · 1,500 · Ch2 S4\n▸ Starfire's Snowflake Orbs · DC SERIES Pickaxe · 800 🆕\n▸ TD Titan · Epic Outfit · 1,500 · Ch2 S4\n▸ Jolly Jammer · Uncommon Outfit · 800 · Ch2 S1 🆕\n▸ Blitz Brigade · Epic Outfit · 1,500 · Ch2 S4\n▸ Punt Paragon · Epic Outfit · 1,500 · Ch2 S4\n▸ Snap Squad · Epic Outfit · 1,500 · Ch2 S4\n▸ Pass Rush Ranger · Epic Outfit · 1,500 · Ch2 S4\n▸ Boss Obsidian · Epic Outfit · 800 ⏰\n\nPrices in V-Bucks. 🆕 = new today. ⏰ = leaves at the next reset (7 PM ET).\n\n💬 What are you buying?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #itemshoptoday #familyguy #formationfighter",
+    "ig_caption": "🛒 FORTNITE ITEM SHOP — December 25, 2026\n287 offers today. Here's everything worth knowing 👇\n🎵 Together to play ! by Komiku (public domain, CC0)\n\n🔥 BUNDLE DEAL: Family Guy (10 items)\n3,800 V-Bucks today · regular 7,900 · you save 4,100\n\n⭐ STANDOUT ITEMS\n▸ Formation Fighter · Epic Outfit · 1,500 · Ch2 S4\n▸ Cybernetic Ice Climbers · DC SERIES Pickaxe · 500 🆕\n▸ Crossbar Crusher · Epic Outfit · 1,500 · Ch2 S4\n▸ Starfire's Snowflake Orbs · DC SERIES Pickaxe · 800 🆕\n▸ TD Titan · Epic Outfit · 1,500 · Ch2 S4\n▸ Jolly Jammer · Uncommon Outfit · 800 · Ch2 S1 🆕\n▸ Blitz Brigade · Epic Outfit · 1,500 · Ch2 S4\n▸ Punt Paragon · Epic Outfit · 1,500 · Ch2 S4\n▸ Snap Squad · Epic Outfit · 1,500 · Ch2 S4\n▸ Pass Rush Ranger · Epic Outfit · 1,500 · Ch2 S4\n▸ Boss Obsidian · Epic Outfit · 800 ⏰\n\nPrices in V-Bucks. 🆕 = new today. ⏰ = leaves at the next reset (7 PM ET).\n\n💬 What are you buying?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": true,
+    "threads_caption": "🛒 FORTNITE ITEM SHOP — December 25, 2026\n287 offers today. Here's everything worth knowing 👇\n\n🔥 BUNDLE DEAL: Family Guy (10 items)\n3,800 V-Bucks today\n\n💬 What are you buying?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "fortniteitemshop",
+     "itemshop",
+     "fortnitebr",
+     "itemshoptoday",
+     "familyguy",
+     "formationfighter"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 15,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 1.9,
+      "text": "Today's Fortnite Item Shop! Here's what's worth knowing."
+     },
+     {
+      "screen": "bundle",
+      "at": 3.22,
+      "seconds": 3.86,
+      "text": "The Family Guy bundle is thirty-eight hundred V-Bucks today. You save forty-one hundred!"
+     },
+     {
+      "screen": "item2",
+      "at": 9.21,
+      "seconds": 1.95,
+      "text": "First up, Formation Fighter: fifteen hundred V-Bucks."
+     },
+     {
+      "screen": "item3",
+      "at": 13.2,
+      "seconds": 3.09,
+      "text": "Next, Cybernetic Ice Climbers: five hundred V-Bucks. New in today's shop!"
+     },
+     {
+      "screen": "item4",
+      "at": 17.22,
+      "seconds": 1.64,
+      "text": "Crossbar Crusher, for fifteen hundred V-Bucks."
+     },
+     {
+      "screen": "item5",
+      "at": 21.21,
+      "seconds": 3.14,
+      "text": "Then Starfire's Snowflake Orbs: eight hundred V-Bucks. New in today's shop!"
+     },
+     {
+      "screen": "item6",
+      "at": 25.2,
+      "seconds": 1.45,
+      "text": "TD Titan: fifteen hundred V-Bucks."
+     },
+     {
+      "screen": "item7",
+      "at": 29.22,
+      "seconds": 2.44,
+      "text": "Next, Jolly Jammer: eight hundred V-Bucks. New in today's shop!"
+     },
+     {
+      "screen": "item8",
+      "at": 33.22,
+      "seconds": 1.54,
+      "text": "Blitz Brigade, for fifteen hundred V-Bucks."
+     },
+     {
+      "screen": "item9",
+      "at": 37.23,
+      "seconds": 1.68,
+      "text": "Then Punt Paragon: fifteen hundred V-Bucks."
+     },
+     {
+      "screen": "item10",
+      "at": 41.23,
+      "seconds": 1.31,
+      "text": "Snap Squad: fifteen hundred V-Bucks."
+     },
+     {
+      "screen": "item11",
+      "at": 45.2,
+      "seconds": 1.89,
+      "text": "Next, Pass Rush Ranger: fifteen hundred V-Bucks."
+     },
+     {
+      "screen": "item12",
+      "at": 49.21,
+      "seconds": 2.73,
+      "text": "And Boss Obsidian: eight hundred V-Bucks. It leaves at the next reset!"
+     },
+     {
+      "screen": "outro",
+      "at": 53.23,
+      "seconds": 1.99,
+      "text": "What are you buying? Follow for the Item Shop every day!"
+     },
+     {
+      "screen": "end",
+      "at": 58.03,
+      "seconds": 2.53,
+      "text": "Don't forget: use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   },
+   {
+    "slot": 3,
+    "slot_name": "shop_extra",
+    "kind": "short",
+    "about_shop": true,
+    "format": "edit_og_check",
+    "file": "bad-2026-12-25-3-edit-og-check.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-3-edit-og-check.mp4",
+    "cover": "bad-2026-12-25-3-edit-og-check-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-3-edit-og-check-cover.png",
+    "cover_ms": 0,
+    "duration": 66.38,
+    "post_at_local": "2026-12-25T13:00:00",
+    "post_at_iso": "2026-12-25T13:00:00-06:00",
+    "post_at_utc": "2026-12-25T19:00:00Z",
+    "title": "OG Check — Fortnite Item Shop, December 25, 2026",
+    "yt_title": "The Oldest Items in Today's Fortnite Shop: December 25, 2026 #shorts",
+    "caption": "👴 OG CHECK — Fortnite Item Shop, December 25, 2026\nThe oldest items in today's shop, by the season Epic says each came out in 👇\n🎵 Town3 - Sunshine Coast by Juhani Junkala (public domain, CC0)\n\n1️⃣ Reaper · Pickaxe · Chapter 1, Season 1 · 800 V-Bucks\n2️⃣ Royale Flags · Back Bling · Chapter 1, Season 3 · 300 V-Bucks\n3️⃣ Infinite Dab · Emote · Chapter 1, Season 4 · 500 V-Bucks\n4️⃣ Jingu Bang · Pickaxe · Chapter 1, Season 5 · 1,200 V-Bucks\n5️⃣ Tinseltoes · Outfit · Chapter 1, Season 7 · 800 V-Bucks\n6️⃣ Golden Clouds · Wrap · Chapter 1, Season 7 · 600 V-Bucks\n7️⃣ Gingersled · Glider · Chapter 1, Season 7 · 500 V-Bucks\n8️⃣ Cookie Cutter · Pickaxe · Chapter 1, Season 7 · 500 V-Bucks\n\n💬 How OG is your locker? Tell us below\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #ogfortnite #ogcheck #reaper",
+    "ig_caption": "👴 OG CHECK — Fortnite Item Shop, December 25, 2026\nThe oldest items in today's shop, by the season Epic says each came out in 👇\n🎵 Town3 - Sunshine Coast by Juhani Junkala (public domain, CC0)\n\n1️⃣ Reaper · Pickaxe · Chapter 1, Season 1 · 800 V-Bucks\n2️⃣ Royale Flags · Back Bling · Chapter 1, Season 3 · 300 V-Bucks\n3️⃣ Infinite Dab · Emote · Chapter 1, Season 4 · 500 V-Bucks\n4️⃣ Jingu Bang · Pickaxe · Chapter 1, Season 5 · 1,200 V-Bucks\n5️⃣ Tinseltoes · Outfit · Chapter 1, Season 7 · 800 V-Bucks\n6️⃣ Golden Clouds · Wrap · Chapter 1, Season 7 · 600 V-Bucks\n7️⃣ Gingersled · Glider · Chapter 1, Season 7 · 500 V-Bucks\n8️⃣ Cookie Cutter · Pickaxe · Chapter 1, Season 7 · 500 V-Bucks\n\n💬 How OG is your locker? Tell us below\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": false,
+    "threads_caption": "👴 OG CHECK — Fortnite Item Shop, December 25, 2026\nThe oldest items in today's shop, by the season Epic says each came out in 👇\n\n1️⃣ Reaper\n\n💬 How OG is your locker? Tell us below\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "fortniteitemshop",
+     "itemshop",
+     "fortnitebr",
+     "ogfortnite",
+     "ogcheck",
+     "reaper"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 12,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 3.25,
+      "text": "How old is today's Item Shop? Here are its oldest items. Wait for number one!"
+     },
+     {
+      "screen": "8",
+      "at": 4.05,
+      "seconds": 4.0,
+      "text": "Number eight: Cookie Cutter! A pickaxe from Chapter one, Season seven. Five hundred V-Bucks today."
+     },
+     {
+      "screen": "7",
+      "at": 10.44,
+      "seconds": 4.21,
+      "text": "Number seven: Gingersled! A glider from Chapter one, Season seven. Five hundred V-Bucks today."
+     },
+     {
+      "screen": "6",
+      "at": 16.82,
+      "seconds": 4.01,
+      "text": "Number six: Golden Clouds! A wrap from Chapter one, Season seven. Six hundred V-Bucks today."
+     },
+     {
+      "screen": "5",
+      "at": 23.21,
+      "seconds": 4.15,
+      "text": "Number five: Tinseltoes! An outfit from Chapter one, Season seven. Eight hundred V-Bucks today."
+     },
+     {
+      "screen": "4",
+      "at": 29.57,
+      "seconds": 4.1,
+      "text": "Number four: Jingu Bang! A pickaxe from Chapter one, Season five. Twelve hundred V-Bucks today."
+     },
+     {
+      "screen": "3",
+      "at": 35.96,
+      "seconds": 3.99,
+      "text": "Number three: Infinite Dab! An emote from Chapter one, Season four. Five hundred V-Bucks today."
+     },
+     {
+      "screen": "2",
+      "at": 42.34,
+      "seconds": 3.93,
+      "text": "Number two: Royale Flags! A back bling from Chapter one, Season three. Three hundred V-Bucks today."
+     },
+     {
+      "screen": "build",
+      "at": 48.73,
+      "seconds": 0.54,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 50.0,
+      "seconds": 2.45,
+      "text": "Reaper! From Chapter one, Season one. The oldest in today's shop."
+     },
+     {
+      "screen": "outro",
+      "at": 56.39,
+      "seconds": 2.03,
+      "text": "How OG is your locker? Follow for tomorrow's shop!"
+     },
+     {
+      "screen": "end",
+      "at": 61.33,
+      "seconds": 2.69,
+      "text": "And if you're buying, use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   },
+   {
+    "slot": 4,
+    "slot_name": "shop_game",
+    "kind": "short",
+    "about_shop": true,
+    "format": "edit_back_after",
+    "file": "bad-2026-12-25-4-edit-back-after.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-4-edit-back-after.mp4",
+    "cover": "bad-2026-12-25-4-edit-back-after-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-4-edit-back-after-cover.png",
+    "cover_ms": 0,
+    "duration": 66.59,
+    "post_at_local": "2026-12-25T16:00:00",
+    "post_at_iso": "2026-12-25T16:00:00-06:00",
+    "post_at_utc": "2026-12-25T22:00:00Z",
+    "title": "Back After 1,341 Days — Fortnite Item Shop, December 25, 2026",
+    "yt_title": "Back in the Fortnite Shop After 1,341 Days: December 25, 2026 #shorts",
+    "caption": "⏳ BACK AFTER 1,341 DAYS — Fortnite Item Shop, December 25, 2026\nToday's rare returns, by how long they were gone (the Item Shop's own history) 👇\n🎵 Action2 - Army Approaching by Juhani Junkala (public domain, CC0)\n\n1️⃣ Attack on Titan (7 items): Snap Blade, Regiment Cloak, Transformation Serum, Ore Light, Titan Run: Rampage, Titan Run: Freestyle +1 more · back after 1,341 days (last in the shop Apr 24, 2023)\n2️⃣ Winterfest (3 items): Gingersledge, Swirly Soarer, Bitter Sweets · back after 363 days (last in the shop Dec 27, 2025)\n3️⃣ Wukong (2 items): Jingu Bang, Royale Flags · back after 273 days (last in the shop Mar 27, 2026)\n4️⃣ Darkest Edge · back after 198 days (last in the shop Jun 10, 2026) · 300 V-Bucks\n5️⃣ Winterfest (5 items): Jolly Jammer, Holly Jammer, Cozy Commander, PJ Patroller, Yule Breakers · back after 159 days (last in the shop Jul 19, 2026)\n6️⃣ Fang-y Fuzzcloud · back after 158 days (last in the shop Jul 20, 2026) · 400 V-Bucks\n7️⃣ Buzzin' · back after 157 days (last in the shop Jul 21, 2026) · 500 V-Bucks\n8️⃣ Move (Adapted) · back after 151 days (last in the shop Jul 27, 2026) · 500 V-Bucks\n\n💬 Which one were you waiting for?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #itemshop #fortnitebr #fortniteitemshop #rareskins #attackontitan",
+    "ig_caption": "⏳ BACK AFTER 1,341 DAYS — Fortnite Item Shop, December 25, 2026\nToday's rare returns, by how long they were gone (the Item Shop's own history) 👇\n🎵 Action2 - Army Approaching by Juhani Junkala (public domain, CC0)\n\n1️⃣ Attack on Titan (7 items): Snap Blade, Regiment Cloak, Transformation Serum, Ore Light, Titan Run: Rampage, Titan Run: Freestyle +1 more · back after 1,341 days (last in the shop Apr 24, 2023)\n2️⃣ Winterfest (3 items): Gingersledge, Swirly Soarer, Bitter Sweets · back after 363 days (last in the shop Dec 27, 2025)\n3️⃣ Wukong (2 items): Jingu Bang, Royale Flags · back after 273 days (last in the shop Mar 27, 2026)\n4️⃣ Darkest Edge · back after 198 days (last in the shop Jun 10, 2026) · 300 V-Bucks\n5️⃣ Winterfest (5 items): Jolly Jammer, Holly Jammer, Cozy Commander, PJ Patroller, Yule Breakers · back after 159 days (last in the shop Jul 19, 2026)\n6️⃣ Fang-y Fuzzcloud · back after 158 days (last in the shop Jul 20, 2026) · 400 V-Bucks\n7️⃣ Buzzin' · back after 157 days (last in the shop Jul 21, 2026) · 500 V-Bucks\n8️⃣ Move (Adapted) · back after 151 days (last in the shop Jul 27, 2026) · 500 V-Bucks\n\n💬 Which one were you waiting for?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": true,
+    "threads_caption": "⏳ BACK AFTER 1,341 DAYS — Fortnite Item Shop, December 25, 2026\nToday's rare returns, by how long they were gone (the Item Shop's own history) 👇\n\n💬 Which one were you waiting for?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "itemshop",
+     "fortnitebr",
+     "fortniteitemshop",
+     "rareskins",
+     "attackontitan"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 12,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 2.79,
+      "text": "Back in the shop after one thousand, three hundred and forty-one days!"
+     },
+     {
+      "screen": "8",
+      "at": 3.45,
+      "seconds": 4.63,
+      "text": "Number eight: Move! Back after a hundred and fifty-one days. Last in the shop July twenty-seventh, twenty twenty-six."
+     },
+     {
+      "screen": "7",
+      "at": 9.81,
+      "seconds": 4.76,
+      "text": "Number seven: Buzzin'! Back after a hundred and fifty-seven days. Last in the shop July twenty-first, twenty twenty-six."
+     },
+     {
+      "screen": "6",
+      "at": 16.2,
+      "seconds": 5.21,
+      "text": "Number six: Fang-y Fuzzcloud! Back after a hundred and fifty-eight days. Last in the shop July twentieth, twenty twenty-six."
+     },
+     {
+      "screen": "5",
+      "at": 22.53,
+      "seconds": 4.86,
+      "text": "Number five: Winterfest! Back after a hundred and fifty-nine days. Last in the shop July nineteenth, twenty twenty-six."
+     },
+     {
+      "screen": "4",
+      "at": 28.83,
+      "seconds": 4.83,
+      "text": "Number four: Darkest Edge! Back after a hundred and ninety-eight days. Last in the shop June tenth, twenty twenty-six."
+     },
+     {
+      "screen": "3",
+      "at": 35.23,
+      "seconds": 5.05,
+      "text": "Number three: Wukong! Back after two hundred and seventy-three days. Last in the shop March twenty-seventh, twenty twenty-six."
+     },
+     {
+      "screen": "2",
+      "at": 41.6,
+      "seconds": 5.04,
+      "text": "Number two: Winterfest! Back after three hundred and sixty-three days. Last in the shop December twenty-seventh, twenty twenty-five."
+     },
+     {
+      "screen": "build",
+      "at": 47.94,
+      "seconds": 0.54,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 50.05,
+      "seconds": 4.81,
+      "text": "Attack on Titan! Back after one thousand, three hundred and forty-one days. The longest wait in today's shop."
+     },
+     {
+      "screen": "outro",
+      "at": 56.41,
+      "seconds": 2.02,
+      "text": "Which one were you waiting for? Follow for tomorrow's shop!"
+     },
+     {
+      "screen": "end",
+      "at": 61.54,
+      "seconds": 2.8,
+      "text": "Support the channel: use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   },
+   {
+    "slot": 5,
+    "slot_name": "history",
+    "kind": "short",
+    "about_shop": false,
+    "format": "edit_rarest_emote",
+    "file": "bad-2026-12-25-5-edit-rarest-emote.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-5-edit-rarest-emote.mp4",
+    "cover": "bad-2026-12-25-5-edit-rarest-emote-cover.png",
+    "cover_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/shop-2026-12-25/bad-2026-12-25-5-edit-rarest-emote-cover.png",
+    "cover_ms": 0,
+    "duration": 63.38,
+    "post_at_local": "2026-12-25T19:00:00",
+    "post_at_iso": "2026-12-25T19:00:00-06:00",
+    "post_at_utc": "2026-12-26T01:00:00Z",
+    "title": "Rarest Fortnite Emotes: Fewest Times in the Item Shop — December 25, 2026",
+    "yt_title": "Rarest Fortnite Emotes: Fewest Times in the Item Shop (#1: Only Once) #shorts",
+    "caption": "💎 The rarest emotes in Fortnite — the fewest separate times in the Item Shop, as of December 25, 2026\nRanked by separate times in the Item Shop (consecutive days count once); ties go to fewer days in the shop, then longer gone. Only emotes first sold at least a year ago and not in today's shop 👇\n🎵 Retrouvons nous dans tes bras by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Zombie Shambles · in the Item Shop only once (1 day in all) · last seen Nov 6, 2020\n2️⃣ Front Page Pose · in the Item Shop only once (1 day in all) · last seen Apr 1, 2025\n3️⃣ Beat Chopper · in the Item Shop only once (1 day in all) · last seen Jul 2, 2025\n4️⃣ Wobblin' · in the Item Shop only once (1 day in all) · last seen Jul 3, 2025\n5️⃣ Deep End · in the Item Shop only once (1 day in all) · last seen Jul 5, 2025\n6️⃣ Let Loose · in the Item Shop only once (1 day in all) · last seen Jul 6, 2025\n7️⃣ Melodic Illumination · in the Item Shop only once (1 day in all) · last seen Jul 8, 2025\n8️⃣ Stick 'em up · in the Item Shop only once (1 day in all) · last seen Aug 29, 2025\n\n💬 Do you own any of these?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite #fortniteitemshop #itemshop #fortnitebr #rareemotes #ogfortnite #zombieshambles",
+    "ig_caption": "💎 The rarest emotes in Fortnite — the fewest separate times in the Item Shop, as of December 25, 2026\nRanked by separate times in the Item Shop (consecutive days count once); ties go to fewer days in the shop, then longer gone. Only emotes first sold at least a year ago and not in today's shop 👇\n🎵 Retrouvons nous dans tes bras by Loyalty Freak Music (public domain, CC0)\n\n1️⃣ Zombie Shambles · in the Item Shop only once (1 day in all) · last seen Nov 6, 2020\n2️⃣ Front Page Pose · in the Item Shop only once (1 day in all) · last seen Apr 1, 2025\n3️⃣ Beat Chopper · in the Item Shop only once (1 day in all) · last seen Jul 2, 2025\n4️⃣ Wobblin' · in the Item Shop only once (1 day in all) · last seen Jul 3, 2025\n5️⃣ Deep End · in the Item Shop only once (1 day in all) · last seen Jul 5, 2025\n6️⃣ Let Loose · in the Item Shop only once (1 day in all) · last seen Jul 6, 2025\n7️⃣ Melodic Illumination · in the Item Shop only once (1 day in all) · last seen Jul 8, 2025\n8️⃣ Stick 'em up · in the Item Shop only once (1 day in all) · last seen Aug 29, 2025\n\n💬 Do you own any of these?\n🔔 Follow for the Fortnite Item Shop every day\n\n💚 Creator Code: BAD · #EpicPartner\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #fortnite",
+    "threads": false,
+    "threads_caption": "💎 The rarest emotes in Fortnite — the fewest separate times in the Item Shop, as of December 25, 2026\nRanked by separate times in the Item Shop (consecutive days count once); ties go to fewer days in the shop, then longer gone. Only emotes first sold at least a year ago and not in today's shop 👇\n\n1️⃣ Zombie Shambles\n\n💬 Do you own any of these?\n🔔 Follow for the Fortnite Item Shop every day\n\n#fortnite #usecodebad #creatorcodebad #codebad\n\n💚 Creator Code: BAD · #EpicPartner",
+    "hashtags": [
+     "usecodebad",
+     "creatorcodebad",
+     "codebad",
+     "fortnite",
+     "fortniteitemshop",
+     "itemshop",
+     "fortnitebr",
+     "rareemotes",
+     "ogfortnite",
+     "zombieshambles"
+    ],
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    },
+    "voice": "cute",
+    "voice_lines": 12,
+    "narration": [
+     {
+      "screen": "hook",
+      "at": 0.22,
+      "seconds": 1.94,
+      "text": "The rarest emotes in Fortnite! Wait for number one!"
+     },
+     {
+      "screen": "8",
+      "at": 3.77,
+      "seconds": 4.9,
+      "text": "Number eight: Stick 'em up! In the Item Shop only once, for just one day. Last seen August twenty-ninth, twenty twenty-five."
+     },
+     {
+      "screen": "7",
+      "at": 9.72,
+      "seconds": 4.71,
+      "text": "Number seven: Melodic Illumination! Same story: only once in the shop. Last seen July eighth, twenty twenty-five."
+     },
+     {
+      "screen": "6",
+      "at": 15.71,
+      "seconds": 3.6,
+      "text": "Number six: Let Loose! Only once as well. Last seen July sixth, twenty twenty-five."
+     },
+     {
+      "screen": "5",
+      "at": 21.58,
+      "seconds": 3.33,
+      "text": "Number five: Deep End! Once. That's it. Last seen July fifth, twenty twenty-five."
+     },
+     {
+      "screen": "4",
+      "at": 27.67,
+      "seconds": 4.35,
+      "text": "Number four: Wobblin'! Same story: only once in the shop. Last seen July third, twenty twenty-five."
+     },
+     {
+      "screen": "3",
+      "at": 33.45,
+      "seconds": 3.82,
+      "text": "Number three: Beat Chopper! Only once as well. Last seen July second, twenty twenty-five."
+     },
+     {
+      "screen": "2",
+      "at": 39.44,
+      "seconds": 3.59,
+      "text": "Number two: Front Page Pose! Once. That's it. Last seen April first, twenty twenty-five."
+     },
+     {
+      "screen": "build",
+      "at": 45.36,
+      "seconds": 0.54,
+      "text": "And number one?"
+     },
+     {
+      "screen": "1",
+      "at": 47.82,
+      "seconds": 4.33,
+      "text": "Zombie Shambles! In the Item Shop only once. For one day. Ever! Last seen November sixth, twenty twenty."
+     },
+     {
+      "screen": "outro",
+      "at": 53.74,
+      "seconds": 2.36,
+      "text": "Do you own any of these? Follow for the Item Shop every day!"
+     },
+     {
+      "screen": "end",
+      "at": 58.33,
+      "seconds": 2.87,
+      "text": "Buying something? Use code bad in the Item Shop! I'm an Epic partner."
+     }
+    ]
+   }
+  ]
+ }
+}
