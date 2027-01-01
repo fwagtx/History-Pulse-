@@ -1,0 +1,100 @@
+{
+ "tag": "quiz-2027-01-15",
+ "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2027-01-15/",
+ "checked_at": "2027-01-01T00:46:21+00:00",
+ "files": {
+  "bad-quiz-long-2027-01-01-cover.png": 500780,
+  "bad-quiz-long-2027-01-01-qa.jpg": 208805,
+  "bad-quiz-long-2027-01-01.mp4": 51217443,
+  "manifest.json": 3517
+ },
+ "manifest": {
+  "kind": "quiz",
+  "quiz_day": "2027-01-15",
+  "timezone": "America/Chicago",
+  "release": "quiz-2027-01-15",
+  "generated_utc": "2027-01-01T00:46:18Z",
+  "videos": [],
+  "long_videos": [
+   {
+    "kind": "long",
+    "day": "2027-01-01",
+    "series": "collection",
+    "topic": "the rarest FNCS skins",
+    "file": "bad-quiz-long-2027-01-01.mp4",
+    "url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2027-01-15/bad-quiz-long-2027-01-01.mp4",
+    "thumbnail": "bad-quiz-long-2027-01-01-cover.png",
+    "thumbnail_url": "https://pub-3f1b6462fa8a4a69aeb545c6ece93d92.r2.dev/quiz-2027-01-15/bad-quiz-long-2027-01-01-cover.png",
+    "duration": 217.7,
+    "post_at_local": "2027-01-01T15:00:00",
+    "post_at_iso": "2027-01-01T15:00:00-06:00",
+    "post_at_utc": "2027-01-01T21:00:00Z",
+    "youtube": {
+     "title": "The 15 Rarest FNCS Skins in Fortnite (January 2027)",
+     "description": "Number 1 has been in the Item Shop just once.\n\nEvery number here comes from the Fortnite Item Shop's own records, as of Jan 1, 2027. A few days in a row in the shop counts as one time.\n\nChapters\n0:00 Intro\n0:13 #15 Champion Kyra\n1:12 #10 Champion Sparkplug\n2:19 #5 Dummy Supreme\n3:08 #1 The Champion\n3:20 Outro\n\nThe list\n#1 The Champion\n#2 Recon Champion\n#3 FNCS Renegade\n#4 Championship Aura\n#5 Dummy Supreme\n#6 Aces Wild Card\n#7 Champion Surf Witch\n#8 Champion Drake\n#9 Champion PJ\n#10 Champion Sparkplug\n#11 Champion Siren\n#12 Champion Kuno\n#13 Champion Stash'd\n#14 Cosmic Infinity\n#15 Champion Kyra\n\n💚 Support the channel: use Creator Code BAD in the Item Shop #EpicPartner\n🔔 A new long video every Friday, and new Shorts every day.\n\n🎵 Music (public domain, CC0): \"Walk in the forest\" by Komiku; \"Introduction to your adventure\" by Komiku; \"Together to play !\" by Komiku; \"The Tears\" by Loyalty Freak Music\n\nPortions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.\n\n#usecodebad #creatorcodebad #codebad #EpicPartner #fortnite",
+     "tags": [
+      "usecodebad",
+      "creatorcodebad",
+      "codebad",
+      "creator code bad",
+      "fortnite",
+      "fortnite item shop",
+      "fortnite fncs skins",
+      "rarest fortnite skins",
+      "fortnite skins",
+      "item shop history",
+      "The Champion",
+      "Recon Champion",
+      "FNCS Renegade",
+      "Championship Aura",
+      "Dummy Supreme",
+      "Aces Wild Card",
+      "Champion Surf Witch",
+      "Champion Drake"
+     ],
+     "category": "GAMING",
+     "made_for_kids": false,
+     "privacy": "public"
+    },
+    "chapters": [
+     [
+      0.0,
+      "Intro"
+     ],
+     [
+      13.03,
+      "#15 Champion Kyra"
+     ],
+     [
+      72.18,
+      "#10 Champion Sparkplug"
+     ],
+     [
+      139.48,
+      "#5 Dummy Supreme"
+     ],
+     [
+      188.11,
+      "#1 The Champion"
+     ],
+     [
+      200.5,
+      "Outro"
+     ]
+    ],
+    "music": [
+     "komiku-walk-in-the-forest",
+     "komiku-introduction-to-your-adventure",
+     "komiku-together-to-play",
+     "loyalty-freak-music-the-tears"
+    ],
+    "voice": "cute",
+    "safe_zones": {
+     "ok": true,
+     "violations": 0,
+     "cover": 0
+    }
+   }
+  ]
+ }
+}
